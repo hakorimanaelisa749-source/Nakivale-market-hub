@@ -1,26 +1,50 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 
 export default function Cart() {
-  const [items, setItems] = useState([
-    { id: 1, name: 'Leather Handbag - Premium', price: 180000, oldPrice: 250000, qty: 1, img: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400' },
-    { id: 2, name: 'Jordan 1 Retro - Nakivale', price: 150000, oldPrice: 220000, qty: 1, img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400' },
-  ])
+  const router = useRouter()
+  const [items, setItems] = useState<any[]>([])
 
-  const add = (id: number) => setItems(items.map(i => i.id === id ? { ...i, qty: i.qty + 1 } : i))
-  const minus = (id: number) => setItems(items.map(i => i.id === id && i.qty > 1 ? { ...i, qty: i.qty - 1 } : i))
-  const remove = (id: number) => setItems(items.filter(i => i.id !== id))
+  // Load real cart from home page
+  useEffect(() => {
+    const saved = localStorage.getItem('vela_cart')
+    if (saved) {
+      const raw = JSON.parse(saved)
+      // Group same products together into qty
+      const grouped: any[] = []
+      raw.forEach((p: any) => {
+        const found = grouped.find(i => i.id === p.id)
+        if (found) found.qty += 1
+        else grouped.push({ ...p, qty: 1 })
+      })
+      setItems(grouped)
+    }
+  }, [])
+
+  const save = (newItems: any[]) => {
+    setItems(newItems)
+    // Save back to storage, expanded by qty
+    const expanded: any[] = []
+    newItems.forEach(i => { for(let k=0;k<i.qty;k++) expanded.push(i) })
+    localStorage.setItem('vela_cart', JSON.stringify(expanded))
+  }
+
+  const add = (id: number) => save(items.map(i => i.id === id ? { ...i, qty: i.qty + 1 } : i))
+  const minus = (id: number) => save(items.map(i => i.id === id && i.qty > 1 ? { ...i, qty: i.qty - 1 } : i))
+  const remove = (id: number) => save(items.filter(i => i.id !== id))
 
   const subtotal = items.reduce((sum, i) => sum + i.price * i.qty, 0)
-  const delivery = 10000
+  const delivery = items.length > 0 ? 10000 : 0
   const total = subtotal + delivery
 
   return (
     <div style={{ background: '#F5F5F5', minHeight: '100vh', fontFamily: 'sans-serif', padding: '15px' }}>
+      <div onClick={() => router.push('/')} style={{ cursor: 'pointer', fontWeight: 700, color: '#0A7A42', marginBottom: '10px' }}>← Back to Shop</div>
       <h1 style={{ fontSize: '22px' }}>My Cart 🛒 <span style={{ color: '#0A7A42' }}>({items.length})</span></h1>
       <p style={{ color: '#666', fontSize: '13px' }}>Money stays in Escrow until you receive</p>
 
-      {items.length === 0 && <div style={{ background: 'white', padding: '30px', textAlign: 'center', borderRadius: '12px', marginTop: '20px' }}>Your cart is empty. Go shop!</div>}
+      {items.length === 0 && <div style={{ background: 'white', padding: '30px', textAlign: 'center', borderRadius: '12px', marginTop: '20px' }}>Your cart is empty. <span onClick={() => router.push('/')} style={{ color: '#0A7A42', fontWeight: 800, cursor: 'pointer' }}>Go shop!</span></div>}
 
       {items.map(item => (
         <div key={item.id} style={{ background: 'white', display: 'flex', gap: '12px', padding: '12px', borderRadius: '12px', marginTop: '12px' }}>
@@ -44,7 +68,7 @@ export default function Cart() {
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}><span>Delivery</span><span>{delivery.toLocaleString()} UGX</span></div>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 900, fontSize: '17px', borderTop: '1px solid #eee', paddingTop: '10px' }}><span>Total</span><span style={{ color: '#0A7A42' }}>{total.toLocaleString()} UGX</span></div>
           <div style={{ background: '#FFF3E0', padding: '10px', borderRadius: '8px', fontSize: '12px', marginTop: '10px', color: '#E65100', fontWeight: 700 }}>🔒 You save {(items.reduce((s, i) => s + (i.oldPrice - i.price) * i.qty, 0)).toLocaleString()} UGX today!</div>
-          <button onClick={() => alert('Going to MoMo Escrow Checkout - Total ' + total.toLocaleString())} style={{ width: '100%', background: '#FF9900', color: 'white', border: 'none', padding: '14px', borderRadius: '10px', fontWeight: 800, marginTop: '12px', fontSize: '16px' }}>Checkout with MoMo Escrow →</button>
+          <button onClick={() => router.push('/checkout')} style={{ width: '100%', background: '#FF9900', color: 'white', border: 'none', padding: '14px', borderRadius: '10px', fontWeight: 800, marginTop: '12px', fontSize: '16px' }}>Checkout with MoMo Escrow →</button>
         </div>
       )}
     </div>

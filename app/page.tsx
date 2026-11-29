@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import { useRouter } from 'next/navigation'
 
 const products = [
   { id: 1, name: 'Jordan 1 Retro - Nakivale', price: 150000, oldPrice: 220000, img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400', loc: 'Nakivale', rating: 4.8 },
@@ -11,9 +12,16 @@ const products = [
 ]
 
 export default function Home() {
-  const [cart, setCart] = useState(0)
+  const router = useRouter()
+  const [cart, setCart] = useState<any[]>([])
   const [search, setSearch] = useState('')
   const [cat, setCat] = useState('All')
+
+  const addToCart = (p: any) => {
+    const newCart = [...cart, p]
+    setCart(newCart)
+    localStorage.setItem('vela_cart', JSON.stringify(newCart))
+  }
 
   const filtered = products.filter(p => {
     const matchSearch = p.name.toLowerCase().includes(search.toLowerCase())
@@ -27,7 +35,7 @@ export default function Home() {
       <div style={{ background: 'white', padding: '12px 15px', display: 'flex', alignItems: 'center', gap: '10px', position: 'sticky', top: 0, zIndex: 10, boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
         <div style={{ fontSize: '26px', fontWeight: 900, color: '#0A7A42' }}>VELA<span style={{ color: '#FF9900' }}>.</span></div>
         <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search Jordan, handbag..." style={{ flex: 1, padding: '10px', borderRadius: '20px', border: '1px solid #ddd', outline: 'none' }} />
-        <div style={{ position: 'relative', fontSize: '22px' }}>🛒{cart > 0 && <span style={{ position: 'absolute', top: -8, right: -8, background: '#FF9900', color: 'white', fontSize: '11px', padding: '2px 6px', borderRadius: '10px' }}>{cart}</span>}</div>
+        <div onClick={() => router.push('/cart')} style={{ position: 'relative', fontSize: '22px', cursor: 'pointer' }}>🛒{cart.length > 0 && <span style={{ position: 'absolute', top: -8, right: -8, background: '#FF9900', color: 'white', fontSize: '11px', padding: '2px 6px', borderRadius: '10px' }}>{cart.length}</span>}</div>
         <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#0A7A42', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700 }}>U</div>
       </div>
 
@@ -57,13 +65,13 @@ export default function Home() {
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', padding: '0 12px 30px' }}>
         {filtered.map(p => (
           <div key={p.id} style={{ background: 'white', borderRadius: '12px', overflow: 'hidden', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}>
-            <img src={p.img} alt={p.name} style={{ width: '100%', height: '150px', objectFit: 'cover' }} />
+            <img onClick={() => router.push(`/product/${p.id}`)} src={p.img} alt={p.name} style={{ width: '100%', height: '150px', objectFit: 'cover', cursor: 'pointer' }} />
             <div style={{ padding: '10px' }}>
-              <div style={{ fontSize: '13px', fontWeight: 600, height: '32px', overflow: 'hidden' }}>{p.name}</div>
+              <div onClick={() => router.push(`/product/${p.id}`)} style={{ fontSize: '13px', fontWeight: 600, height: '32px', overflow: 'hidden', cursor: 'pointer' }}>{p.name}</div>
               <div style={{ fontSize: '12px', color: '#FF9900' }}>⭐ {p.rating} • {p.loc}</div>
               <div style={{ margin: '5px 0' }}><span style={{ color: '#0A7A42', fontWeight: 900 }}>{p.price.toLocaleString()} UGX</span> <span style={{ color: '#999', textDecoration: 'line-through', fontSize: '12px' }}>{p.oldPrice.toLocaleString()}</span></div>
               <div style={{ background: '#FFF3E0', color: '#E65100', fontSize: '11px', padding: '3px 6px', borderRadius: '5px', display: 'inline-block', fontWeight: 700 }}>-{Math.round((1 - p.price / p.oldPrice) * 100)}% OFF</div>
-              <button onClick={() => setCart(cart + 1)} style={{ display: 'block', width: '100%', marginTop: '8px', background: '#0A7A42', color: 'white', border: 'none', padding: '9px', borderRadius: '8px', fontWeight: 700 }}>Add to Cart</button>
+              <button onClick={() => addToCart(p)} style={{ display: 'block', width: '100%', marginTop: '8px', background: '#0A7A42', color: 'white', border: 'none', padding: '9px', borderRadius: '8px', fontWeight: 700 }}>Add to Cart</button>
             </div>
           </div>
         ))}

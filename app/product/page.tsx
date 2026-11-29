@@ -1,0 +1,58 @@
+'use client'
+import { useState } from 'react'
+
+export default function Product() {
+  const [qty, setQty] = useState(1)
+  const price = 180000
+  const oldPrice = 250000
+
+  return (
+    <div style={{ background: '#F5F5F5', minHeight: '100vh', fontFamily: 'sans-serif', paddingBottom: '90px' }}>
+      <div style={{ background: 'white', padding: '12px 15px', display: 'flex', gap: '10px', alignItems: 'center' }}>
+        <span style={{ fontSize: '20px' }}>←</span>
+        <span style={{ fontWeight: 800 }}>Product Details</span>
+        <span style={{ marginLeft: 'auto' }}>❤️ 🛒</span>
+      </div>
+
+      <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800" alt="Handbag" style={{ width: '100%', height: '320px', objectFit: 'cover' }} />
+
+      <div style={{ background: 'white', padding: '15px', marginTop: '8px' }}>
+        <div style={{ background: '#FF9900', color: 'white', display: 'inline-block', padding: '4px 10px', borderRadius: '20px', fontSize: '12px', fontWeight: 700 }}>-28% OFF TODAY</div>
+        <h1 style={{ fontSize: '20px', margin: '10px 0 5px' }}>Leather Handbag - Premium</h1>
+        <div style={{ color: '#FF9900', fontSize: '14px' }}>⭐ 4.9 (128 reviews) • Sold 340 • Kampala</div>
+        <div style={{ marginTop: '10px' }}>
+          <span style={{ fontSize: '24px', color: '#0A7A42', fontWeight: 900 }}>{price.toLocaleString()} UGX</span>
+          <span style={{ textDecoration: 'line-through', color: '#999', marginLeft: '8px' }}>{oldPrice.toLocaleString()} UGX</span>
+        </div>
+        <p style={{ color: '#666', fontSize: '14px', lineHeight: '1.5' }}>Original leather, strong zip, fits phone, wallet and keys. Delivery today in Nakivale. Verified seller, money protected by MoMo Escrow.</p>
+
+        <div style={{ display: 'flex', gap: '8px', marginTop: '10px' }}>
+          <span style={{ border: '1px solid #0A7A42', color: '#0A7A42', padding: '6px 14px', borderRadius: '20px', fontSize: '13px', fontWeight: 700 }}>Black</span>
+          <span style={{ border: '1px solid #ddd', padding: '6px 14px', borderRadius: '20px', fontSize: '13px' }}>Brown</span>
+          <span style={{ border: '1px solid #ddd', padding: '6px 14px', borderRadius: '20px', fontSize: '13px' }}>Red</span>
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '15px' }}>
+          <span style={{ fontWeight: 700 }}>Quantity:</span>
+          <button onClick={() => qty > 1 && setQty(qty - 1)} style={{ width: '32px', height: '32px', borderRadius: '50%', border: '1px solid #ddd', background: 'white' }}>-</button>
+          <span style={{ fontWeight: 800 }}>{qty}</span>
+          <button onClick={() => setQty(qty + 1)} style={{ width: '32px', height: '32px', borderRadius: '50%', border: 'none', background: '#0A7A42', color: 'white' }}>+</button>
+          <span style={{ marginLeft: 'auto', fontWeight: 800 }}>Total: {(price * qty).toLocaleString()} UGX</span>
+        </div>
+      </div>
+
+      <div style={{ background: 'white', padding: '15px', marginTop: '8px', display: 'flex', gap: '10px', alignItems: 'center' }}>
+        <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: '#0A7A42', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>A</div>
+        <div><div style={{ fontWeight: 700 }}>Amina&apos;s Shop ✔️ Verified</div><div style={{ fontSize: '12px', color: '#666' }}>98% Positive • Nakivale Zone 2</div></div>
+        <button style={{ marginLeft: 'auto', border: '1px solid #0A7A42', color: '#0A7A42', background: 'white', padding: '8px 12px', borderRadius: '8px', fontWeight: 700 }}>Chat Seller</button>
+      </div>
+
+      <div style={{ background: '#E8F5E9', padding: '12px', margin: '10px 15px', borderRadius: '10px', fontSize: '13px', fontWeight: 600 }}>🔒 MoMo Escrow: Your money is held safe until you confirm you got it.</div>
+
+      <div style={{ position: 'fixed', bottom: 0, left: 0, right: 0, background: 'white', padding: '12px', display: 'flex', gap: '10px', boxShadow: '0 -2px 10px rgba(0,0,0,0.1)' }}>
+        <button onClick={() => alert('Added to cart!')} style={{ flex: 1, background: 'white', border: '2px solid #0A7A42', color: '#0A7A42', padding: '13px', borderRadius: '10px', fontWeight: 800 }}>Add to Cart</button>
+        <button onClick={() => alert('Going to Checkout - MoMo Escrow')} style={{ flex: 1, background: '#FF9900', border: 'none', color: 'white', padding: '13px', borderRadius: '10px', fontWeight: 800 }}>Buy Now →</button>
+      </div>
+    </div>
+  )
+}

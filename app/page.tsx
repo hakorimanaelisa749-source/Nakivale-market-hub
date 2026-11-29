@@ -1,78 +1,75 @@
-'use client';
-import { useEffect, useState } from 'react';
-import { supabase } from '@/lib/supabase';
-import ProductCard from '@/components/ProductCard';
+'use client'
+import { useState } from 'react'
 
-const MOMO_CODE = "47852783";
-const CATEGORIES = ['All', 'Christmas', 'Fashion', 'Phones & Tablets', 'Electronics', 'Home & Office', 'Supermarket'];
+const products = [
+  { id: 1, name: 'Jordan 1 Retro - Nakivale', price: 150000, oldPrice: 220000, img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400', loc: 'Nakivale', rating: 4.8 },
+  { id: 2, name: 'Leather Handbag - Premium', price: 180000, oldPrice: 250000, img: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400', loc: 'Kampala', rating: 4.9 },
+  { id: 3, name: 'Samsung Galaxy A14', price: 420000, oldPrice: 550000, img: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400', loc: 'Mbarara', rating: 4.7 },
+  { id: 4, name: 'Smart TV 32 inch', price: 550000, oldPrice: 680000, img: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=400', loc: 'Nakivale', rating: 4.6 },
+  { id: 5, name: 'Mosquito Net - Double', price: 35000, oldPrice: 50000, img: 'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=400', loc: 'Nakivale', rating: 4.8 },
+  { id: 6, name: 'Sneakers Air Max', price: 120000, oldPrice: 180000, img: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400', loc: 'Kampala', rating: 4.5 },
+]
 
 export default function Home() {
-  const [products, setProducts] = useState<any[]>([]);
-  const [cart, setCart] = useState<any[]>([]);
-  const [activeCat, setActiveCat] = useState('All');
-  const [search, setSearch] = useState('');
-  const [user, setUser] = useState<any>(null);
-  const [viewProduct, setViewProduct] = useState<any>(null);
-  const [showLogin, setShowLogin] = useState(false);
-  const [authStep, setAuthStep] = useState(1);
-  const [email, setEmail] = useState(''); const [password, setPassword] = useState('');
+  const [cart, setCart] = useState(0)
+  const [search, setSearch] = useState('')
+  const [cat, setCat] = useState('All')
 
-  // Load products from Python Backend
-  useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/products`).then(r => r.json()).then(d => setProducts(d.products || []));
-    supabase.auth.getUser().then(({ data }) => setUser(data.user));
-  }, []);
-
-  useEffect(() => {
-    const saved = localStorage.getItem('vela_cart');
-    if (saved) setCart(JSON.parse(saved));
-  }, []);
-
-  useEffect(() => { localStorage.setItem('vela_cart', JSON.stringify(cart)); }, [cart]);
-
-  const isChristmas = (p: any) => p.category === 'Christmas' || ['christmas','jacket','dress','shoe'].some(w => (p.name||'').toLowerCase().includes(w));
   const filtered = products.filter(p => {
-    const catOk = activeCat === 'All' ? true : activeCat === 'Christmas' ? isChristmas(p) : p.category === activeCat;
-    const qOk = !search || p.name.toLowerCase().includes(search.toLowerCase()) || (p.shop||'').toLowerCase().includes(search.toLowerCase());
-    return catOk && qOk;
-  });
-
-  // Auth Step 1 -> 2 -> 3
-  async function authFinish() {
-    if (password.length < 6) return alert('Password must be 6+');
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) {
-      const { error: signUpError } = await supabase.auth.signUp({ email, password });
-      if (signUpError) return alert(signUpError.message);
-    }
-    setAuthStep(3);
-  }
-
-  async function checkout() {
-    const phone = (document.getElementById('buyerPhone') as HTMLInputElement).value;
-    const zone = (document.getElementById('buyerZone') as HTMLSelectElement).value;
-    const details = (document.getElementById('buyerDetails') as HTMLInputElement).value;
-    if (!phone || !zone || !details) return alert('Fill phone, zone, house');
-    if (!confirm(`Pay ${cart.reduce((s,i)=>s+i.price*i.qty,0).toLocaleString()} UGX to VELA ${MOMO_CODE}?`)) return;
-    await fetch(`${process.env.NEXT_PUBLIC_API_URL}/checkout`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ cart, buyer_id: user.id, buyer_email: user.email, buyer_phone: phone, buyer_zone: zone, buyer_details: details }) });
-    setCart([]); alert(`✅ Order Created! Pay to VELA ${MOMO_CODE}`);
-  }
+    const matchSearch = p.name.toLowerCase().includes(search.toLowerCase())
+    const matchCat = cat === 'All' || p.name.toLowerCase().includes(cat.toLowerCase())
+    return matchSearch && matchCat
+  })
 
   return (
-    <div>
-      <header><button onClick={()=>{}}>☰</button><h1>VELA<span>.</span></h1><div>🛒 {cart.reduce((s,i)=>s+i.qty,0)} <button onClick={()=> setShowLogin(true)}>👤</button></div></header>
-      <div className="catRow">{CATEGORIES.map(c => <button key={c} className={`catBtn ${activeCat===c?'active':''} ${c==='Christmas'?'sale':''}`} onClick={()=>setActiveCat(c)}>{c==='Christmas'?'🎄 Black Friday':c}</button>)}</div>
-      {(activeCat==='All'||activeCat==='Christmas') && <div className="bfBanner"><h2>CHRISTMAS CLOTHES <span>UP TO 30% OFF</span></h2><p>Jackets, Dresses, Shoes for Nakivale, Kampala, Mbarara. Pay to VELA 47852783 only.</p><button onClick={()=>setActiveCat('Christmas')}>Shop Christmas Now →</button></div>}
-      <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search products in Nakivale..." className="inp" style={{margin:12}} />
-      <div className="grid">{filtered.map(p => <ProductCard key={p.id} p={p} onView={setViewProduct} onAdd={(prod:any)=>{ const ex=cart.find(i=>i.id===prod.id); if(ex) setCart(cart.map(i=>i.id===prod.id?{...i,qty:i.qty+1}:i)); else setCart([...cart,{...prod,qty:1}]); }} />)}</div>
+    <div style={{ background: '#F5F5F5', minHeight: '100vh', fontFamily: 'sans-serif' }}>
+      {/* TOP BAR */}
+      <div style={{ background: 'white', padding: '12px 15px', display: 'flex', alignItems: 'center', gap: '10px', position: 'sticky', top: 0, zIndex: 10, boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
+        <div style={{ fontSize: '26px', fontWeight: 900, color: '#0A7A42' }}>VELA<span style={{ color: '#FF9900' }}>.</span></div>
+        <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search Jordan, handbag..." style={{ flex: 1, padding: '10px', borderRadius: '20px', border: '1px solid #ddd', outline: 'none' }} />
+        <div style={{ position: 'relative', fontSize: '22px' }}>🛒{cart > 0 && <span style={{ position: 'absolute', top: -8, right: -8, background: '#FF9900', color: 'white', fontSize: '11px', padding: '2px 6px', borderRadius: '10px' }}>{cart}</span>}</div>
+        <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#0A7A42', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700 }}>U</div>
+      </div>
 
-      <div className="box"><h2>🛒 My Cart</h2>{cart.map(i=><div key={i.id}>{i.name} - {i.price} UGX x {i.qty}</div>)}<button className="submit" onClick={checkout}>🔒 Place Order - Pay to VELA First</button><input id="buyerPhone" className="inp" placeholder="Your Phone 078..." /><select id="buyerZone" className="inp"><option>Nakivale Base Camp</option><option>Kampala</option><option>Mbarara</option></select><input id="buyerDetails" className="inp" placeholder="House description" /></div>
+      {/* HERO */}
+      <div style={{ background: 'linear-gradient(135deg,#0A7A42,#06532E)', color: 'white', padding: '25px 20px', margin: '12px', borderRadius: '16px' }}>
+        <h1 style={{ fontSize: '24px', lineHeight: '1.2' }}>Buy Safe in Nakivale.<br />Pay with MoMo Escrow.</h1>
+        <p style={{ opacity: 0.9, margin: '10px 0', fontSize: '14px' }}>Money stays safe until you receive your product.</p>
+        <button style={{ background: '#FF9900', color: 'white', border: 'none', padding: '12px 20px', borderRadius: '8px', fontWeight: 800 }}>Shop Now ↓</button>
+        <button style={{ background: 'white', color: '#0A7A42', border: 'none', padding: '12px 20px', borderRadius: '8px', fontWeight: 700, marginLeft: '8px' }}>How Escrow Works</button>
+      </div>
 
-      {showLogin && <div className="modal-bg open"><div className="modal"><button className="closeX" onClick={()=>setShowLogin(false)}>✕</button>{authStep===1 && <><h3>Welcome to VELA 👋</h3><input className="inp" placeholder="Your Email" value={email} onChange={e=>setEmail(e.target.value)} /><button className="submit" onClick={()=> email.includes('@') ? setAuthStep(2) : alert('Enter valid email')}>Next →</button></>}{authStep===2 && <><h3>Create Password 🔒</h3><input className="inp" type="password" placeholder="Password 6+" value={password} onChange={e=>setPassword(e.target.value)} /><button className="submit" onClick={authFinish}>Create Account / Sign In</button></>}{authStep===3 && <><h3>✅ You are in!</h3><button className="submit" onClick={()=>setShowLogin(false)}>Go Shopping →</button></>}</div></div>}
+      {/* TRUST */}
+      <div style={{ display: 'flex', gap: '8px', justifyContent: 'center', flexWrap: 'wrap', padding: '0 12px' }}>
+        <span style={{ background: 'white', padding: '6px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: 600 }}>✅ MoMo Escrow</span>
+        <span style={{ background: 'white', padding: '6px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: 600 }}>🚚 Delivery Today</span>
+        <span style={{ background: 'white', padding: '6px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: 600 }}>✔️ Verified Sellers</span>
+      </div>
 
-      {viewProduct && <div id="productViewBg" className="open"><img src={viewProduct.img} className="pv-img" /><div className="pv-body"><button className="closeX" onClick={()=>setViewProduct(null)}>✕</button><div style={{fontWeight:900}}>{viewProduct.name}</div><div>{Number(viewProduct.price).toLocaleString()} UGX</div><button className="pv-btn buy" onClick={()=>{ setCart([...cart,{...viewProduct,qty:1}]); setViewProduct(null); }}>💳 Buy Now</button><button className="pv-btn call" onClick={()=>window.open(`https://wa.me/${viewProduct.shop_wa}`)}>💬 Chat Seller</button></div></div>}
+      {/* CATEGORIES */}
+      <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', padding: '15px 12px' }}>
+        {['All', 'Jordan', 'Handbag', 'Phone', 'TV', 'Net'].map(c => (
+          <button key={c} onClick={() => setCat(c)} style={{ background: cat === c ? '#0A7A42' : 'white', color: cat === c ? 'white' : '#111', border: '1px solid #eee', padding: '8px 16px', borderRadius: '20px', whiteSpace: 'nowrap', fontWeight: 600 }}>{c}</button>
+        ))}
+      </div>
 
-      <footer>VELA Uganda<br/>Pay Only To 47852783 - Name: VELA<br/>Nakivale • Kampala • Mbarara</footer>
+      {/* PRODUCTS */}
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', padding: '0 12px 30px' }}>
+        {filtered.map(p => (
+          <div key={p.id} style={{ background: 'white', borderRadius: '12px', overflow: 'hidden', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}>
+            <img src={p.img} alt={p.name} style={{ width: '100%', height: '150px', objectFit: 'cover' }} />
+            <div style={{ padding: '10px' }}>
+              <div style={{ fontSize: '13px', fontWeight: 600, height: '32px', overflow: 'hidden' }}>{p.name}</div>
+              <div style={{ fontSize: '12px', color: '#FF9900' }}>⭐ {p.rating} • {p.loc}</div>
+              <div style={{ margin: '5px 0' }}><span style={{ color: '#0A7A42', fontWeight: 900 }}>{p.price.toLocaleString()} UGX</span> <span style={{ color: '#999', textDecoration: 'line-through', fontSize: '12px' }}>{p.oldPrice.toLocaleString()}</span></div>
+              <div style={{ background: '#FFF3E0', color: '#E65100', fontSize: '11px', padding: '3px 6px', borderRadius: '5px', display: 'inline-block', fontWeight: 700 }}>-{Math.round((1 - p.price / p.oldPrice) * 100)}% OFF</div>
+              <button onClick={() => setCart(cart + 1)} style={{ display: 'block', width: '100%', marginTop: '8px', background: '#0A7A42', color: 'white', border: 'none', padding: '9px', borderRadius: '8px', fontWeight: 700 }}>Add to Cart</button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div style={{ textAlign: 'center', padding: '20px', fontSize: '12px', color: '#888' }}>VELA - Nakivale Market Hub • Safe with MoMo Escrow</div>
     </div>
-  );
+  )
 }

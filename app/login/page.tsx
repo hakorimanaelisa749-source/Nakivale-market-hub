@@ -1,13 +1,27 @@
 'use client'
 import { useState } from 'react'
+import { useRouter } from 'next/navigation'
 
 export default function Login() {
+  const router = useRouter()
   const [phone, setPhone] = useState('')
   const [password, setPassword] = useState('')
   const [show, setShow] = useState(false)
 
+  const doLogin = () => {
+    if (!phone.trim() || !password.trim()) {
+      alert('Please enter phone and password')
+      return
+    }
+    // Save user so home page knows you are signed in
+    localStorage.setItem('vela_user', JSON.stringify({ phone, name: phone }))
+    alert('Welcome to VELA! Phone: ' + phone)
+    router.push('/')
+  }
+
   return (
     <div style={{ background: '#F5F5F5', minHeight: '100vh', fontFamily: 'sans-serif', padding: '20px' }}>
+      <div onClick={() => router.push('/')} style={{ cursor: 'pointer', fontWeight: 700, color: '#0A7A42' }}>← Back</div>
       <div style={{ textAlign: 'center', marginTop: '30px' }}>
         <div style={{ fontSize: '40px', fontWeight: 900, color: '#0A7A42' }}>VELA<span style={{ color: '#FF9900' }}>.</span></div>
         <h1 style={{ fontSize: '22px', marginTop: '10px' }}>Welcome Back</h1>
@@ -26,10 +40,10 @@ export default function Login() {
 
         <div style={{ textAlign: 'right', fontSize: '13px', color: '#0A7A42', fontWeight: 700, marginBottom: '15px' }}>Forgot password?</div>
 
-        <button onClick={() => alert('Welcome to VELA! Phone: ' + phone)} style={{ width: '100%', background: '#0A7A42', color: 'white', border: 'none', padding: '14px', borderRadius: '10px', fontWeight: 800, fontSize: '16px' }}>Login</button>
-        <button style={{ width: '100%', background: '#FFCC00', color: '#111', border: 'none', padding: '14px', borderRadius: '10px', fontWeight: 800, fontSize: '15px', marginTop: '10px' }}>Continue with MoMo</button>
+        <button onClick={doLogin} style={{ width: '100%', background: '#0A7A42', color: 'white', border: 'none', padding: '14px', borderRadius: '10px', fontWeight: 800, fontSize: '16px' }}>Login</button>
+        <button onClick={doLogin} style={{ width: '100%', background: '#FFCC00', color: '#111', border: 'none', padding: '14px', borderRadius: '10px', fontWeight: 800, fontSize: '15px', marginTop: '10px' }}>Continue with MoMo</button>
 
-        <div style={{ textAlign: 'center', marginTop: '15px', fontSize: '14px' }}>Don&apos;t have account? <span style={{ color: '#0A7A42', fontWeight: 800 }}>Sign Up</span></div>
+        <div style={{ textAlign: 'center', marginTop: '15px', fontSize: '14px' }}>Don&apos;t have account? <span onClick={() => router.push('/sign-up')} style={{ color: '#0A7A42', fontWeight: 800, cursor: 'pointer' }}>Sign Up</span></div>
       </div>
 
       <div style={{ textAlign: 'center', marginTop: '20px', fontSize: '12px', color: '#888' }}>🔒 Your money is safe with MoMo Escrow</div>

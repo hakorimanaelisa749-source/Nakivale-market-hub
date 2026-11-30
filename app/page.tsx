@@ -18,6 +18,7 @@ export default function Home() {
   const [cat, setCat] = useState('All')
   const [userLetter, setUserLetter] = useState('U')
   const [userName, setUserName] = useState('')
+  const [selected, setSelected] = useState<any>(null)
 
   useEffect(() => {
     const savedCart = localStorage.getItem('vela_cart')
@@ -44,19 +45,21 @@ export default function Home() {
   })
 
   return (
-    <div style={{ background: '#F5F5F5', minHeight: '100vh', fontFamily: 'sans-serif' }}>
+    <div style={{ background: '#FFF7F0', minHeight: '100vh', fontFamily: 'sans-serif' }}>
+      {/* HEADER - ORANGE */}
       <div style={{ background: 'white', padding: '12px 15px', display: 'flex', alignItems: 'center', gap: '10px', position: 'sticky', top: 0, zIndex: 10, boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
-        <div style={{ fontSize: '26px', fontWeight: 900, color: '#0A7A42' }}>VELA<span style={{ color: '#FF9900' }}>.</span></div>
-        <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search Jordan, handbag..." style={{ flex: 1, padding: '10px', borderRadius: '20px', border: '1px solid #ddd', outline: 'none' }} />
-        <div onClick={() => router.push('/cart')} style={{ position: 'relative', fontSize: '22px', cursor: 'pointer' }}>🛒{cart.length > 0 && <span style={{ position: 'absolute', top: -8, right: -8, background: '#FF9900', color: 'white', fontSize: '11px', padding: '2px 6px', borderRadius: '10px' }}>{cart.length}</span>}</div>
-        <div onClick={() => router.push('/login')} style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#0A7A42', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, cursor: 'pointer' }}>{userLetter}</div>
+        <div style={{ fontSize: '26px', fontWeight: 900, color: '#FF6B00' }}>VELA<span style={{ color: '#111' }}>.</span></div>
+        <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search Jordan, handbag..." style={{ flex: 1, padding: '10px', borderRadius: '20px', border: '1px solid #FFD9B8', outline: 'none', background: '#FFF7F0' }} />
+        <div onClick={() => router.push('/cart')} style={{ position: 'relative', fontSize: '22px', cursor: 'pointer' }}>🛒{cart.length > 0 && <span style={{ position: 'absolute', top: -8, right: -8, background: '#FF6B00', color: 'white', fontSize: '11px', padding: '2px 6px', borderRadius: '10px' }}>{cart.length}</span>}</div>
+        <div onClick={() => router.push('/login')} style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#FF6B00', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, cursor: 'pointer' }}>{userLetter}</div>
       </div>
 
-      <div style={{ background: 'linear-gradient(135deg,#0A7A42,#06532E)', color: 'white', padding: '25px 20px', margin: '12px', borderRadius: '16px' }}>
+      {/* HERO - ORANGE */}
+      <div style={{ background: 'linear-gradient(135deg,#FF6B00,#FF9900)', color: 'white', padding: '25px 20px', margin: '12px', borderRadius: '16px' }}>
         <h1 style={{ fontSize: '24px', lineHeight: '1.2' }}>{userName ? `Welcome back, ${userName}!` : 'Buy Safe in Nakivale.'}<br />{userName ? 'Ready to sell or buy today?' : 'Pay with MoMo Escrow.'}</h1>
         <p style={{ opacity: 0.9, margin: '10px 0', fontSize: '14px' }}>Money stays safe until you receive your product.</p>
-        <button onClick={() => window.scrollTo({ top: 500, behavior: 'smooth' })} style={{ background: '#FF9900', color: 'white', border: 'none', padding: '12px 20px', borderRadius: '8px', fontWeight: 800 }}>Buy Now ↓</button>
-        <button onClick={() => router.push('/sign-up')} style={{ background: 'white', color: '#0A7A42', border: 'none', padding: '12px 20px', borderRadius: '8px', fontWeight: 800, marginLeft: '8px' }}>Sell on VELA →</button>
+        <button onClick={() => window.scrollTo({ top: 500, behavior: 'smooth' })} style={{ background: 'white', color: '#FF6B00', border: 'none', padding: '12px 20px', borderRadius: '8px', fontWeight: 800 }}>Buy Now ↓</button>
+        <button onClick={() => router.push('/sign-up')} style={{ background: '#111', color: 'white', border: 'none', padding: '12px 20px', borderRadius: '8px', fontWeight: 800, marginLeft: '8px' }}>Sell on VELA →</button>
       </div>
 
       <div style={{ display: 'flex', gap: '8px', justifyContent: 'center', flexWrap: 'wrap', padding: '0 12px' }}>
@@ -65,26 +68,43 @@ export default function Home() {
         <span style={{ background: 'white', padding: '6px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: 600 }}>✔️ Verified Sellers</span>
       </div>
 
+      {/* CATEGORIES - ORANGE */}
       <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', padding: '15px 12px' }}>
         {['All', 'Jordan', 'Handbag', 'Phone', 'TV', 'Net'].map(c => (
-          <button key={c} onClick={() => setCat(c)} style={{ background: cat === c ? '#0A7A42' : 'white', color: cat === c ? 'white' : '#111', border: '1px solid #eee', padding: '8px 16px', borderRadius: '20px', whiteSpace: 'nowrap', fontWeight: 600 }}>{c}</button>
+          <button key={c} onClick={() => setCat(c)} style={{ background: cat === c ? '#FF6B00' : 'white', color: cat === c ? 'white' : '#111', border: '1px solid #FFE8D6', padding: '8px 16px', borderRadius: '20px', whiteSpace: 'nowrap', fontWeight: 600 }}>{c}</button>
         ))}
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', padding: '0 12px 30px' }}>
+      {/* PRODUCTS GRID - SMALL LIKE ALIBABA */}
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', padding: '0 12px 30px' }}>
         {filtered.map(p => (
-          <div key={p.id} style={{ background: 'white', borderRadius: '12px', overflow: 'hidden', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}>
-            <img onClick={() => router.push(`/product/${p.id}`)} src={p.img} alt={p.name} style={{ width: '100%', height: '150px', objectFit: 'cover', cursor: 'pointer' }} />
+          <div key={p.id} style={{ background: 'white', borderRadius: '14px', overflow: 'hidden', boxShadow: '0 2px 8px rgba(0,0,0,0.06)', border: '1px solid #FFE8D6' }}>
+            <img onClick={() => setSelected(p)} src={p.img} alt={p.name} style={{ width: '100%', height: '130px', objectFit: 'cover', cursor: 'pointer' }} />
             <div style={{ padding: '10px' }}>
-              <div onClick={() => router.push(`/product/${p.id}`)} style={{ fontSize: '13px', fontWeight: 600, height: '32px', overflow: 'hidden', cursor: 'pointer' }}>{p.name}</div>
-              <div style={{ fontSize: '12px', color: '#FF9900' }}>⭐ {p.rating} • {p.loc}</div>
-              <div style={{ margin: '5px 0' }}><span style={{ color: '#0A7A42', fontWeight: 900 }}>{p.price.toLocaleString()} UGX</span> <span style={{ color: '#999', textDecoration: 'line-through', fontSize: '12px' }}>{p.oldPrice.toLocaleString()}</span></div>
+              <div onClick={() => setSelected(p)} style={{ fontSize: '13px', fontWeight: 600, height: '32px', overflow: 'hidden', cursor: 'pointer' }}>{p.name}</div>
+              <div style={{ fontSize: '12px', color: '#FF6B00' }}>⭐ {p.rating} • {p.loc}</div>
+              <div style={{ margin: '5px 0' }}><span style={{ color: '#FF6B00', fontWeight: 900 }}>{p.price.toLocaleString()} UGX</span> <span style={{ color: '#999', textDecoration: 'line-through', fontSize: '12px' }}>{p.oldPrice.toLocaleString()}</span></div>
               <div style={{ background: '#FFF3E0', color: '#E65100', fontSize: '11px', padding: '3px 6px', borderRadius: '5px', display: 'inline-block', fontWeight: 700 }}>-{Math.round((1 - p.price / p.oldPrice) * 100)}% OFF</div>
-              <button onClick={() => addToCart(p)} style={{ display: 'block', width: '100%', marginTop: '8px', background: '#0A7A42', color: 'white', border: 'none', padding: '9px', borderRadius: '8px', fontWeight: 700 }}>Add to Cart</button>
+              <button onClick={() => addToCart(p)} style={{ display: 'block', width: '100%', marginTop: '8px', background: '#FF6B00', color: 'white', border: 'none', padding: '9px', borderRadius: '8px', fontWeight: 700 }}>Add to Cart</button>
             </div>
           </div>
         ))}
       </div>
+
+      {/* BIG IMAGE POPUP WHEN TAPPED */}
+      {selected && (
+        <div onClick={() => setSelected(null)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.9)', zIndex: 100, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '16px' }}>
+          <button onClick={() => setSelected(null)} style={{ position: 'absolute', top: '16px', right: '16px', background: 'white', width: '38px', height: '38px', borderRadius: '50%', border: 'none', fontWeight: 'bold', fontSize: '18px' }}>X</button>
+          <img src={selected.img} alt={selected.name} onClick={(e) => e.stopPropagation()} style={{ maxWidth: '100%', maxHeight: '65vh', borderRadius: '14px', objectFit: 'contain' }} />
+          <div onClick={(e) => e.stopPropagation()} style={{ background: 'white', width: '100%', maxWidth: '420px', borderRadius: '14px', padding: '16px', marginTop: '12px', textAlign: 'center' }}>
+            <div style={{ fontWeight: 800, fontSize: '17px' }}>{selected.name}</div>
+            <div style={{ fontSize: '13px', color: '#666', margin: '4px 0' }}>⭐ {selected.rating} • {selected.loc} • MoMo Escrow Protected</div>
+            <div style={{ fontWeight: 900, color: '#FF6B00', fontSize: '22px', margin: '6px 0' }}>{selected.price.toLocaleString()} UGX <span style={{ color: '#999', textDecoration: 'line-through', fontSize: '14px', fontWeight: 400 }}>{selected.oldPrice.toLocaleString()}</span></div>
+            <button onClick={() => { addToCart(selected); setSelected(null); }} style={{ width: '100%', background: '#FF6B00', color: 'white', border: 'none', padding: '13px', borderRadius: '10px', fontWeight: 800 }}>Add to Cart - Buy Safe</button>
+            <button onClick={() => router.push(`/product/${selected.id}`)} style={{ width: '100%', background: 'white', color: '#FF6B00', border: '2px solid #FF6B00', padding: '11px', borderRadius: '10px', fontWeight: 800, marginTop: '8px' }}>View Full Details →</button>
+          </div>
+        </div>
+      )}
 
       {/* Founder - Trust Section */}
       <div style={{ margin: '0 12px 20px', padding: '16px', background: 'white', borderRadius: '12px', display: 'flex', gap: '14px', alignItems: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}>
@@ -92,7 +112,7 @@ export default function Home() {
         <div>
           <div style={{ fontWeight: 800, fontSize: '15px' }}>Founded by Elisa H. in Nakivale</div>
           <div style={{ fontSize: '13px', color: '#555', margin: '6px 0' }}>Vela Shop Online is run by a real person in Nakivale. Real items, real people, fair prices.</div>
-          <div onClick={() => router.push('/about')} style={{ color: '#0A7A42', fontWeight: 700, fontSize: '13px', cursor: 'pointer' }}>More about Elisa →</div>
+          <div onClick={() => router.push('/about')} style={{ color: '#FF6B00', fontWeight: 700, fontSize: '13px', cursor: 'pointer' }}>More about Elisa →</div>
         </div>
       </div>
 

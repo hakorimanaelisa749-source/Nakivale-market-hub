@@ -85,6 +85,17 @@ export default function Home() {
           </div>
         ))}
       </div>
+
+      {/* Founder - Trust Section */}
+      <div style={{ margin: '0 12px 20px', padding: '16px', background: 'white', borderRadius: '12px', display: 'flex', gap: '14px', alignItems: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}>
+        <img src="/elisa.jpg" alt="Elisa H., Founder of Vela Shop Online" style={{ width: '70px', height: '70px', borderRadius: '50%', objectFit: 'cover' }} />
+        <div>
+          <div style={{ fontWeight: 800, fontSize: '15px' }}>Founded by Elisa H. in Nakivale</div>
+          <div style={{ fontSize: '13px', color: '#555', margin: '6px 0' }}>Vela Shop Online is run by a real person in Nakivale. Real items, real people, fair prices.</div>
+          <div onClick={() => router.push('/about')} style={{ color: '#0A7A42', fontWeight: 700, fontSize: '13px', cursor: 'pointer' }}>More about Elisa →</div>
+        </div>
+      </div>
+
       <div style={{ textAlign: 'center', padding: '20px', fontSize: '12px', color: '#888' }}>VELA - Nakivale Market Hub • Safe with MoMo Escrow</div>
     </div>
   )

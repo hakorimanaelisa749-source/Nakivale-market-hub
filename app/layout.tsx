@@ -8,6 +8,9 @@ export const metadata = {
   alternates: {
     canonical: 'https://vela-shop-online.netlify.app/',
   },
+  verification: {
+    google: "AeAf2tuPs3Xi8FsQmkhUgvv7VX_hhgPOfRwlDV8HeQo",
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

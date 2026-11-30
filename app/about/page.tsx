@@ -4,7 +4,7 @@ export default function AboutPage() {
       <h1>About Vela Shop Online</h1>
       
       <img 
-        src="/elisa.jpg" 
+        src="https://raw.githubusercontent.com/hakorimanaelisa749-source/Nakivale-market-hub/main/IMG-20260917-WA2890.jpg" 
         alt="Elisa H., Founder of Vela Shop Online"
         style={{ width: 220, borderRadius: 12 }}
       />

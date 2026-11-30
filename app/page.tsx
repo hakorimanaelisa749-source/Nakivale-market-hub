@@ -75,23 +75,23 @@ export default function Home() {
         ))}
       </div>
 
-      {/* PRODUCTS GRID - SMALL LIKE ALIBABA */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', padding: '0 12px 30px' }}>
+      {/* PRODUCTS GRID - SMALL LIKE ALIBABA - 5 IN A ROW */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '4px', padding: '0 4px 30px' }}>
         {filtered.map(p => (
-          <div key={p.id} style={{ background: 'white', borderRadius: '14px', overflow: 'hidden', boxShadow: '0 2px 8px rgba(0,0,0,0.06)', border: '1px solid #FFE8D6' }}>
-            <img onClick={() => setSelected(p)} src={p.img} alt={p.name} style={{ width: '100%', height: '130px', objectFit: 'cover', cursor: 'pointer' }} />
-            <div style={{ padding: '10px' }}>
-              <div onClick={() => setSelected(p)} style={{ fontSize: '13px', fontWeight: 600, height: '32px', overflow: 'hidden', cursor: 'pointer' }}>{p.name}</div>
-              <div style={{ fontSize: '12px', color: '#FF6B00' }}>⭐ {p.rating} • {p.loc}</div>
-              <div style={{ margin: '5px 0' }}><span style={{ color: '#FF6B00', fontWeight: 900 }}>{p.price.toLocaleString()} UGX</span> <span style={{ color: '#999', textDecoration: 'line-through', fontSize: '12px' }}>{p.oldPrice.toLocaleString()}</span></div>
-              <div style={{ background: '#FFF3E0', color: '#E65100', fontSize: '11px', padding: '3px 6px', borderRadius: '5px', display: 'inline-block', fontWeight: 700 }}>-{Math.round((1 - p.price / p.oldPrice) * 100)}% OFF</div>
-              <button onClick={() => addToCart(p)} style={{ display: 'block', width: '100%', marginTop: '8px', background: '#FF6B00', color: 'white', border: 'none', padding: '9px', borderRadius: '8px', fontWeight: 700 }}>Add to Cart</button>
+          <div key={p.id} style={{ background: 'white', borderRadius: '6px', overflow: 'hidden', border: '1px solid #FFE8D6' }}>
+            <img onClick={() => setSelected(p)} src={p.img} alt={p.name} style={{ width: '100%', height: '70px', objectFit: 'cover', cursor: 'pointer', display: 'block' }} />
+            <div style={{ padding: '4px' }}>
+              <div onClick={() => setSelected(p)} style={{ fontSize: '9px', fontWeight: 600, lineHeight: '11px', height: '22px', overflow: 'hidden', cursor: 'pointer' }}>{p.name}</div>
+              <div style={{ fontSize: '8px', color: '#FF6B00' }}>⭐ {p.rating} • {p.loc}</div>
+              <div style={{ margin: '2px 0' }}><span style={{ color: '#FF6B00', fontWeight: 900, fontSize: '10px' }}>{p.price.toLocaleString()}</span> <span style={{ color: '#999', textDecoration: 'line-through', fontSize: '8px' }}>{p.oldPrice.toLocaleString()}</span></div>
+              <div style={{ background: '#FFF3E0', color: '#E65100', fontSize: '8px', padding: '1px 3px', borderRadius: '3px', display: 'inline-block', fontWeight: 700 }}>-{Math.round((1 - p.price / p.oldPrice) * 100)}%</div>
+              <button onClick={() => addToCart(p)} style={{ display: 'block', width: '100%', marginTop: '4px', background: '#FF6B00', color: 'white', border: 'none', padding: '4px 2px', borderRadius: '4px', fontWeight: 700, fontSize: '9px' }}>Add +</button>
             </div>
           </div>
         ))}
       </div>
 
-      {/* BIG IMAGE POPUP WHEN TAPPED */}
+      {/* BIG IMAGE POPUP WHEN TAPPED - STAYS BIG */}
       {selected && (
         <div onClick={() => setSelected(null)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.9)', zIndex: 100, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '16px' }}>
           <button onClick={() => setSelected(null)} style={{ position: 'absolute', top: '16px', right: '16px', background: 'white', width: '38px', height: '38px', borderRadius: '50%', border: 'none', fontWeight: 'bold', fontSize: '18px' }}>X</button>

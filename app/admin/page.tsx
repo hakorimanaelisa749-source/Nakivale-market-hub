@@ -10,7 +10,6 @@ export default function Admin() {
   const [products, setProducts] = useState<any[]>([])
 
   useEffect(() => {
-    // If you already logged in as admin before, stay logged in
     if (localStorage.getItem('vela_admin') === 'yes') setIsAdmin(true)
     const s = localStorage.getItem('vela_shop')
     if (s) setShop(JSON.parse(s))
@@ -19,7 +18,6 @@ export default function Admin() {
   }, [])
 
   const loginAdmin = () => {
-    // CHANGE THIS PASSWORD TO YOUR OWN SECRET PASSWORD
     if (password === 'VELA123') {
       localStorage.setItem('vela_admin', 'yes')
       setIsAdmin(true)
@@ -42,7 +40,21 @@ export default function Admin() {
     alert('Shop rejected and removed.')
   }
 
-  // ===== ADMIN LOGIN - ONLY YOU KNOW PASSWORD =====
+  // ===== PRODUCT APPROVE - NEW =====
+  const approveProduct = (id: any, name: string) => {
+    const updated = products.map((x: any) => x.id === id ? { ...x, status: 'approved' } : x)
+    localStorage.setItem('vela_products', JSON.stringify(updated))
+    setProducts(updated)
+    alert(`✅ Approved "${name}" - Now live on Home!`)
+  }
+
+  const rejectProduct = (id: any, name: string) => {
+    if (!confirm(`Reject "${name}"? It will be deleted.`)) return
+    const updated = products.filter((x: any) => x.id !== id)
+    localStorage.setItem('vela_products', JSON.stringify(updated))
+    setProducts(updated)
+  }
+
   if (!isAdmin) {
     return (
       <div style={{ background: '#FFF7F0', minHeight: '100vh', fontFamily: 'sans-serif', padding: '20px', textAlign: 'center' }}>
@@ -59,7 +71,6 @@ export default function Admin() {
     )
   }
 
-  // ===== ADMIN DASHBOARD - YOU APPROVE HERE =====
   return (
     <div style={{ background: '#FFF7F0', minHeight: '100vh', fontFamily: 'sans-serif', padding: '15px' }}>
       <div style={{ display: 'flex', alignItems: 'center' }}>
@@ -82,11 +93,20 @@ export default function Admin() {
             </div>
           </div>
 
-          <div style={{ fontSize: '13px', color: '#555', marginTop: '10px' }}>Products waiting: {products.length}</div>
+          <div style={{ fontSize: '13px', color: '#555', marginTop: '10px' }}>Products waiting: {products.filter((p: any) => p.status === 'pending' || !p.status).length} • Approved: {products.filter((p: any) => p.status === 'approved').length}</div>
+
           {products.map((p: any) => (
-            <div key={p.id} style={{ display: 'flex', gap: '10px', alignItems: 'center', background: '#FFF7F0', padding: '8px', borderRadius: '10px', marginTop: '8px' }}>
-              <img src={p.img} alt={p.name} style={{ width: '45px', height: '45px', borderRadius: '8px', objectFit: 'cover' }} />
-              <div style={{ flex: 1, fontSize: '13px' }}><b>{p.name}</b><br />{p.price?.toLocaleString()} UGX • Stock: {p.stock}</div>
+            <div key={p.id} style={{ background: '#FFF7F0', padding: '8px', borderRadius: '10px', marginTop: '8px' }}>
+              <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+                <img src={p.img} alt={p.name} style={{ width: '45px', height: '45px', borderRadius: '8px', objectFit: 'cover' }} />
+                <div style={{ flex: 1, fontSize: '13px' }}><b>{p.name}</b><br />{p.price?.toLocaleString()} UGX • Stock: {p.stock}<br /><span style={{ fontSize: '11px', fontWeight: 700, color: p.status === 'approved' ? '#0A7A42' : '#E65100' }}>{p.status === 'approved' ? '✅ APPROVED - Live on Home' : '⏳ PENDING'}</span></div>
+              </div>
+              {p.status !== 'approved' && (
+                <div style={{ display: 'flex', gap: '6px', marginTop: '8px' }}>
+                  <button onClick={() => approveProduct(p.id, p.name)} style={{ flex: 1, background: '#0A7A42', color: 'white', border: 'none', padding: '8px', borderRadius: '8px', fontWeight: 800, fontSize: '12px' }}>✅ Approve Product</button>
+                  <button onClick={() => rejectProduct(p.id, p.name)} style={{ flex: 1, background: 'white', color: 'red', border: '1px solid red', padding: '8px', borderRadius: '8px', fontWeight: 800, fontSize: '12px' }}>❌ Reject</button>
+                </div>
+              )}
             </div>
           ))}
 
@@ -106,7 +126,8 @@ export default function Admin() {
         1. Seller creates shop → They see ⏳ Pending<br />
         2. You open <b>your-site.com/admin</b> → Login<br />
         3. You check photo, name, MoMo number - is it real?<br />
-        4. Tap ✅ APPROVE → Seller sees ✔️ Verified Seller and can sell
+        4. Tap ✅ APPROVE → Seller sees ✔️ Verified Seller and can sell<br />
+        5. Seller adds product → Tap ✅ Approve Product → It shows on Home
       </div>
     </div>
   )

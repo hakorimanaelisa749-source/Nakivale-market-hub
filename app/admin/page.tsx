@@ -8,6 +8,8 @@ export default function Admin() {
   const [password, setPassword] = useState('')
   const [shop, setShop] = useState<any>(null)
   const [products, setProducts] = useState<any[]>([])
+  const [viewProduct, setViewProduct] = useState<any>(null)
+  const [viewShopPhoto, setViewShopPhoto] = useState(false)
 
   useEffect(() => {
     if (localStorage.getItem('vela_admin') === 'yes') setIsAdmin(true)
@@ -40,11 +42,11 @@ export default function Admin() {
     alert('Shop rejected and removed.')
   }
 
-  // ===== PRODUCT APPROVE - NEW =====
   const approveProduct = (id: any, name: string) => {
     const updated = products.map((x: any) => x.id === id ? { ...x, status: 'approved' } : x)
     localStorage.setItem('vela_products', JSON.stringify(updated))
     setProducts(updated)
+    setViewProduct(null)
     alert(`✅ Approved "${name}" - Now live on Home!`)
   }
 
@@ -53,6 +55,7 @@ export default function Admin() {
     const updated = products.filter((x: any) => x.id !== id)
     localStorage.setItem('vela_products', JSON.stringify(updated))
     setProducts(updated)
+    setViewProduct(null)
   }
 
   if (!isAdmin) {
@@ -84,27 +87,45 @@ export default function Admin() {
       {shop && (
         <div style={{ background: 'white', padding: '16px', borderRadius: '14px', border: '1px solid #FFE8D6' }}>
           <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-            {shop.photo && <img src={shop.photo} alt="Shop" style={{ width: '60px', height: '60px', borderRadius: '10px', objectFit: 'cover' }} />}
+            {shop.photo && <img onClick={() => setViewShopPhoto(true)} src={shop.photo} alt="Shop" style={{ width: '70px', height: '70px', borderRadius: '10px', objectFit: 'cover', cursor: 'pointer', border: '2px solid #FF6B00' }} />}
             <div style={{ flex: 1 }}>
               <div style={{ fontWeight: 800, fontSize: '16px' }}>{shop.name}</div>
               <div style={{ fontSize: '13px', color: '#666' }}>{shop.category} • {shop.district}, {shop.zone} {shop.village}</div>
               <div style={{ fontSize: '13px', color: '#666' }}>📱 MoMo: {shop.momo}</div>
               <div style={{ marginTop: '4px' }}>Status: <span style={{ background: shop.status === 'pending' ? '#FFF3E0' : '#E8F5E9', color: shop.status === 'pending' ? '#E65100' : '#0A7A42', padding: '3px 10px', borderRadius: '12px', fontSize: '12px', fontWeight: 700 }}>{shop.status === 'pending' ? '⏳ PENDING' : '✅ APPROVED'}</span></div>
+              <div style={{ fontSize: '11px', color: '#FF6B00', marginTop: '3px' }}>👆 Tap shop photo to see BIG</div>
             </div>
           </div>
 
-          <div style={{ fontSize: '13px', color: '#555', marginTop: '10px' }}>Products waiting: {products.filter((p: any) => p.status === 'pending' || !p.status).length} • Approved: {products.filter((p: any) => p.status === 'approved').length}</div>
+          {/* ADMIN CHECKLIST - SHOP */}
+          <div style={{ background: '#FFF7F0', padding: '10px', borderRadius: '10px', marginTop: '12px', fontSize: '12px', lineHeight: '1.7' }}>
+            <b>🔍 CHECK BEFORE YOU APPROVE SHOP:</b><br />
+            □ Photo is clear, real shop / real person?<br />
+            □ Name is real, not rude / fake?<br />
+            □ MoMo number looks real? Call it if unsure<br />
+            □ Location is real in Nakivale?
+          </div>
+
+          <div style={{ fontSize: '13px', color: '#555', marginTop: '14px' }}>Products waiting: {products.filter((p: any) => p.status === 'pending' || !p.status).length} • Approved: {products.filter((p: any) => p.status === 'approved').length}</div>
 
           {products.map((p: any) => (
-            <div key={p.id} style={{ background: '#FFF7F0', padding: '8px', borderRadius: '10px', marginTop: '8px' }}>
-              <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-                <img src={p.img} alt={p.name} style={{ width: '45px', height: '45px', borderRadius: '8px', objectFit: 'cover' }} />
-                <div style={{ flex: 1, fontSize: '13px' }}><b>{p.name}</b><br />{p.price?.toLocaleString()} UGX • Stock: {p.stock}<br /><span style={{ fontSize: '11px', fontWeight: 700, color: p.status === 'approved' ? '#0A7A42' : '#E65100' }}>{p.status === 'approved' ? '✅ APPROVED - Live on Home' : '⏳ PENDING'}</span></div>
+            <div key={p.id} style={{ background: '#FFF7F0', padding: '10px', borderRadius: '10px', marginTop: '10px', border: '1px solid #FFE8D6' }}>
+              <div style={{ display: 'flex', gap: '12px' }}>
+                <img onClick={() => setViewProduct(p)} src={p.img} alt={p.name} style={{ width: '90px', height: '90px', borderRadius: '10px', objectFit: 'cover', cursor: 'pointer', border: '2px solid #FF6B00', flexShrink: 0 }} />
+                <div style={{ flex: 1, fontSize: '13px' }}>
+                  <b style={{ fontSize: '15px' }}>{p.name}</b><br />
+                  <span style={{ fontWeight: 800, color: '#FF6B00', fontSize: '15px' }}>{p.price?.toLocaleString()} UGX</span><br />
+                  Stock: {p.stock} • {p.category || ''}<br />
+                  {p.desc ? <span style={{ color: '#555' }}>{p.desc}</span> : <span style={{ color: '#999', fontSize: '12px' }}>No description given</span>}<br />
+                  <span style={{ fontSize: '11px', fontWeight: 700, color: p.status === 'approved' ? '#0A7A42' : '#E65100' }}>{p.status === 'approved' ? '✅ APPROVED - Live on Home' : '⏳ PENDING'}</span><br />
+                  <span style={{ fontSize: '11px', color: '#FF6B00' }}>👆 Tap photo to see BIG →</span>
+                </div>
               </div>
               {p.status !== 'approved' && (
-                <div style={{ display: 'flex', gap: '6px', marginTop: '8px' }}>
-                  <button onClick={() => approveProduct(p.id, p.name)} style={{ flex: 1, background: '#0A7A42', color: 'white', border: 'none', padding: '8px', borderRadius: '8px', fontWeight: 800, fontSize: '12px' }}>✅ Approve Product</button>
-                  <button onClick={() => rejectProduct(p.id, p.name)} style={{ flex: 1, background: 'white', color: 'red', border: '1px solid red', padding: '8px', borderRadius: '8px', fontWeight: 800, fontSize: '12px' }}>❌ Reject</button>
+                <div style={{ display: 'flex', gap: '6px', marginTop: '10px' }}>
+                  <button onClick={() => setViewProduct(p)} style={{ flex: 1, background: 'white', color: '#111', border: '1px solid #111', padding: '9px', borderRadius: '8px', fontWeight: 800, fontSize: '12px' }}>🔍 Inspect Big</button>
+                  <button onClick={() => approveProduct(p.id, p.name)} style={{ flex: 1, background: '#0A7A42', color: 'white', border: 'none', padding: '9px', borderRadius: '8px', fontWeight: 800, fontSize: '12px' }}>✅ Approve</button>
+                  <button onClick={() => rejectProduct(p.id, p.name)} style={{ flex: 1, background: 'white', color: 'red', border: '1px solid red', padding: '9px', borderRadius: '8px', fontWeight: 800, fontSize: '12px' }}>❌ Reject</button>
                 </div>
               )}
             </div>
@@ -123,12 +144,45 @@ export default function Admin() {
 
       <div style={{ background: 'white', padding: '14px', borderRadius: '12px', marginTop: '14px', fontSize: '13px', lineHeight: '1.6' }}>
         <b>How to approve - Your daily work as Owner:</b><br />
-        1. Seller creates shop → They see ⏳ Pending<br />
-        2. You open <b>your-site.com/admin</b> → Login<br />
-        3. You check photo, name, MoMo number - is it real?<br />
-        4. Tap ✅ APPROVE → Seller sees ✔️ Verified Seller and can sell<br />
-        5. Seller adds product → Tap ✅ Approve Product → It shows on Home
+        1. Tap product photo → See BIG → Check if real<br />
+        2. Check price - is it fair?<br />
+        3. Tap ✅ APPROVE → It shows on Home
       </div>
+
+      {/* BIG PRODUCT POPUP - INSPECT */}
+      {viewProduct && (
+        <div onClick={() => setViewProduct(null)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.92)', zIndex: 100, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '16px' }}>
+          <button onClick={() => setViewProduct(null)} style={{ position: 'absolute', top: '16px', right: '16px', background: 'white', width: '38px', height: '38px', borderRadius: '50%', border: 'none', fontWeight: 'bold', fontSize: '18px' }}>X</button>
+          <img src={viewProduct.img} alt={viewProduct.name} onClick={(e) => e.stopPropagation()} style={{ maxWidth: '100%', maxHeight: '55vh', borderRadius: '14px', objectFit: 'contain' }} />
+          <div onClick={(e) => e.stopPropagation()} style={{ background: 'white', width: '100%', maxWidth: '420px', borderRadius: '14px', padding: '16px', marginTop: '12px' }}>
+            <div style={{ fontWeight: 800, fontSize: '18px' }}>{viewProduct.name}</div>
+            <div style={{ fontSize: '13px', color: '#666', margin: '4px 0' }}>Price: <b style={{ color: '#FF6B00' }}>{viewProduct.price?.toLocaleString()} UGX</b> • Stock: {viewProduct.stock} • {viewProduct.category || ''}</div>
+            <div style={{ fontSize: '13px', color: '#555' }}>{viewProduct.desc || 'No description given by seller'}</div>
+            <div style={{ background: '#FFF7F0', padding: '10px', borderRadius: '10px', marginTop: '10px', fontSize: '12px', lineHeight: '1.7' }}>
+              <b>🔍 YOUR CHECKLIST:</b><br />
+              □ Photo clear? Not blurry / not stolen from Google?<br />
+              □ Product matches name? Basket = Basket?<br />
+              □ Price fair? Not scam price?<br />
+              □ No rude / illegal / stolen item?
+            </div>
+            <div style={{ display: 'flex', gap: '8px', marginTop: '12px' }}>
+              <button onClick={() => approveProduct(viewProduct.id, viewProduct.name)} style={{ flex: 1, background: '#0A7A42', color: 'white', border: 'none', padding: '13px', borderRadius: '10px', fontWeight: 800 }}>✅ Approve - Show on Home</button>
+              <button onClick={() => rejectProduct(viewProduct.id, viewProduct.name)} style={{ flex: 1, background: 'white', color: 'red', border: '1px solid red', padding: '13px', borderRadius: '10px', fontWeight: 800 }}>❌ Reject</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* BIG SHOP PHOTO POPUP */}
+      {viewShopPhoto && shop?.photo && (
+        <div onClick={() => setViewShopPhoto(false)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.92)', zIndex: 100, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '16px' }}>
+          <button onClick={() => setViewShopPhoto(false)} style={{ position: 'absolute', top: '16px', right: '16px', background: 'white', width: '38px', height: '38px', borderRadius: '50%', border: 'none', fontWeight: 'bold', fontSize: '18px' }}>X</button>
+          <img src={shop.photo} alt={shop.name} style={{ maxWidth: '100%', maxHeight: '70vh', borderRadius: '14px', objectFit: 'contain' }} />
+          <div style={{ background: 'white', width: '100%', maxWidth: '420px', borderRadius: '14px', padding: '16px', marginTop: '12px', textAlign: 'center' }}>
+            <b>{shop.name}</b><br /><span style={{ fontSize: '13px', color: '#666' }}>{shop.category} • {shop.district}, {shop.zone}</span><br /><span style={{ fontSize: '13px' }}>📱 MoMo: {shop.momo}</span>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

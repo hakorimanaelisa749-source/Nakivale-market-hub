@@ -18,6 +18,7 @@ export default function Home() {
   const [cat, setCat] = useState('All')
   const [userLetter, setUserLetter] = useState('U')
   const [userName, setUserName] = useState('')
+  const [isLoggedIn, setIsLoggedIn] = useState(false)
   const [selected, setSelected] = useState<any>(null)
 
   useEffect(() => {
@@ -29,6 +30,7 @@ export default function Home() {
       const name = u.name || u.phone || 'U'
       setUserName(name)
       setUserLetter(name.charAt(0).toUpperCase())
+      setIsLoggedIn(true)
     }
   }, [])
 
@@ -36,6 +38,25 @@ export default function Home() {
     const newCart = [...cart, p]
     setCart(newCart)
     localStorage.setItem('vela_cart', JSON.stringify(newCart))
+  }
+
+  // SCREEN 1 LOGIC: Where does Sign-In go?
+  const handleAvatarClick = () => {
+    if (isLoggedIn) {
+      router.push('/seller')
+    } else {
+      router.push('/login')
+    }
+  }
+
+  const handleSellClick = () => {
+    // New seller -> sign-up with ?type=seller so sign-up knows he wants to SELL
+    // Old seller -> login will send him to /seller
+    if (isLoggedIn) {
+      router.push('/seller')
+    } else {
+      router.push('/sign-up?type=seller')
+    }
   }
 
   const filtered = products.filter(p => {
@@ -51,15 +72,30 @@ export default function Home() {
         <div style={{ fontSize: '26px', fontWeight: 900, color: '#FF6B00' }}>VELA<span style={{ color: '#111' }}>.</span></div>
         <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search Jordan, handbag..." style={{ flex: 1, padding: '10px', borderRadius: '20px', border: '1px solid #FFD9B8', outline: 'none', background: '#FFF7F0' }} />
         <div onClick={() => router.push('/cart')} style={{ position: 'relative', fontSize: '22px', cursor: 'pointer' }}>🛒{cart.length > 0 && <span style={{ position: 'absolute', top: -8, right: -8, background: '#FF6B00', color: 'white', fontSize: '11px', padding: '2px 6px', borderRadius: '10px' }}>{cart.length}</span>}</div>
-        <div onClick={() => router.push('/login')} style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#FF6B00', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, cursor: 'pointer' }}>{userLetter}</div>
+        <div onClick={handleAvatarClick} style={{ width: '32px', height: '32px', borderRadius: '50%', background: isLoggedIn ? '#FF6B00' : '#111', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, cursor: 'pointer' }}>{isLoggedIn ? userLetter : '👤'}</div>
       </div>
 
-      {/* HERO - ORANGE */}
+      {/* HERO - SCREEN 1 - BUY OR SELL */}
       <div style={{ background: 'linear-gradient(135deg,#FF6B00,#FF9900)', color: 'white', padding: '25px 20px', margin: '12px', borderRadius: '16px' }}>
-        <h1 style={{ fontSize: '24px', lineHeight: '1.2' }}>{userName ? `Welcome back, ${userName}!` : 'Buy Safe in Nakivale.'}<br />{userName ? 'Ready to sell or buy today?' : 'Pay with MoMo Escrow.'}</h1>
+        <h1 style={{ fontSize: '24px', lineHeight: '1.2' }}>{userName && isLoggedIn ? `Welcome back, ${userName}!` : 'Buy Safe in Nakivale.'}<br />{userName && isLoggedIn ? 'Ready to sell or buy today?' : 'Pay with MoMo Escrow.'}</h1>
         <p style={{ opacity: 0.9, margin: '10px 0', fontSize: '14px' }}>Money stays safe until you receive your product.</p>
-        <button onClick={() => window.scrollTo({ top: 500, behavior: 'smooth' })} style={{ background: 'white', color: '#FF6B00', border: 'none', padding: '12px 20px', borderRadius: '8px', fontWeight: 800 }}>Buy Now ↓</button>
-        <button onClick={() => router.push('/sign-up')} style={{ background: '#111', color: 'white', border: 'none', padding: '12px 20px', borderRadius: '8px', fontWeight: 800, marginLeft: '8px' }}>Sell on VELA →</button>
+        <div style={{ display: 'flex', gap: '8px' }}>
+          <button onClick={() => window.scrollTo({ top: 550, behavior: 'smooth' })} style={{ flex: 1, background: 'white', color: '#FF6B00', border: 'none', padding: '14px 10px', borderRadius: '10px', fontWeight: 800 }}>🛍️ Buy on VELA</button>
+          <button onClick={handleSellClick} style={{ flex: 1, background: '#111', color: 'white', border: 'none', padding: '14px 10px', borderRadius: '10px', fontWeight: 800 }}>🏪 Sell on VELA →</button>
+        </div>
+        <div style={{ textAlign: 'center', marginTop: '10px', fontSize: '12px', opacity: 0.9 }}>
+          Already a seller? <span onClick={() => router.push('/login')} style={{ textDecoration: 'underline', fontWeight: 800, cursor: 'pointer' }}>Sign In to your Shop</span>
+        </div>
+      </div>
+
+      {/* SELL BANNER - SCREEN 1 SECOND CHANCE */}
+      <div style={{ margin: '0 12px 12px', padding: '16px', background: 'white', borderRadius: '14px', display: 'flex', gap: '12px', alignItems: 'center', border: '1px solid #FFE8D6' }}>
+        <div style={{ fontSize: '32px' }}>🏪</div>
+        <div style={{ flex: 1 }}>
+          <div style={{ fontWeight: 800, fontSize: '15px' }}>Have something to sell?</div>
+          <div style={{ fontSize: '13px', color: '#666' }}>Open your shop in 2 minutes. Boda picks, VELA pays you.</div>
+        </div>
+        <button onClick={handleSellClick} style={{ background: '#FF6B00', color: 'white', border: 'none', padding: '10px 14px', borderRadius: '8px', fontWeight: 800, whiteSpace: 'nowrap' }}>Start Selling →</button>
       </div>
 
       <div style={{ display: 'flex', gap: '8px', justifyContent: 'center', flexWrap: 'wrap', padding: '0 12px' }}>

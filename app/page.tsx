@@ -18,20 +18,45 @@ export default function Home() {
   const [cat, setCat] = useState('All')
   const [userLetter, setUserLetter] = useState('U')
   const [userName, setUserName] = useState('')
+  const [shopPhoto, setShopPhoto] = useState('')
   const [isLoggedIn, setIsLoggedIn] = useState(false)
   const [selected, setSelected] = useState<any>(null)
 
   useEffect(() => {
     const savedCart = localStorage.getItem('vela_cart')
     if (savedCart) setCart(JSON.parse(savedCart))
+
+    // FIX: Never use phone as name. Phone starts with 0 and is all numbers.
+    const isPhoneNumber = (s: string) => {
+      const clean = s.replace(/[\s+]/g, '')
+      return /^0\d{8,}$/.test(clean) || /^\+256\d{8,}$/.test(clean)
+    }
+
+    let finalName = ''
+    let finalPhoto = ''
+
+    // 1. Try SHOP name first - Elisa electronics -> E
+    const savedShop = localStorage.getItem('vela_shop')
+    if (savedShop) {
+      const shop = JSON.parse(savedShop)
+      if (shop.name && !isPhoneNumber(shop.name)) finalName = shop.name
+      if (shop.photo) finalPhoto = shop.photo
+    }
+
+    // 2. Try USER name - only if it is NOT a phone number
     const savedUser = localStorage.getItem('vela_user')
     if (savedUser) {
       const u = JSON.parse(savedUser)
-      const name = u.name || u.phone || 'U'
-      setUserName(name)
-      setUserLetter(name.charAt(0).toUpperCase())
+      if (!finalName && u.name && !isPhoneNumber(u.name)) finalName = u.name
+      // If user name is phone, ignore it - keep shop name
       setIsLoggedIn(true)
     }
+
+    if (finalName) {
+      setUserName(finalName)
+      setUserLetter(finalName.charAt(0).toUpperCase()) // Elisa -> E, not 0/O
+    }
+    if (finalPhoto) setShopPhoto(finalPhoto)
   }, [])
 
   const addToCart = (p: any) => {
@@ -40,7 +65,6 @@ export default function Home() {
     localStorage.setItem('vela_cart', JSON.stringify(newCart))
   }
 
-  // SCREEN 1 LOGIC: Where does Sign-In go?
   const handleAvatarClick = () => {
     if (isLoggedIn) {
       router.push('/seller')
@@ -50,8 +74,6 @@ export default function Home() {
   }
 
   const handleSellClick = () => {
-    // New seller -> sign-up with ?type=seller so sign-up knows he wants to SELL
-    // Old seller -> login will send him to /seller
     if (isLoggedIn) {
       router.push('/seller')
     } else {
@@ -88,7 +110,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* SELL BANNER - SCREEN 1 SECOND CHANCE */}
+      {/* SELL BANNER */}
       <div style={{ margin: '0 12px 12px', padding: '16px', background: 'white', borderRadius: '14px', display: 'flex', gap: '12px', alignItems: 'center', border: '1px solid #FFE8D6' }}>
         <div style={{ fontSize: '32px' }}>🏪</div>
         <div style={{ flex: 1 }}>
@@ -104,14 +126,14 @@ export default function Home() {
         <span style={{ background: 'white', padding: '6px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: 600 }}>✔️ Verified Sellers</span>
       </div>
 
-      {/* CATEGORIES - ORANGE */}
+      {/* CATEGORIES */}
       <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', padding: '15px 12px' }}>
         {['All', 'Jordan', 'Handbag', 'Phone', 'TV', 'Net'].map(c => (
           <button key={c} onClick={() => setCat(c)} style={{ background: cat === c ? '#FF6B00' : 'white', color: cat === c ? 'white' : '#111', border: '1px solid #FFE8D6', padding: '8px 16px', borderRadius: '20px', whiteSpace: 'nowrap', fontWeight: 600 }}>{c}</button>
         ))}
       </div>
 
-      {/* PRODUCTS GRID - SMALL LIKE ALIBABA - 5 IN A ROW */}
+      {/* PRODUCTS GRID */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '4px', padding: '0 4px 30px' }}>
         {filtered.map(p => (
           <div key={p.id} style={{ background: 'white', borderRadius: '6px', overflow: 'hidden', border: '1px solid #FFE8D6' }}>
@@ -127,7 +149,7 @@ export default function Home() {
         ))}
       </div>
 
-      {/* BIG IMAGE POPUP WHEN TAPPED - STAYS BIG */}
+      {/* BIG IMAGE POPUP */}
       {selected && (
         <div onClick={() => setSelected(null)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.9)', zIndex: 100, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '16px' }}>
           <button onClick={() => setSelected(null)} style={{ position: 'absolute', top: '16px', right: '16px', background: 'white', width: '38px', height: '38px', borderRadius: '50%', border: 'none', fontWeight: 'bold', fontSize: '18px' }}>X</button>
@@ -142,13 +164,17 @@ export default function Home() {
         </div>
       )}
 
-      {/* Founder - Trust Section */}
+      {/* Founder - FIXED: No more /elisa.jpg broken O, now uses your shop photo + E letter */}
       <div style={{ margin: '0 12px 20px', padding: '16px', background: 'white', borderRadius: '12px', display: 'flex', gap: '14px', alignItems: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}>
-        <img src="/elisa.jpg" alt="Elisa H., Founder of Vela Shop Online" style={{ width: '70px', height: '70px', borderRadius: '50%', objectFit: 'cover' }} />
+        {shopPhoto ? (
+          <img src={shopPhoto} alt={userName} style={{ width: '70px', height: '70px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} />
+        ) : (
+          <div style={{ width: '70px', height: '70px', borderRadius: '50%', background: '#FF6B00', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: '30px', flexShrink: 0 }}>{userLetter}</div>
+        )}
         <div>
-          <div style={{ fontWeight: 800, fontSize: '15px' }}>Founded by Elisa H. in Nakivale</div>
+          <div style={{ fontWeight: 800, fontSize: '15px' }}>Founded by {userName || 'Elisa H.'} in Nakivale</div>
           <div style={{ fontSize: '13px', color: '#555', margin: '6px 0' }}>Vela Shop Online is run by a real person in Nakivale. Real items, real people, fair prices.</div>
-          <div onClick={() => router.push('/about')} style={{ color: '#FF6B00', fontWeight: 700, fontSize: '13px', cursor: 'pointer' }}>More about Elisa →</div>
+          <div onClick={() => router.push('/about')} style={{ color: '#FF6B00', fontWeight: 700, fontSize: '13px', cursor: 'pointer' }}>More about {userName || 'Elisa'} →</div>
         </div>
       </div>
 

@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 
 export default function AddProduct() {
@@ -12,9 +12,25 @@ export default function AddProduct() {
   const [img, setImg] = useState('')
   const [loading, setLoading] = useState(false)
 
+  // 2 SEPARATE INPUTS - Gallery vs Camera
+  const galleryRef = useRef<HTMLInputElement>(null)
+  const cameraRef = useRef<HTMLInputElement>(null)
+
+  const handlePhoto = (e: any) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    const reader = new FileReader()
+    reader.onload = () => setImg(reader.result as string)
+    reader.readAsDataURL(file)
+  }
+
   const saveProduct = () => {
     if (!name.trim() || !price.trim()) {
       alert('Please fill Product Name and Price')
+      return
+    }
+    if (!img) {
+      alert('Please add a product photo first - Gallery or Take Photo')
       return
     }
     setLoading(true)
@@ -25,7 +41,7 @@ export default function AddProduct() {
       oldPrice: Number(oldPrice) || Number(price),
       stock: Number(stock) || 1,
       desc,
-      img: img || 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400',
+      img,
       loc: 'Nakivale',
       rating: 5.0,
       status: 'pending'
@@ -49,9 +65,29 @@ export default function AddProduct() {
       </div>
 
       <div style={{ background: 'white', padding: '18px', borderRadius: '16px', marginTop: '14px', border: '1px solid #FFE8D6' }}>
-        <label style={{ fontSize: '13px', fontWeight: 700 }}>Product Photo Link *</label>
-        <input value={img} onChange={e => setImg(e.target.value)} placeholder="Paste image link - or leave empty for sample" style={{ width: '100%', padding: '12px', margin: '6px 0 12px', borderRadius: '10px', border: '1px solid #ddd', boxSizing: 'border-box' }} />
-        {img && <img src={img} alt="Preview" style={{ width: '100%', height: '140px', objectFit: 'cover', borderRadius: '10px', marginBottom: '12px' }} />}
+        <label style={{ fontSize: '13px', fontWeight: 700 }}>Product Photo *</label>
+
+        {/* HIDDEN INPUTS */}
+        <input ref={galleryRef} type="file" accept="image/*" onChange={handlePhoto} style={{ display: 'none' }} />
+        <input ref={cameraRef} type="file" accept="image/*" capture="environment" onChange={handlePhoto} style={{ display: 'none' }} />
+
+        {/* PREVIEW OR PLACEHOLDER */}
+        {img ? (
+          <img src={img} alt="Product preview" style={{ width: '100%', height: '200px', objectFit: 'cover', borderRadius: '12px', margin: '8px 0 10px' }} />
+        ) : (
+          <div style={{ border: '2px dashed #FFD9B8', borderRadius: '12px', padding: '20px', textAlign: 'center', margin: '8px 0 10px', background: '#FFF7F0' }}>
+            <div style={{ fontSize: '36px' }}>📸</div>
+            <div style={{ fontWeight: 700, color: '#FF6B00' }}>No photo yet</div>
+            <div style={{ fontSize: '12px', color: '#888' }}>Choose from Gallery or Take Photo below</div>
+          </div>
+        )}
+
+        {/* 2 BUTTONS - GALLERY + CAMERA */}
+        <div style={{ display: 'flex', gap: '8px', marginBottom: '14px' }}>
+          <button type="button" onClick={() => galleryRef.current?.click()} style={{ flex: 1, background: '#FFF7F0', color: '#FF6B00', border: '2px solid #FF6B00', padding: '12px 8px', borderRadius: '10px', fontWeight: 800, fontSize: '14px' }}>📁 Gallery<br /><span style={{ fontSize: '11px', fontWeight: 600, color: '#666' }}>Choose photo</span></button>
+          <button type="button" onClick={() => cameraRef.current?.click()} style={{ flex: 1, background: '#FF6B00', color: 'white', border: 'none', padding: '12px 8px', borderRadius: '10px', fontWeight: 800, fontSize: '14px' }}>📸 Take Photo<br /><span style={{ fontSize: '11px', fontWeight: 600, opacity: 0.9 }}>Open camera</span></button>
+        </div>
+        {img && <button type="button" onClick={() => setImg('')} style={{ width: '100%', background: 'white', color: 'red', border: '1px solid #FFCCCC', padding: '9px', borderRadius: '8px', fontWeight: 700, marginBottom: '14px' }}>Remove Photo ✕</button>}
 
         <label style={{ fontSize: '13px', fontWeight: 700 }}>Product Name *</label>
         <input value={name} onChange={e => setName(e.target.value)} placeholder="e.g. Jordan 1 Retro" style={{ width: '100%', padding: '12px', margin: '6px 0 12px', borderRadius: '10px', border: '1px solid #ddd', boxSizing: 'border-box' }} />

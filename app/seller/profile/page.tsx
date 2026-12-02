@@ -18,6 +18,11 @@ export default function SellerProfile() {
   const rating = shop?.rating || 4.8
   const reviews = shop?.reviews || 124
 
+  const chatSeller = () => {
+    const firstProduct = products[0]
+    router.push(`/chat?seller=${encodeURIComponent(shopName)}&product=${encodeURIComponent(firstProduct?.name || 'Product')}&price=${(firstProduct?.price || 0).toLocaleString()}&img=${encodeURIComponent(firstProduct?.img || '')}`)
+  }
+
   return (
     <div style={{ background: '#FFF7F0', minHeight: '100vh', fontFamily: 'sans-serif', padding: '15px' }}>
       <div onClick={() => router.push('/seller')} style={{ cursor: 'pointer', fontWeight: 700, color: '#FF6B00' }}>← Back to Dashboard</div>
@@ -50,7 +55,7 @@ export default function SellerProfile() {
 
         <div style={{ display: 'flex', gap: '8px', marginTop: '14px' }}>
           <button onClick={() => router.push('/seller/add-product')} style={{ flex: 1, background: '#FF6B00', color: 'white', border: 'none', padding: '12px', borderRadius: '10px', fontWeight: 800 }}>+ Add Product</button>
-          <button onClick={() => alert('Chat opened - buyer can chat with seller')} style={{ flex: 1, background: 'white', color: '#FF6B00', border: '2px solid #FF6B00', padding: '10px', borderRadius: '10px', fontWeight: 800 }}>💬 Chat Seller</button>
+          <button onClick={chatSeller} style={{ flex: 1, background: 'white', color: '#FF6B00', border: '2px solid #FF6B00', padding: '10px', borderRadius: '10px', fontWeight: 800 }}>💬 Chat Seller</button>
         </div>
       </div>
 
@@ -70,10 +75,10 @@ export default function SellerProfile() {
       {products.length === 0 ? (
         <div style={{ background: 'white', padding: '16px', borderRadius: '12px', textAlign: 'center', color: '#888', fontSize: '13px' }}>No products yet. Add your first product.</div>
       ) : products.map((p: any) => (
-        <div key={p.id} style={{ background: 'white', padding: '12px', borderRadius: '12px', display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '8px' }}>
+        <div key={p.id} onClick={() => router.push(`/product/${p.id}`)} style={{ background: 'white', padding: '12px', borderRadius: '12px', display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '8px', cursor: 'pointer' }}>
           <img src={p.img} alt={p.name} style={{ width: '60px', height: '60px', borderRadius: '8px', objectFit: 'cover' }} />
           <div style={{ flex: 1 }}><div style={{ fontWeight: 700 }}>{p.name}</div><div style={{ fontSize: '13px', color: '#FF6B00', fontWeight: 800 }}>{p.price?.toLocaleString()} UGX</div></div>
-          <button onClick={() => router.push('/tracking')} style={{ background: '#FFF3E0', color: '#E65100', border: 'none', padding: '8px 10px', borderRadius: '8px', fontWeight: 800, fontSize: '12px' }}>Track Boda →</button>
+          <button onClick={(e) => { e.stopPropagation(); router.push('/tracking') }} style={{ background: '#FFF3E0', color: '#E65100', border: 'none', padding: '8px 10px', borderRadius: '8px', fontWeight: 800, fontSize: '12px' }}>Track Boda →</button>
         </div>
       ))}
     </div>

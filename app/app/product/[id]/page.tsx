@@ -57,7 +57,8 @@ export default function Product() {
   }
 
   const chatSeller = () => {
-    router.push(`/chat?seller=${encodeURIComponent(sellerName)}&product=${encodeURIComponent(product.name)}&price=${price.toLocaleString()}&img=${encodeURIComponent(product.img)}`)
+    // FIXED: No &img= in link - photo is loaded by Chat page from storage, so link stays short
+    router.push(`/chat?seller=${encodeURIComponent(sellerName)}&product=${encodeURIComponent(product.name)}&price=${price.toLocaleString()}`)
   }
 
   return (

@@ -1,25 +1,48 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useRouter, useParams } from 'next/navigation'
 
 const products = [
-  { id: 1, name: 'Jordan 1 Retro - Nakivale', price: 150000, oldPrice: 220000, img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800', loc: 'Nakivale', rating: 4.8, desc: 'Original Jordan 1 Retro, strong sole, comfortable for daily wear. Delivery today in Nakivale. Verified seller, money protected by MoMo Escrow.' },
-  { id: 2, name: 'Leather Handbag - Premium', price: 180000, oldPrice: 250000, img: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800', loc: 'Kampala', rating: 4.9, desc: 'Original leather, strong zip, fits phone, wallet and keys. Delivery today in Nakivale. Verified seller, money protected by MoMo Escrow.' },
-  { id: 3, name: 'Samsung Galaxy A14', price: 420000, oldPrice: 550000, img: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800', loc: 'Mbarara', rating: 4.7, desc: 'Samsung Galaxy A14, good battery, clear camera. Tested before delivery. Verified seller, money protected by MoMo Escrow.' },
-  { id: 4, name: 'Smart TV 32 inch', price: 550000, oldPrice: 680000, img: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800', loc: 'Nakivale', rating: 4.6, desc: 'Smart TV 32 inch, HD, with remote and warranty. Delivery and setup in Nakivale. Verified seller, money protected by MoMo Escrow.' },
-  { id: 5, name: 'Mosquito Net - Double', price: 35000, oldPrice: 50000, img: 'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=800', loc: 'Nakivale', rating: 4.8, desc: 'Double mosquito net, strong and long lasting. Protect your family. Delivery today in Nakivale.' },
-  { id: 6, name: 'Sneakers Air Max', price: 120000, oldPrice: 180000, img: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800', loc: 'Kampala', rating: 4.5, desc: 'Air Max Sneakers, light and comfortable. All sizes available. Delivery today in Nakivale.' },
+  { id: 1, name: 'Jordan 1 Retro - Nakivale', price: 150000, oldPrice: 220000, img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800', loc: 'Nakivale', rating: 4.8, desc: 'Original Jordan 1 Retro, strong sole, comfortable for daily wear. Delivery today in Nakivale. Verified seller, money protected by MoMo Escrow.', seller: "Amina's Shop" },
+  { id: 2, name: 'Leather Handbag - Premium', price: 180000, oldPrice: 250000, img: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800', loc: 'Kampala', rating: 4.9, desc: 'Original leather, strong zip, fits phone, wallet and keys. Delivery today in Nakivale. Verified seller, money protected by MoMo Escrow.', seller: "Amina's Shop" },
+  { id: 3, name: 'Samsung Galaxy A14', price: 420000, oldPrice: 550000, img: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800', loc: 'Mbarara', rating: 4.7, desc: 'Samsung Galaxy A14, good battery, clear camera. Tested before delivery. Verified seller, money protected by MoMo Escrow.', seller: "Amina's Shop" },
+  { id: 4, name: 'Smart TV 32 inch', price: 550000, oldPrice: 680000, img: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800', loc: 'Nakivale', rating: 4.6, desc: 'Smart TV 32 inch, HD, with remote and warranty. Delivery and setup in Nakivale. Verified seller, money protected by MoMo Escrow.', seller: "Amina's Shop" },
+  { id: 5, name: 'Mosquito Net - Double', price: 35000, oldPrice: 50000, img: 'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=800', loc: 'Nakivale', rating: 4.8, desc: 'Double mosquito net, strong and long lasting. Protect your family. Delivery today in Nakivale.', seller: "Amina's Shop" },
+  { id: 6, name: 'Sneakers Air Max', price: 120000, oldPrice: 180000, img: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800', loc: 'Kampala', rating: 4.5, desc: 'Air Max Sneakers, light and comfortable. All sizes available. Delivery today in Nakivale.', seller: "Amina's Shop" },
 ]
 
 export default function Product() {
   const router = useRouter()
   const params = useParams()
-  const id = Number(params.id)
-  const product = products.find(p => p.id === id) || products[1]
+  const id = params.id
+  const [product, setProduct] = useState<any>(products[1])
+
+  useEffect(() => {
+    // 1. Try default products (id = 1,2,3...)
+    let found: any = products.find(p => String(p.id) === String(id))
+    // 2. Try seller products (id can be long like 123456789)
+    if (!found) {
+      const saved = localStorage.getItem('vela_products')
+      if (saved) {
+        const sellerProducts = JSON.parse(saved)
+        found = sellerProducts.find((p: any) => String(p.id) === String(id))
+      }
+    }
+    if (found) setProduct(found)
+    // 3. Try shop name for seller name
+    const s = localStorage.getItem('vela_shop')
+    if (s) {
+      const shop = JSON.parse(s)
+      if (shop.name && found && !found.seller) {
+        setProduct({ ...found, seller: shop.name })
+      }
+    }
+  }, [id])
 
   const [qty, setQty] = useState(1)
-  const price = product.price
-  const oldPrice = product.oldPrice
+  const price = product.price || 0
+  const oldPrice = product.oldPrice || product.price || 0
+  const sellerName = product.seller || product.shopName || "Amina's Shop"
 
   const addToCart = () => {
     const saved = JSON.parse(localStorage.getItem('vela_cart') || '[]')
@@ -33,6 +56,10 @@ export default function Product() {
     router.push('/checkout')
   }
 
+  const chatSeller = () => {
+    router.push(`/chat?seller=${encodeURIComponent(sellerName)}&product=${encodeURIComponent(product.name)}&price=${price.toLocaleString()}&img=${encodeURIComponent(product.img)}`)
+  }
+
   return (
     <div style={{ background: '#F5F5F5', minHeight: '100vh', fontFamily: 'sans-serif', paddingBottom: '90px' }}>
       <div style={{ background: 'white', padding: '12px 15px', display: 'flex', gap: '10px', alignItems: 'center' }}>
@@ -44,14 +71,14 @@ export default function Product() {
       <img src={product.img} alt={product.name} style={{ width: '100%', height: '320px', objectFit: 'cover' }} />
 
       <div style={{ background: 'white', padding: '15px', marginTop: '8px' }}>
-        <div style={{ background: '#FF9900', color: 'white', display: 'inline-block', padding: '4px 10px', borderRadius: '20px', fontSize: '12px', fontWeight: 700 }}>-{Math.round((1 - price / oldPrice) * 100)}% OFF TODAY</div>
+        <div style={{ background: '#FF9900', color: 'white', display: 'inline-block', padding: '4px 10px', borderRadius: '20px', fontSize: '12px', fontWeight: 700 }}>-{oldPrice > price ? Math.round((1 - price / oldPrice) * 100) : 0}% OFF TODAY</div>
         <h1 style={{ fontSize: '20px', margin: '10px 0 5px' }}>{product.name}</h1>
-        <div style={{ color: '#FF9900', fontSize: '14px' }}>⭐ {product.rating} (128 reviews) • {product.loc}</div>
+        <div style={{ color: '#FF9900', fontSize: '14px' }}>⭐ {product.rating || 4.8} (128 reviews) • {product.loc || 'Nakivale'}</div>
         <div style={{ marginTop: '10px' }}>
           <span style={{ fontSize: '24px', color: '#0A7A42', fontWeight: 900 }}>{price.toLocaleString()} UGX</span>
           <span style={{ textDecoration: 'line-through', color: '#999', marginLeft: '8px' }}>{oldPrice.toLocaleString()} UGX</span>
         </div>
-        <p style={{ color: '#666', fontSize: '14px', lineHeight: '1.5' }}>{product.desc}</p>
+        <p style={{ color: '#666', fontSize: '14px', lineHeight: '1.5' }}>{product.desc || 'Good quality product. Delivery today in Nakivale. Verified seller, money protected by MoMo Escrow.'}</p>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '15px' }}>
           <span style={{ fontWeight: 700 }}>Quantity:</span>
@@ -63,9 +90,9 @@ export default function Product() {
       </div>
 
       <div style={{ background: 'white', padding: '15px', marginTop: '8px', display: 'flex', gap: '10px', alignItems: 'center' }}>
-        <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: '#0A7A42', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>A</div>
-        <div><div style={{ fontWeight: 700 }}>Amina&apos;s Shop ✔️ Verified</div><div style={{ fontSize: '12px', color: '#666' }}>98% Positive • Nakivale Zone 2</div></div>
-        <button style={{ marginLeft: 'auto', border: '1px solid #0A7A42', color: '#0A7A42', background: 'white', padding: '8px 12px', borderRadius: '8px', fontWeight: 700 }}>Chat Seller</button>
+        <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: '#0A7A42', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>{sellerName.charAt(0)}</div>
+        <div><div style={{ fontWeight: 700 }}>{sellerName} ✔️ Verified</div><div style={{ fontSize: '12px', color: '#666' }}>98% Positive • Nakivale Zone 2</div></div>
+        <button onClick={chatSeller} style={{ marginLeft: 'auto', border: '1px solid #0A7A42', color: '#0A7A42', background: 'white', padding: '8px 12px', borderRadius: '8px', fontWeight: 700 }}>Chat Seller</button>
       </div>
 
       <div style={{ background: '#E8F5E9', padding: '12px', margin: '10px 15px', borderRadius: '10px', fontSize: '13px', fontWeight: 600 }}>🔒 MoMo Escrow: Your money is held safe until you confirm you got it.</div>

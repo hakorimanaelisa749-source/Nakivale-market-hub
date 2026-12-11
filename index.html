@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vela Invites - FREE - Make Invitation in 5 Minutes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial; text-align: center; background: white; margin: 0; padding: 15px; }
+    h1 { color: #b8860b; margin-bottom: 2px; font-size: 28px; }
+    .subtitle { color: #666; font-size: 14px; margin-top: 0; }
+    .badge { background: #16a34a; color: white; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; display: inline-block; }
+    input, textarea { width: 90%; max-width: 400px; padding: 12px; margin: 6px; border-radius: 10px; border: 1px solid #ddd; font-size: 15px; box-sizing: border-box; }
+    textarea { height: 110px; }
+    .section-title { margin-top: 22px; font-weight: bold; color: #333; font-size: 15px; }
+    .lang-btn, .msg-btn, .design-btn { background: white; border: 1px solid #ddd; padding: 9px 12px; margin: 4px; border-radius: 20px; cursor: pointer; font-size: 13px; }
+    .lang-btn.active { background: #b8860b; color: white; border-color: #b8860b; }
+    .msg-btn.active { background: #fff8e1; border-color: #b8860b; }
+    .color-btn { width: 38px; height: 38px; border-radius: 50%; border: 2px solid #eee; margin: 4px; cursor: pointer; }
+    .preview { width: 340px; max-width: 95%; min-height: 540px; margin: 20px auto; background: white; position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.18); border-radius: 8px; border: 3px solid gold; }
+    .preview-inner { padding: 35px 22px 50px 22px; }
+    .free-btn { background: #16a34a; color: white; padding: 14px 22px; border: none; border-radius: 12px; font-size: 17px; font-weight: bold; cursor: pointer; margin: 5px; }
+    .wa-btn { background: #25D366; color: white; padding: 14px 22px; border: none; border-radius: 12px; font-size: 17px; font-weight: bold; cursor: pointer; margin: 5px; }
+    .small { font-size: 12px; color: #888; line-height: 1.5; }
+  </style>
+</head>
+<body>
+
+  <h1>🎉 Vela Invites</h1>
+  <p class="subtitle">Make your invitation in 5 minutes. Your words. Your language. Your design.</p>
+  <span class="badge">✨ 100% FREE FOR NOW - NO PAYMENT ✨</span>
+
+  <!-- LANGUAGE -->
+  <p class="section-title">1. Choose Language / Hitamo Ururimi / Londa Olulimi</p>
+  <button class="lang-btn active" id="btn-en" onclick="changeLanguage('en')">🇬🇧 English</button>
+  <button class="lang-btn" id="btn-lg" onclick="changeLanguage('lg')">🇺🇬 Luganda</button>
+  <button class="lang-btn" id="btn-rw" onclick="changeLanguage('rw')">🇷🇼 Kinyarwanda</button>
+  <button class="lang-btn" id="btn-enlg" onclick="changeLanguage('enlg')">🇬🇧 + 🇺🇬 English + Luganda</button>
+  <button class="lang-btn" id="btn-enrw" onclick="changeLanguage('enrw')">🇬🇧 + 🇷🇼 English + Kinyarwanda</button>
+
+  <!-- FORM -->
+  <p class="section-title">2. Fill Your Details</p>
+  <input id="bride" placeholder="Bride Name: e.g. Darlene" oninput="updatePreview()" value="Darlene"><br>
+  <input id="groom" placeholder="Groom Name: e.g. David" oninput="updatePreview()" value="David"><br>
+  <input id="date" placeholder="Date: e.g. 20 Dec 2026" oninput="updatePreview()" value="20 Dec 2026"><br>
+  <input id="venue" placeholder="Venue: e.g. Kampala Serena" oninput="updatePreview()" value="Kampala Serena"><br>
+
+  <!-- WORDS -->
+  <p class="section-title">3. Choose Your Words - Already Written For You!</p>
+  <button class="msg-btn active" onclick="setMessage('wedding')">💒 Wedding</button>
+  <button class="msg-btn" onclick="setMessage('kwanjula')">💍 Kwanjula / Introduction</button>
+  <button class="msg-btn" onclick="setMessage('church')">⛪ Church</button>
+  <button class="msg-btn" onclick="setMessage('birthday')">🎂 Birthday</button><br>
+  <textarea id="message" oninput="updatePreview()">Together with their families, we invite you to celebrate our wedding. Come all welcomed!</textarea><br>
+
+  <!-- COLOUR -->
+  <p class="section-title">4. Choose Colour</p>
+  <button class="color-btn" style="background: gold;" onclick="changeColor('gold')"></button>
+  <button class="color-btn" style="background: pink;" onclick="changeColor('pink')"></button>
+  <button class="color-btn" style="background: #4a90e2;" onclick="changeColor('#4a90e2')"></button>
+  <button class="color-btn" style="background: #2ecc71;" onclick="changeColor('#2ecc71')"></button>
+  <button class="color-btn" style="background: #a855f7;" onclick="changeColor('#a855f7')"></button>
+
+  <!-- DESIGN -->
+  <p class="section-title">5. Choose Design</p>
+  <button class="design-btn" onclick="changeDesign('royal')">👑 Royal - Crown</button>
+  <button class="design-btn" onclick="changeDesign('gold')">✨ Gold Bars</button>
+  <button class="design-btn" onclick="changeDesign('elegant')">💐 Elegant Lines</button>
+
+  <!-- PREVIEW -->
+  <div class="preview" id="previewBox">
+    <div id="topBar" style="background: gold; height: 14px; width: 100%;"></div>
+    <div class="preview-inner">
+      <div id="crown" style="font-size: 52px;">👑</div>
+      <p id="topText" style="letter-spacing: 2px; font-size: 11px; color: #999; margin: 8px 0;">✨ TOGETHER WITH THEIR FAMILIES ✨</p>
+      <div id="line1" style="width: 60px; height: 2px; background: gold; margin: 12px auto;"></div>
+      <h1 id="previewNames" style="font-family: Georgia; color: #b8860b; font-size: 32px; margin: 10px 0;">Darlene & David</h1>
+      <p id="previewMessage" style="font-style: italic; font-size: 15px; line-height: 1.6; color: #333; white-space: pre-line;">Together with their families, we invite you to celebrate our wedding. Come all welcomed!</p>
+      <div id="line2" style="border-top: 1px solid gold; border-bottom: 1px solid gold; height: 4px; width: 80%; margin: 18px auto;"></div>
+      <p style="margin: 6px;"><b id="dateLabel">Date:</b> <span id="previewDate">20 Dec 2026</span></p>
+      <p style="margin: 6px;"><b id="venueLabel">Venue:</b> <span id="previewVenue">Kampala Serena</span></p>
+      <p id="bottomText" style="font-family: cursive; margin-top: 18px; color: #555;">We can't wait to see you!</p>
+      <p style="font-size: 11px; color: #aaa; margin-top: 20px;">Made with ❤️ by Vela Invites — FREE</p>
+    </div>
+    <div id="bottomBar" style="background: gold; height: 14px; width: 100%; position: absolute; bottom: 0; left: 0;"></div>
+  </div>
+
+  <button class="free-btn" onclick="orderNow()">Make FREE Invitation</button>
+  <button class="wa-btn" onclick="shareWhatsApp()">Share on WhatsApp ↗</button>
+  <p class="small">FREE for now to get users. Later, small fee to remove watermark.<br>Watermark removal: Pay small to remove if you hate watermarks.</p>
+
+<script>
+  let currentLang = 'en';
+  let currentMsgType = 'wedding';
+
+  // WORDS IN ALL LANGUAGES
+  const WORDS = {
+    wedding: {
+      en: "Together with their families, we invite you to celebrate our wedding.\nCome all welcomed!",
+      lg: "Awamu n'ab'ebika byaffe, tubayita okujaguza embaga yaffe.\nTukusaba ojje otubeere naffe!",
+      rw: "Hamwe n'imiryango yacu, turabatumira mu birori by'ubukwe bwacu.\nTuzanezawe no kubona uri kumwe natwe!",
+      enlg: "Together with their families, we invite you to celebrate our wedding.\nAwamu n'ab'ebika byaffe, tubayita okujaguza embaga yaffe.\nCome all welcomed! Tukusaba ojje!",
+      enrw: "Together with their families, we invite you to celebrate our wedding.\nHamwe n'imiryango yacu, turabatumira mu birori by'ubukwe bwacu.\nCome all welcomed!"
+    },
+    kwanjula: {
+      en: "Together with our families, we invite you to our Introduction Ceremony.\nYour presence will make our day complete!",
+      lg: "Awamu n'ab'ebika byaffe, tubayita mu mukolo gw'okwanjula.\nOkujja kwo kujja kufuula olunaku lwaffe okujjuvu!",
+      rw: "Hamwe n'imiryango yacu, turabatumira mu muhango wo gusaba no gukwa.\nKuboneka kwawe kuzatuma umunsi wacu uba mwiza!",
+      enlg: "Together with our families, we invite you to our Introduction Ceremony.\nAwamu n'ab'ebika byaffe, tubayita mu mukolo gw'okwanjula.\nYour presence will make our day complete!",
+      enrw: "Together with our families, we invite you to our Introduction Ceremony.\nHamwe n'imiryango yacu, turabatumira mu muhango wo gusaba no gukwa.\nYour presence will make our day complete!"
+    },
+    church: {
+      en: "With the blessings of God and our families, we invite you to witness our holy matrimony.\n'Love is the greatest.' - 1 Corinthians 13:13",
+      lg: "N'omukisa gwa Katonda n'ab'ebika byaffe, tubayita okulaba okufumbirwa kwaffe okutukuvu.\n'Okwagala kwe kusinze obukulu.' - 1 Abakkolinso 13:13",
+      rw: "N'umugisha w'Imana n'imiryango yacu, turabatumira kureba ishyingirwa ryacu ritagatifu.\n'Urukundo nirwo rukuru.' - 1 Abakorinto 13:13",
+      enlg: "With the blessings of God and our families, we invite you to witness our holy matrimony.\nN'omukisa gwa Katonda, tubayita okulaba okufumbirwa kwaffe.\nLove is the greatest!",
+      enrw: "With the blessings of God and our families, we invite you to witness our holy matrimony.\nN'umugisha w'Imana, turabatumira kureba ishyingirwa ryacu.\nLove is the greatest!"
+    },
+    birthday: {
+      en: "It's my birthday! Come and celebrate with me!\nCake, music and fun! Don't miss!",
+      lg: "Lunaku lw'okuzalibwa kwange! Jangu tujaguze wamu!\nKeke, muziki n'essanyu! Tosubwa!",
+      rw: "Ni isabukuru yanjye y'amavuko! Ngwino twishimane!\nKeke, umuziki n'ibyishimo! Ntukabure!",
+      enlg: "It's my birthday! Come and celebrate with me!\nLunaku lw'okuzalibwa kwange! Jangu tujaguze!\nCake, music and fun!",
+      enrw: "It's my birthday! Come and celebrate with me!\nNi isabukuru yanjye! Ngwino twishimane!\nCake, music and fun!"
+    }
+  };
+
+  const LABELS = {
+    en: { top: "✨ TOGETHER WITH THEIR FAMILIES ✨", date: "Date:", venue: "Venue:", bottom: "We can't wait to see you!" },
+    lg: { top: "✨ AWAMU N'AB'EBIKA BYAFFE ✨", date: "Olunaku:", venue: "Ekifo:", bottom: "Tulindirira okukulaba!" },
+    rw: { top: "✨ HAMWE N'IMIRYANGO YACU ✨", date: "Itariki:", venue: "Ahantu:", bottom: "Tubategereje kubabona!" },
+    enlg: { top: "✨ TOGETHER WITH THEIR FAMILIES / AWAMU N'AB'EBIKA ✨", date: "Date / Olunaku:", venue: "Venue / Ekifo:", bottom: "We can't wait to see you! / Tulindirira okukulaba!" },
+    enrw: { top: "✨ TOGETHER WITH THEIR FAMILIES / HAMWE N'IMIRYANGO ✨", date: "Date / Itariki:", venue: "Venue / Ahantu:", bottom: "We can't wait to see you! / Tubategereje!" }
+  };
+
+  function changeLanguage(lang) {
+    currentLang = lang;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('btn-' + lang).classList.add('active');
+    // Update labels
+    document.getElementById('topText').innerText = LABELS[lang].top;
+    document.getElementById('dateLabel').innerText = LABELS[lang].date;
+    document.getElementById('venueLabel').innerText = LABELS[lang].venue;
+    document.getElementById('bottomText').innerText = LABELS[lang].bottom;
+    // Update message for current type
+    setMessage(currentMsgType, true);
+  }
+
+  function setMessage(type, keepLang) {
+    currentMsgType = type;
+    document.querySelectorAll('.msg-btn').forEach(b => b.classList.remove('active'));
+    // find button - simple: don't worry
+    document.getElementById('message').value = WORDS[type][currentLang];
+    updatePreview();
+  }
+
+  function updatePreview() {
+    let bride = document.getElementById('bride').value || "Darlene";
+    let groom = document.getElementById('groom').value || "David";
+    document.getElementById('previewNames').innerText = bride + " & " + groom;
+    document.getElementById('previewDate').innerText = document.getElementById('date').value || "20 Dec 2026";
+    document.getElementById('previewVenue').innerText = document.getElementById('venue').value || "Kampala Serena";
+    document.getElementById('previewMessage').innerText = document.getElementById('message').value;
+  }
+
+  function changeColor(color) {
+    document.getElementById('previewNames').style.color = color;
+    document.getElementById('topBar').style.background = color;
+    document.getElementById('bottomBar').style.background = color;
+    document.getElementById('line1').style.background = color;
+    document.getElementById('line2').style.borderTopColor = color;
+    document.getElementById('line2').style.borderBottomColor = color;
+  }
+
+  function changeDesign(design) {
+    let topBar = document.getElementById('topBar');
+    let bottomBar = document.getElementById('bottomBar');
+    let crown = document.getElementById('crown');
+    let box = document.getElementById('previewBox');
+    if (design === 'royal') {
+      crown.style.display = 'block'; crown.innerText = '👑';
+      topBar.style.background = 'gold'; bottomBar.style.background = 'gold';
+      box.style.border = '3px solid gold';
+    }
+    if (design === 'gold') {
+      crown.style.display = 'none';
+      topBar.style.background = 'linear-gradient(to right, #FFD700, #FFF176, #FFD700)';
+      bottomBar.style.background = 'linear-gradient(to right, #FFD700, #FFF176, #FFD700)';
+      box.style.border = 'none';
+    }
+    if (design === 'elegant') {
+      crown.style.display = 'block'; crown.innerText = '💐';
+      topBar.style.background = 'pink'; bottomBar.style.background = 'pink';
+      box.style.border = '1px solid pink';
+    }
+  }
+
+  function orderNow() {
+    alert("Your FREE invitation is ready! Take a screenshot and share it! Made with Vela Invites. Later, pay small to remove watermark.");
+  }
+  function shareWhatsApp() {
+    let bride = document.getElementById('bride').value;
+    let groom = document.getElementById('groom').value;
+    let text = "I made my FREE invitation on Vela Invites! " + bride + " & " + groom + " - Try it FREE: ";
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+  }
+
+  updatePreview();
+  setMessage('wedding');
+</script>
+</body>
+</html>

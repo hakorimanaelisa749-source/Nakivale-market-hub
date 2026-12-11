@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Vela Invites - 30 LUXURY Paper Templates</title>
+<title>Vela Invites - FIXED Full Image</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
@@ -16,14 +16,13 @@ textarea{height:200px;font-size:14px;line-height:1.5}
 .lang-btn.active{background:#b8860b;color:white}
 .tpl-btn.active{background:#fff8e1;border-color:#b8860b;font-weight:bold}
 .color-btn{width:34px;height:34px;border-radius:50%;border:2px solid #eee;margin:3px;cursor:pointer}
-
-/* REAL PAPER */
-.paper-wrap{padding:18px;background:#e8ddd0;border-radius:12px;margin:20px auto;max-width:400px;box-shadow:0 10px 30px rgba(0,0,0,0.2)}
-.preview{width:100%;min-height:660px;background:#fffdf7;position:relative;overflow:hidden;box-shadow:inset 0 0 30px rgba(180,150,80,0.15), 0 5px 20px rgba(0,0,0,0.15);transition:all 0.3s}
-.preview-inner{padding:30px 26px 60px 26px;position:relative;z-index:2}
+/* FIXED PAPER - NO CUT, HEIGHT AUTO */
+.paper-wrap{padding:12px;background:#e8ddd0;border-radius:12px;margin:20px auto;max-width:400px;box-shadow:0 10px 30px rgba(0,0,0,0.2)}
+.preview{width:100%;height:auto !important;min-height:0 !important;background:#fffdf7;position:relative;overflow:visible;box-shadow:0 5px 20px rgba(0,0,0,0.15)}
+.preview-inner{padding:28px 24px 20px 24px;position:relative;z-index:2}
 .frame{position:absolute;inset:10px;border:1px solid gold;pointer-events:none;z-index:1}
 .frame2{position:absolute;inset:14px;border:1px solid rgba(184,134,11,0.4);pointer-events:none;z-index:1}
-.corner{position:absolute;font-size:22px;z-index:2}
+.corner{position:absolute;font-size:20px;z-index:2}
 .download-btn{background:#111;color:white;padding:16px 24px;border:none;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;margin:5px}
 .wa-btn{background:#25D366;color:white;padding:14px 22px;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;margin:5px}
 .small{font-size:12px;color:#888;line-height:1.5}
@@ -35,7 +34,12 @@ textarea{height:200px;font-size:14px;line-height:1.5}
 .cat-label{font-size:12px;color:#999;margin-top:10px}
 #savedBox{margin:15px auto;max-width:380px;display:none}
 #savedBox img{width:100%;border-radius:8px;box-shadow:0 5px 20px rgba(0,0,0,0.2)}
-.shape-badge{display:inline-block;background:#fff8e1;border:1px solid gold;padding:4px 10px;border-radius:15px;font-size:11px;margin:2px}
+/* TOP DECOR - NO CLIP-PATH, html2canvas CAN DOWNLOAD IT */
+.top-decor{height:70px;display:flex;align-items:center;justify-content:center;font-size:30px;margin:-8px -4px 10px -4px;border-radius:10px 10px 0 0}
+.top-arch{border-radius:140px 140px 0 0 !important;height:90px !important}
+.top-circle{border-radius:50% !important;height:90px !important;width:90px !important;margin:0 auto 10px auto !important}
+.top-diamond{width:70px !important;height:70px !important;margin:0 auto 10px auto !important;transform:rotate(45deg);display:flex;align-items:center;justify-content:center}
+.top-diamond span{transform:rotate(-45deg)}
 </style>
 </head>
 <body>
@@ -45,16 +49,15 @@ textarea{height:200px;font-size:14px;line-height:1.5}
 <h1 style="font-size:38px">Vela Invites</h1>
 <p style="color:#b8860b;letter-spacing:3px;font-size:12px;margin:0">✨ BY VELA TEAMS ✨</p>
 <p style="font-size:20px;font-weight:bold;margin:10px 0 5px">Welcome to the dream ✨</p>
-<p style="font-size:15px;color:#666;line-height:1.5">30 LUXURY Paper Templates.<br>Arch • Circle • Triangle • Diamond<br>Real paper, not lines!</p>
+<p style="font-size:15px;color:#666;line-height:1.5">30 LUXURY Paper Templates.<br>Now FIXED - Full Image Downloads!</p>
 <button class="get-started" onclick="startApp()">Get Started →</button>
 <p style="font-size:12px;color:#aaa;margin-top:20px">Made with ❤️ by Vela Teams<br>Uganda • Rwanda • For The World</p>
 </div>
 
 <div id="mainApp" style="display:none">
 <h1>🎉 Vela Invites</h1>
-<p class="subtitle">Real paper. Luxury shapes. Download as Image.</p>
-<span class="badge">✨ 30 LUXURY TEMPLATES - FREE ✨</span><br>
-<span class="shape-badge">🏛️ Arch</span><span class="shape-badge">⭕ Circle</span><span class="shape-badge">🔺 Triangle</span><span class="shape-badge">💎 Diamond</span><span class="shape-badge">🌊 Wave</span><span class="shape-badge">🌸 Scallop</span>
+<p class="subtitle">Real paper. Luxury shapes. Full Image.</p>
+<span class="badge">✨ 30 LUXURY TEMPLATES - FIXED ✨</span>
 
 <p class="section-title">1. Choose Language</p>
 <button class="lang-btn active" id="btn-en" onclick="changeLanguage('en')">🇬🇧 English</button>
@@ -82,7 +85,7 @@ textarea{height:200px;font-size:14px;line-height:1.5}
 </select><br>
 <textarea id="message" oninput="updatePreview()"></textarea><br>
 
-<p class="section-title">4. Choose Colour (Changes Paper Accent)</p>
+<p class="section-title">4. Choose Colour</p>
 <button class="color-btn" style="background:gold" onclick="changeColor('gold')"></button>
 <button class="color-btn" style="background:pink" onclick="changeColor('pink')"></button>
 <button class="color-btn" style="background:#4a90e2" onclick="changeColor('#4a90e2')"></button>
@@ -91,21 +94,20 @@ textarea{height:200px;font-size:14px;line-height:1.5}
 <button class="color-btn" style="background:#111" onclick="changeColor('#111')"></button>
 
 <p class="section-title">5. Choose LUXURY Template - 30 Different Shapes!</p>
-<p id="tplHint" class="cat-label">Showing Wedding Templates - Pick Shape</p>
+<p id="tplHint" class="cat-label">Showing Templates</p>
 <div class="tpl-grid" id="tplGrid"></div>
 
-<!-- REAL PAPER WRAP -->
 <div class="paper-wrap">
 <div class="preview" id="previewBox">
 <div class="frame" id="frame"></div>
 <div class="frame2" id="frame2"></div>
 <div class="corner" id="c1" style="top:6px;left:8px">✦</div>
 <div class="corner" id="c2" style="top:6px;right:8px">✦</div>
-<div class="corner" id="c3" style="bottom:20px;left:8px">✦</div>
-<div class="corner" id="c4" style="bottom:20px;right:8px">✦</div>
-<div id="topShape" style="height:90px;background:gold;clip-path:polygon(0 0,100% 0,100% 70%,50% 100%,0 70%);display:flex;align-items:center;justify-content:center;color:white;font-size:28px">👑</div>
+<div class="corner" id="c3" style="bottom:8px;left:8px">✦</div>
+<div class="corner" id="c4" style="bottom:8px;right:8px">✦</div>
 <div class="preview-inner">
-<div id="crown" style="font-size:48px">👑</div>
+<div id="topDecor" class="top-decor" style="background:gold"><span id="topDecorIcon">👑</span></div>
+<div id="crown" style="font-size:44px">👑</div>
 <p id="topText" style="letter-spacing:2px;font-size:11px;color:#999;margin:8px 0">✨ TOGETHER WITH THEIR FAMILIES ✨</p>
 <div id="line1" style="width:60px;height:2px;background:gold;margin:12px auto"></div>
 <h1 id="previewNames" style="font-family:Georgia;color:#b8860b;font-size:30px;margin:10px 0">Gift & James</h1>
@@ -114,76 +116,73 @@ textarea{height:200px;font-size:14px;line-height:1.5}
 <p style="margin:5px"><b id="dateLabel">Date:</b> <span id="previewDate">20 Dec 2026</span> | <b>Time:</b> <span id="previewTime">2:00 PM</span></p>
 <p style="margin:5px"><b id="venueLabel">Venue:</b> <span id="previewVenue">Kampala Serena</span></p>
 <p id="bottomText" style="font-family:cursive;margin-top:16px;color:#555">We can't wait to see you!</p>
-<p style="font-size:11px;color:#aaa;margin-top:16px">Made with ❤️ by Vela Invites — FREE</p>
+<div style="background:gold;height:10px;margin:18px -10px -10px -10px;border-radius:0 0 8px 8px" id="bottomBar"></div>
+<p style="font-size:11px;color:#aaa;margin-top:12px">Made with ❤️ by Vela Invites — FREE</p>
 </div>
-<div id="bottomBar" style="background:gold;height:14px;width:100%;position:absolute;bottom:0;left:0"></div>
 </div>
 </div>
 
-<button class="download-btn" onclick="downloadInvitation()">⬇️ Download As Image (PNG)</button><br>
+<button class="download-btn" onclick="downloadInvitation()">⬇️ Download FULL Image (PNG)</button><br>
 <button class="wa-btn" onclick="shareWhatsApp()">Share on WhatsApp ↗</button>
-<p class="small">Click Download → Image saves to your phone gallery. No screenshot needed!</p>
+<p class="small">Click Download → Full paper saves to gallery. No cut! No screenshot!</p>
 <div id="savedBox">
-<p style="font-weight:bold;color:#16a34a">✅ Your Invitation Image Is Ready!</p>
+<p style="font-weight:bold;color:#16a34a">✅ Your FULL Invitation Image Is Ready!</p>
 <img id="savedImage" src="">
-<p class="small">Long press the image → Save Image → Share!</p>
+<p class="small">Long press image → Save / Share!</p>
 <button class="download-btn" onclick="downloadAgain()">⬇️ Download Again</button>
 </div>
 </div>
 
 <script>
 function startApp(){document.getElementById('splash').style.display='none';document.getElementById('mainApp').style.display='block';window.scrollTo(0,0);}
-let currentLang='en';
-let lastImageData=null;
+let currentLang='en'; let lastImageData=null;
 
-// 30 LUXURY TEMPLATES - DIFFERENT SHAPE, NOT JUST COLOUR!
-// shape: arch, circle, triangle, diamond, oval, wave, scallop, rect, frame, etc.
 const ALL_TEMPLATES={
 "wedding-romantic":[
-{n:"1 🏛️ Royal Arch Gold",shape:"arch",crown:"👑",bar:"gold",bg:"#fffdf7",frame:"1px solid gold",orn:"✦",top:"arch"},
-{n:"2 🏛️ Arch Pink",shape:"arch",crown:"💐",bar:"pink",bg:"#fff5f8",frame:"1px solid pink",orn:"🌸",top:"arch"},
-{n:"3 ⭕ Circle Luxury",shape:"circle",crown:"💍",bar:"gold",bg:"#fffdf7",frame:"3px double gold",orn:"✦",top:"circle"},
-{n:"4 🔺 Triangle Gold",shape:"triangle",crown:"👑",bar:"gold",bg:"#fffdf7",frame:"2px solid gold",orn:"◆",top:"triangle"},
-{n:"5 💎 Diamond Luxury",shape:"diamond",crown:"💎",bar:"#a855f7",bg:"#fdf4ff",frame:"2px solid #a855f7",orn:"💎",top:"diamond"},
-{n:"6 🌊 Wave Elegant",shape:"wave",crown:"🌊",bar:"#4a90e2",bg:"#f0f7ff",frame:"none",orn:"〰️",top:"wave"},
-{n:"7 🌸 Scallop Romantic",shape:"scallop",crown:"🌸",bar:"pink",bg:"#fff5f8",frame:"none",orn:"🌸",top:"scallop"},
-{n:"8 🖼️ Double Frame Gold",shape:"frame",crown:"👑",bar:"gold",bg:"#fffdf7",frame:"3px double gold",orn:"✦",top:"frame"},
+{n:"1 🏛️ Royal Arch Gold",shape:"arch",crown:"👑",bar:"gold",bg:"#fffdf7",frame:"1px solid gold",orn:"✦"},
+{n:"2 💐 Arch Pink",shape:"arch",crown:"💐",bar:"pink",bg:"#fff5f8",frame:"1px solid pink",orn:"🌸"},
+{n:"3 ⭕ Circle Luxury",shape:"circle",crown:"💍",bar:"gold",bg:"#fffdf7",frame:"3px double gold",orn:"✦"},
+{n:"4 🔺 Triangle Gold - NEW",shape:"triangle",crown:"👑",bar:"gold",bg:"#fffdf7",frame:"2px solid gold",orn:"◆"},
+{n:"5 💎 Diamond Luxury",shape:"diamond",crown:"💎",bar:"#a855f7",bg:"#fdf4ff",frame:"2px solid #a855f7",orn:"💎"},
+{n:"6 🌊 Wave Elegant",shape:"wave",crown:"🌊",bar:"#4a90e2",bg:"#f0f7ff",frame:"1px solid #4a90e2",orn:"〰️"},
+{n:"7 🌸 Scallop Romantic",shape:"scallop",crown:"🌸",bar:"pink",bg:"#fff5f8",frame:"1px solid pink",orn:"🌸"},
+{n:"8 🖼️ Double Frame Gold",shape:"frame",crown:"👑",bar:"gold",bg:"#fffdf7",frame:"3px double gold",orn:"✦"},
 ],
 "wedding-formal":[
-{n:"1 🏛️ Royal Arch Black & Gold",shape:"arch",crown:"👑",bar:"#111",bg:"#fffaf0",frame:"3px solid #111",orn:"✦",top:"arch"},
-{n:"2 ✨ Gold Bars Formal",shape:"rect",crown:"",bar:"gold",bg:"white",frame:"none",orn:"—",top:"bars"},
-{n:"3 🤍 Classic White Paper",shape:"rect",crown:"🤍",bar:"#ddd",bg:"white",frame:"1px solid #ddd",orn:"·",top:"none"},
-{n:"4 💎 Diamond Formal",shape:"diamond",crown:"💎",bar:"gold",bg:"#fffdf7",frame:"2px solid gold",orn:"💎",top:"diamond"},
-{n:"5 ⭕ Circle Formal",shape:"circle",crown:"👑",bar:"gold",bg:"#fffdf7",frame:"2px solid gold",orn:"✦",top:"circle"},
-{n:"6 🏛️ Arch Formal",shape:"arch",crown:"👑",bar:"gold",bg:"#fffdf7",frame:"1px solid gold",orn:"✦",top:"arch"},
+{n:"1 🏛️ Royal Arch Black & Gold",shape:"arch",crown:"👑",bar:"#111",bg:"#fffaf0",frame:"3px solid #111",orn:"✦"},
+{n:"2 ✨ Gold Bars Formal",shape:"rect",crown:"",bar:"gold",bg:"white",frame:"1px solid gold",orn:"—"},
+{n:"3 🤍 Classic White Paper",shape:"rect",crown:"🤍",bar:"#ddd",bg:"white",frame:"1px solid #ddd",orn:"·"},
+{n:"4 💎 Diamond Formal",shape:"diamond",crown:"💎",bar:"gold",bg:"#fffdf7",frame:"2px solid gold",orn:"💎"},
+{n:"5 ⭕ Circle Formal",shape:"circle",crown:"👑",bar:"gold",bg:"#fffdf7",frame:"2px solid gold",orn:"✦"},
+{n:"6 🏛️ Arch Formal",shape:"arch",crown:"👑",bar:"gold",bg:"#fffdf7",frame:"1px solid gold",orn:"✦"},
 ],
 "kwanjula":[
-{n:"1 💍 Kwanjula Traditional",shape:"rect",crown:"💍",bar:"#8B4513",bg:"#fff8f0",frame:"3px solid #8B4513",orn:"◆",top:"triangle"},
-{n:"2 🌸 Kwanjula Flowers",shape:"scallop",crown:"🌸",bar:"#ff69b4",bg:"#fff5f8",frame:"2px solid #ff69b4",orn:"🌸",top:"scallop"},
-{n:"3 🤎 Kwanjula Brown Arch",shape:"arch",crown:"💐",bar:"#a16207",bg:"#fefce8",frame:"2px solid #a16207",orn:"✦",top:"arch"},
-{n:"4 🌿 Green Nature Wave",shape:"wave",crown:"🌿",bar:"#2ecc71",bg:"#f0fff4",frame:"none",orn:"🌿",top:"wave"},
-{n:"5 💎 Diamond Kwanjula",shape:"diamond",crown:"💎",bar:"#8B4513",bg:"#fff8f0",frame:"2px solid #8B4513",orn:"💎",top:"diamond"},
+{n:"1 💍 Kwanjula Traditional",shape:"rect",crown:"💍",bar:"#8B4513",bg:"#fff8f0",frame:"3px solid #8B4513",orn:"◆"},
+{n:"2 🌸 Kwanjula Flowers",shape:"scallop",crown:"🌸",bar:"#ff69b4",bg:"#fff5f8",frame:"2px solid #ff69b4",orn:"🌸"},
+{n:"3 🤎 Kwanjula Brown Arch",shape:"arch",crown:"💐",bar:"#a16207",bg:"#fefce8",frame:"2px solid #a16207",orn:"✦"},
+{n:"4 🌿 Green Nature Wave",shape:"wave",crown:"🌿",bar:"#2ecc71",bg:"#f0fff4",frame:"1px solid #2ecc71",orn:"🌿"},
+{n:"5 💎 Diamond Kwanjula",shape:"diamond",crown:"💎",bar:"#8B4513",bg:"#fff8f0",frame:"2px solid #8B4513",orn:"💎"},
 ],
 "church":[
-{n:"1 ⛪ Church Arch White",shape:"arch",crown:"✝️",bar:"#b8860b",bg:"white",frame:"2px solid #b8860b",orn:"✝️",top:"arch"},
-{n:"2 🕊️ Church Blue Circle",shape:"circle",crown:"🕊️",bar:"#3b82f6",bg:"#eff6ff",frame:"2px solid #3b82f6",orn:"🕊️",top:"circle"},
-{n:"3 👑 Royal Gold Church",shape:"frame",crown:"👑",bar:"gold",bg:"#fffdf7",frame:"3px double gold",orn:"✦",top:"frame"},
+{n:"1 ⛪ Church Arch White",shape:"arch",crown:"✝️",bar:"#b8860b",bg:"white",frame:"2px solid #b8860b",orn:"✝️"},
+{n:"2 🕊️ Church Blue Circle",shape:"circle",crown:"🕊️",bar:"#3b82f6",bg:"#eff6ff",frame:"2px solid #3b82f6",orn:"🕊️"},
+{n:"3 👑 Royal Gold Church",shape:"frame",crown:"👑",bar:"gold",bg:"#fffdf7",frame:"3px double gold",orn:"✦"},
 ],
 "birthday":[
-{n:"1 🎂 Birthday Fun Wave",shape:"wave",crown:"🎂",bar:"#f97316",bg:"#fff7ed",frame:"none",orn:"🎉",top:"wave"},
-{n:"2 🎀 Birthday Pink Circle",shape:"circle",crown:"🎀",bar:"pink",bg:"#fdf2f8",frame:"3px solid pink",orn:"🎀",top:"circle"},
-{n:"3 🎈 Birthday Blue Triangle",shape:"triangle",crown:"🎈",bar:"#38bdf8",bg:"#f0f9ff",frame:"3px solid #38bdf8",orn:"🎈",top:"triangle"},
-{n:"4 🌸 Scallop Birthday",shape:"scallop",crown:"🎂",bar:"#f97316",bg:"#fff7ed",frame:"none",orn:"🎂",top:"scallop"},
+{n:"1 🎂 Birthday Fun Wave",shape:"wave",crown:"🎂",bar:"#f97316",bg:"#fff7ed",frame:"1px solid #f97316",orn:"🎉"},
+{n:"2 🎀 Birthday Pink Circle",shape:"circle",crown:"🎀",bar:"pink",bg:"#fdf2f8",frame:"3px solid pink",orn:"🎀"},
+{n:"3 🎈 Birthday Blue Triangle",shape:"triangle",crown:"🎈",bar:"#38bdf8",bg:"#f0f9ff",frame:"3px solid #38bdf8",orn:"🎈"},
+{n:"4 🌸 Scallop Birthday",shape:"scallop",crown:"🎂",bar:"#f97316",bg:"#fff7ed",frame:"1px solid #f97316",orn:"🎂"},
 ],
 "baby":[
-{n:"1 👶 Baby Pink Circle",shape:"circle",crown:"👶",bar:"pink",bg:"#fff1f2",frame:"2px solid pink",orn:"👶",top:"circle"},
-{n:"2 🧸 Baby Blue Arch",shape:"arch",crown:"🧸",bar:"#60a5fa",bg:"#eff6ff",frame:"2px solid #60a5fa",orn:"🧸",top:"arch"},
-{n:"3 💐 Baby Scallop",shape:"scallop",crown:"💐",bar:"pink",bg:"#fff1f2",frame:"none",orn:"🌸",top:"scallop"},
+{n:"1 👶 Baby Pink Circle",shape:"circle",crown:"👶",bar:"pink",bg:"#fff1f2",frame:"2px solid pink",orn:"🌸"},
+{n:"2 🧸 Baby Blue Arch",shape:"arch",crown:"🧸",bar:"#60a5fa",bg:"#eff6ff",frame:"2px solid #60a5fa",orn:"🧸"},
+{n:"3 💐 Baby Scallop",shape:"scallop",crown:"💐",bar:"pink",bg:"#fff1f2",frame:"1px solid pink",orn:"🌸"},
 ],
 "grad":[
-{n:"1 🎓 Graduation Diamond",shape:"diamond",crown:"🎓",bar:"#111",bg:"#fefce8",frame:"3px solid gold",orn:"🎓",top:"diamond"},
-{n:"2 👑 Royal Gold Grad",shape:"arch",crown:"👑",bar:"gold",bg:"#fffdf7",frame:"3px solid gold",orn:"✦",top:"arch"},
-{n:"3 💙 Royal Blue Circle",shape:"circle",crown:"👑",bar:"#4a90e2",bg:"#f0f7ff",frame:"3px solid #4a90e2",orn:"✦",top:"circle"},
+{n:"1 🎓 Graduation Diamond",shape:"diamond",crown:"🎓",bar:"#111",bg:"#fefce8",frame:"3px solid gold",orn:"🎓"},
+{n:"2 👑 Royal Gold Grad",shape:"arch",crown:"👑",bar:"gold",bg:"#fffdf7",frame:"3px solid gold",orn:"✦"},
+{n:"3 💙 Royal Blue Circle",shape:"circle",crown:"👑",bar:"#4a90e2",bg:"#f0f7ff",frame:"3px solid #4a90e2",orn:"✦"},
 ]
 };
 
@@ -198,33 +197,32 @@ function renderTemplatesFor(cat){
   });
   applyTemplateObj(list[0]);
 }
-
 function applyTemplateObj(t){
   let box=document.getElementById('previewBox');
   let crown=document.getElementById('crown');
-  let topShape=document.getElementById('topShape');
-  let frame=document.getElementById('frame');
-  let frame2=document.getElementById('frame2');
+  let topDecor=document.getElementById('topDecor');
+  let topIcon=document.getElementById('topDecorIcon');
   crown.innerText=t.crown; crown.style.display=t.crown?'block':'none';
   box.style.background=t.bg;
-  // SHAPE - This is the luxury part!
-  if(t.shape==="arch"){ box.style.borderRadius="140px 140px 12px 12px"; box.style.border="none"; topShape.style.display="none"; }
-  else if(t.shape==="circle"){ box.style.borderRadius="50% 50% 12px 12px"; box.style.border="none"; topShape.style.display="none"; }
-  else if(t.shape==="triangle"){ box.style.borderRadius="12px"; topShape.style.display="flex"; topShape.style.clipPath="polygon(0 0,100% 0,100% 70%,50% 100%,0 70%)"; topShape.style.background=t.bar; topShape.innerText=t.crown||"👑"; }
-  else if(t.shape==="diamond"){ box.style.borderRadius="12px"; topShape.style.display="flex"; topShape.style.clipPath="polygon(50% 0,100% 50%,50% 100%,0 50%)"; topShape.style.background=t.bar; topShape.innerText="💎"; }
-  else if(t.shape==="wave"){ box.style.borderRadius="12px"; topShape.style.display="flex"; topShape.style.clipPath="polygon(0 0,100% 0,100% 80%,75% 100%,50% 80%,25% 100%,0 80%)"; topShape.style.background=t.bar; topShape.innerText=t.crown||"🌊"; }
-  else if(t.shape==="scallop"){ box.style.borderRadius="20px"; topShape.style.display="flex"; topShape.style.clipPath="polygon(0 0,100% 0,100% 85%,90% 100%,80% 85%,70% 100%,60% 85%,50% 100%,40% 85%,30% 100%,20% 85%,10% 100%,0 85%)"; topShape.style.background=t.bar; topShape.innerText=t.crown||"🌸"; }
-  else if(t.shape==="frame"){ box.style.borderRadius="8px"; topShape.style.display="none"; frame.style.border="3px double "+t.bar; frame2.style.border="1px solid "+t.bar; }
-  else { box.style.borderRadius="8px"; topShape.style.display="none"; }
-  if(t.shape!=="frame"){ frame.style.border=t.frame; frame2.style.border="1px solid "+(t.bar==="none"?"transparent":t.bar); }
-  if(t.shape==="rect"||t.shape==="scallop"||t.shape==="wave"){ frame.style.border=t.frame; }
-  // Corners
+  // FIXED: Use border-radius, NOT clip-path, so html2canvas can download it!
+  topDecor.className="top-decor";
+  topDecor.style.background=t.bar;
+  topIcon.innerText=t.crown||"👑";
+  topIcon.className="";
+  if(t.shape==="arch"){ box.style.borderRadius="140px 140px 12px 12px"; topDecor.classList.add("top-arch"); }
+  else if(t.shape==="circle"){ box.style.borderRadius="24px"; topDecor.classList.add("top-circle"); }
+  else if(t.shape==="diamond"){ box.style.borderRadius="12px"; topDecor.classList.add("top-diamond"); topIcon.innerHTML="<span>💎</span>"; }
+  else if(t.shape==="triangle"){ box.style.borderRadius="12px"; topDecor.style.borderRadius="0 0 50% 50%"; topDecor.innerText="🔺 "+(t.crown||""); }
+  else if(t.shape==="wave"){ box.style.borderRadius="12px"; topDecor.style.borderRadius="0 0 30px 30px"; }
+  else if(t.shape==="scallop"){ box.style.borderRadius="20px"; topDecor.style.borderRadius="0 0 20px 20px"; topDecor.style.borderBottom="4px dotted "+t.bar; }
+  else if(t.shape==="frame"){ box.style.borderRadius="8px"; topDecor.style.display="none"; document.getElementById('frame').style.border="3px double "+t.bar; document.getElementById('frame2').style.border="1px solid "+t.bar; return; }
+  else { box.style.borderRadius="8px"; topDecor.style.display="flex"; }
+  if(t.shape!=="frame"){ topDecor.style.display="flex"; document.getElementById('frame').style.border=t.frame; document.getElementById('frame2').style.border="1px solid "+t.bar; }
   document.querySelectorAll('.corner').forEach(c=>c.innerText=t.orn);
-  document.getElementById('topBar')?.remove();
   document.getElementById('bottomBar').style.background=t.bar;
-  document.getElementById('line1').style.background=t.bar.includes('gradient')?'gold':t.bar;
+  document.getElementById('line1').style.background=t.bar==="#ddd"?"gold":t.bar;
   document.getElementById('line2').style.borderTopColor=t.bar; document.getElementById('line2').style.borderBottomColor=t.bar;
-  document.getElementById('previewNames').style.color=t.bar==='#ddd'?'#b8860b':t.bar;
+  document.getElementById('previewNames').style.color=t.bar==="#ddd"?"#b8860b":t.bar;
 }
 
 const WORDS={
@@ -302,45 +300,19 @@ Tubategereje gusangira nawe aka kanya katibagirana!
 N'urukundo rwacu rwose,
 Gift & James`,
 enlg:`With hearts full of love and gratitude,
-
-We, the families of Gift and James,
-joyfully invite you to witness a love story written by God.
-
-N'emitima egijjudde okwagala, ffe ab'ebika bya Gift ne James,
-tusayimye okubayita okulaba olugero lw'okwagala.
-
-Two hearts, one love, one forever.
-Emitima ebiri, okwagala kumu, emirembe gyonna.
-
-We invite you to celebrate, laugh, dance and pray with us
-as we begin this new journey as husband and wife.
-Tubayita okujaguza, okuseka, okuzina n'okusaba naffe.
-
-Your presence is the greatest gift.
-Okujja kwo kwe kirabo ekisinga obukulu.
-
-With all our love,
-Gift & James`,
+We, the families of Gift and James, joyfully invite you to witness a love story written by God.
+N'emitima egijjudde okwagala, ffe ab'ebika bya Gift ne James, tusayimye okubayita okulaba olugero lw'okwagala.
+Two hearts, one love, one forever. Emitima ebiri, okwagala kumu, emirembe gyonna.
+We invite you to celebrate, laugh, dance and pray with us. Tubayita okujaguza, okuseka, okuzina n'okusaba naffe.
+Your presence is the greatest gift. Okujja kwo kwe kirabo ekisinga obukulu.
+With all our love, Gift & James`,
 enrw:`With hearts full of love and gratitude,
-
-We, the families of Gift and James,
-joyfully invite you to witness a love story written by God.
-
-N'imitima yuzuye urukundo, twe imiryango ya Gift na James,
-tunezerewe kubatumira kureba inkuru y'urukundo.
-
-Two hearts, one love, one forever.
-Imitima ibiri, urukundo rumwe, iteka ryose.
-
-We invite you to celebrate, laugh, dance and pray with us
-as we begin this new journey as husband and wife.
-Turabatumira kwizihiza, guseka, kubyina no kudusabira.
-
-Your presence is the greatest gift.
-Kuboneka kwawe ni impano ikomeye.
-
-With all our love,
-Gift & James`
+We, the families of Gift and James, joyfully invite you to witness a love story written by God.
+N'imitima yuzuye urukundo, twe imiryango ya Gift na James, tunezerewe kubatumira kureba inkuru y'urukundo.
+Two hearts, one love, one forever. Imitima ibiri, urukundo rumwe, iteka ryose.
+We invite you to celebrate, laugh, dance and pray with us. Turabatumira kwizihiza, guseka, kubyina no kudusabira.
+Your presence is the greatest gift. Kuboneka kwawe ni impano ikomeye.
+With all our love, Gift & James`
 },
 "wedding-formal":{
 en:`Together with their families,
@@ -364,96 +336,26 @@ Please arrive early to find your seat.
 Kindly RSVP to confirm your attendance.
 Your presence will make our day truly special.
 
-We look forward to celebrating this blessed day with you.
-
 With love and gratitude,
 The Families of Gift & James`,
 lg:`Awamu n'ab'ebika byabwe,
-
-Ba Kato n'ab'e Ssemwanga
-basaba ekitiibwa ky'okujja kwo
-mu mbaga y'okufumbirwa kw'abaana baabwe
-
+Ba Kato n'ab'e Ssemwanga basaba ekitiibwa ky'okujja kwo mu mbaga y'okufumbirwa kw'abaana baabwe
 Gift & James
-
-Ku Lwomukaaga, 20 Disemba 2026
-E Kampala Serena, Kampala
-Essaawa: 2:00 PM
-
+Ku Lwomukaaga, 20 Disemba 2026 E Kampala Serena, Kampala Essaawa: 2:00 PM
 Okujaguza kujja kuddirawo amangu oluvannyuma lw'omukolo.
-Ekyemisana, omuziki n'okujaguza bijja kuddirawo.
-
 Ennyambala: Ey'ekitiibwa - Suti / Ekanzu Empanvu
-Tukusaba ojje mapema ofune entebe yo.
-
-Tukusaba otutegeeze oba ojja.
-Okujja kwo kujja kufuula olunaku lwaffe olw'enjawulo.
-
-Tulindirira okujaguza olunaku luno olw'omukisa nawe.
-
-N'okwagala n'okwebaza,
-Ebika bya Gift & James`,
+Tukusaba otutegeeze oba ojja. Okujja kwo kujja kufuula olunaku lwaffe olw'enjawulo.
+N'okwagala n'okwebaza, Ebika bya Gift & James`,
 rw:`Hamwe n'imiryango yabo,
-
-Ba Kato na Ba Ssemwanga
-barabasaba icyubahiro cyo kuboneka
-mu birori by'ubukwe bw'abana babo
-
+Ba Kato na Ba Ssemwanga barabasaba icyubahiro cyo kuboneka mu birori by'ubukwe bw'abana babo
 Gift & James
-
-Ku wa Gatandatu, 20 Ukuboza 2026
-I Kampala Serena, Kampala
-Saa: 2:00 PM
-
+Ku wa Gatandatu, 20 Ukuboza 2026 I Kampala Serena, Kampala Saa: 2:00 PM
 Ibirori bizakurikira ako kanya nyuma y'umuhango.
-Ifunguro, umuziki n'ibirori bizakurikira.
-
 Imyambarire: Y'icyubahiro - Kositumu / Ikanzu Ndende
-Nyamuneka hageze kare ubone intebe yawe.
-
-Nyamuneka utumenyeshe niba uzaza.
-Kuboneka kwawe kuzatuma umunsi wacu uba udasanzwe.
-
-Tubategereje kwizihiza uyu munsi w'umugisha nawe.
-
-N'urukundo n'ishimwe,
-Imiryango ya Gift & James`,
-enlg:`Together with their families,
-
-Mr. and Mrs. Kato and Mr. and Mrs. Ssemwanga
-request the honour of your presence
-at the wedding of their children
-
-Gift & James
-
-Awamu n'ab'ebika byabwe, Ba Kato n'ab'e Ssemwanga
-basaba okujja kwo mu mbaga y'abaana baabwe.
-
-On Saturday, 20th December 2026
-At Kampala Serena, Kampala - Time: 2:00 PM
-
-Reception to follow. Dinner, music and celebration.
-Okujaguza kujja kuddirawo. Ekyemisana, omuziki.
-
-With love, Gift & James`,
-enrw:`Together with their families,
-
-Mr. and Mrs. Kato and Mr. and Mrs. Ssemwanga
-request the honour of your presence
-at the wedding of their children
-
-Gift & James
-
-Hamwe n'imiryango yabo, Ba Kato na Ba Ssemwanga
-barabasaba kuboneka mu bukwe bw'abana babo.
-
-On Saturday, 20th December 2026
-At Kampala Serena, Kampala - Time: 2:00 PM
-
-Reception to follow. Dinner, music and celebration.
-Ibirori bizakurikira. Ifunguro, umuziki.
-
-With love, Gift & James`
+Nyamuneka utumenyeshe niba uzaza. Kuboneka kwawe kuzatuma umunsi wacu uba udasanzwe.
+N'urukundo n'ishimwe, Imiryango ya Gift & James`,
+enlg:`Together with their families, Mr. and Mrs. Kato and Mr. and Mrs. Ssemwanga request the honour of your presence at the wedding of their children Gift & James. Awamu n'ab'ebika byabwe, Ba Kato n'ab'e Ssemwanga basaba okujja kwo mu mbaga y'abaana baabwe. On Saturday, 20th December 2026 At Kampala Serena - Time: 2:00 PM. With love, Gift & James`,
+enrw:`Together with their families, Mr. and Mrs. Kato and Mr. and Mrs. Ssemwanga request the honour of your presence at the wedding of their children Gift & James. Hamwe n'imiryango yabo, Ba Kato na Ba Ssemwanga barabasaba kuboneka mu bukwe bw'abana babo. On Saturday, 20th December 2026 At Kampala Serena - Time: 2:00 PM. With love, Gift & James`
 },
 "kwanjula":{
 en:`With great joy and thanksgiving,
@@ -484,75 +386,25 @@ We cannot wait to welcome you into our family!
 With love,
 Diana & Jonathan and Their Families`,
 lg:`N'essanyu ery'amaanyi n'okwebaza,
-
-Ebika bya Diana ne Jonathan
-bisanyuse okubayita mu mukolo gw'okwanjula
-gw'abaana baabwe abaagalwa.
-
-Luno lwe lunaku ebika byaffe lwe birikukumba,
-lunaku okwagala lwe kufuuka olw'olukale,
-lunaku ebika bibiri lwe bifuuka ekika kimu.
-
-Mujje mulabe empisa zaffe, obulombolombo bwaffe,
-essanyu lyaffe, okuzina kwaffe, emmere yaffe n'okwagala kwaffe.
-
-Wajja kubaawo okuzina okw'ekinnansi, ebirabo,
-ebigambo by'abakadde baffe, n'ekijjulo ekinene.
-Mujje mulina enjala, mujje musanyuse, mujje mwetegefu okuzina!
-
-Okujja kwo, okusaba kwo n'omukisa gwo
-bikulu nnyo gye tuli.
-
+Ebika bya Diana ne Jonathan bisanyuse okubayita mu mukolo gw'okwanjula gw'abaana baabwe abaagalwa.
+Luno lwe lunaku ebika byaffe lwe birikukumba, lunaku okwagala lwe kufuuka olw'olukale, lunaku ebika bibiri lwe bifuuka ekika kimu.
+Mujje mulabe empisa zaffe, obulombolombo bwaffe, essanyu lyaffe, okuzina kwaffe, emmere yaffe n'okwagala kwaffe.
+Wajja kubaawo okuzina okw'ekinnansi, ebirabo, ebigambo by'abakadde baffe, n'ekijjulo ekinene.
+Okujja kwo, okusaba kwo n'omukisa gwo bikulu nnyo gye tuli.
 Ennyambala: Ey'ekinnansi - Gomesi / Kanzu / Kitenge
-Tukusaba ojje mapema. Omukolo gutandika ku ssaawa.
-
 Tulindirira okubaaniriza mu kika kyaffe!
-
-N'okwagala,
-Diana & Jonathan n'Ebika Byabwe`,
+N'okwagala, Diana & Jonathan`,
 rw:`N'ibyishimo byinshi no gushimira,
-
-Imiryango ya Diana na Jonathan
-yishimiye kubatumira mu muhango wo gusaba no gukwa
-w'abana babo bakundwa.
-
-Uyu ni umunsi imiryango yacu ihuriraho,
-umunsi urukundo ruba urwemewe,
-umunsi imiryango ibiri iba umuryango umwe.
-
-Ngwino urebe umuco wacu, umuhango wacu,
-ibyishimo byacu, imbyino zacu, ibiryo byacu n'urukundo rwacu.
-
-Hazaba hari imbyino gakondo, impano,
-ijambo ry'abakuru bacu, n'ibirori binini.
-Ngwino ufite inzara, ngwino wishimye, ngwino witeguye kubyina!
-
-Kuboneka kwawe, amasengesho yawe n'umugisha wawe
-birafite akamaro kanini kuri twe.
-
+Imiryango ya Diana na Jonathan yishimiye kubatumira mu muhango wo gusaba no gukwa w'abana babo bakundwa.
+Uyu ni umunsi imiryango yacu ihuriraho, umunsi urukundo ruba urwemewe, umunsi imiryango ibiri iba umuryango umwe.
+Ngwino urebe umuco wacu, umuhango wacu, ibyishimo byacu, imbyino zacu, ibiryo byacu n'urukundo rwacu.
+Hazaba hari imbyino gakondo, impano, ijambo ry'abakuru bacu, n'ibirori binini.
+Kuboneka kwawe, amasengesho yawe n'umugisha wawe birafite akamaro kanini kuri twe.
 Imyambarire: Gakondo - Gomesi / Kanzu / Kitenge
-Nyamuneka hageze kare. Umuhango utangira ku gihe.
-
 Tubategereje kubakira mu muryango wacu!
-
-N'urukundo,
-Diana & Jonathan n'Imiryango Yabo`,
-enlg:`With great joy, the families of Diana and Jonathan invite you to the Introduction Ceremony.
-N'essanyu ery'amaanyi, ebika bya Diana ne Jonathan bisanyuse okubayita mu mukolo gw'okwanjula.
-This is the day our families meet, two families become one.
-Luno lwe lunaku ebika byaffe lwe birikukumba, ebika bibiri bifuuka ekika kimu.
-Come witness our culture, joy, dancing, food.
-Mujje mulabe empisa zaffe, essanyu, okuzina n'emmere.
-Dress Code: Traditional - Gomesi / Kanzu / Kitenge
-With love, Diana & Jonathan`,
-enrw:`With great joy, the families of Diana and Jonathan invite you to the Introduction Ceremony.
-N'ibyishimo byinshi, imiryango ya Diana na Jonathan yishimiye kubatumira mu muhango wo gusaba no gukwa.
-This is the day our families meet, two families become one.
-Uyu ni umunsi imiryango yacu ihuriraho, imiryango ibiri iba umuryango umwe.
-Come witness our culture, joy, dancing.
-Ngwino urebe umuco wacu, ibyishimo, imbyino.
-Dress Code: Traditional - Gomesi / Kanzu / Kitenge
-With love, Diana & Jonathan`
+N'urukundo, Diana & Jonathan`,
+enlg:`With great joy, the families of Diana and Jonathan invite you to the Introduction Ceremony. N'essanyu ery'amaanyi, ebika bya Diana ne Jonathan bisanyuse okubayita mu mukolo gw'okwanjula. This is the day our families meet, two families become one. Luno lwe lunaku ebika byaffe lwe birikukumba, ebika bibiri bifuuka ekika kimu. Come witness our culture, joy, dancing, food. Mujje mulabe empisa zaffe, essanyu, okuzina n'emmere. With love, Diana & Jonathan`,
+enrw:`With great joy, the families of Diana and Jonathan invite you to the Introduction Ceremony. N'ibyishimo byinshi, imiryango ya Diana na Jonathan yishimiye kubatumira mu muhango wo gusaba no gukwa. This is the day our families meet, two families become one. Uyu ni umunsi imiryango yacu ihuriraho, imiryango ibiri iba umuryango umwe. Come witness our culture, joy, dancing. Ngwino urebe umuco wacu, ibyishimo, imbyino. With love, Diana & Jonathan`
 },
 "church":{
 en:`"So now faith, hope, and love abide, these three;
@@ -582,58 +434,20 @@ May God bless you for coming to celebrate with us.
 
 In Christ's love,
 Gift & James`,
-lg:`"Kale kaakano okukkiriza, essuubi, n'okwagala bibeerawo, bino bisatu;
-naye ekisinga obukulu mu bino kwe kwagala."
-- 1 Abakkolinso 13:13
-
-N'omukisa gwa Katonda Ayinzabyonna,
-n'okwagala kw'ab'ebika byaffe,
-
-Ffe, Gift & James,
-tubayita okulaba okufumbirwa kwaffe okutukuvu
-nga tukola obulombolombo bwaffe mu maaso ga Katonda.
-
-Twasabidde olunaku luno.
-Twalindiridde olunaku luno.
-Era kaakano, Katonda alufuuse olulungi.
-
-Mujje mwegatte naffe mu kusinza,
-mu kusaba, mu kuyimba, ne mu kujaguza.
-
+lg:`"Kale kaakano okukkiriza, essuubi, n'okwagala bibeerawo, bino bisatu; naye ekisinga obukulu mu bino kwe kwagala." - 1 Abakkolinso 13:13
+N'omukisa gwa Katonda Ayinzabyonna, n'okwagala kw'ab'ebika byaffe, Ffe, Gift & James, tubayita okulaba okufumbirwa kwaffe okutukuvu nga tukola obulombolombo bwaffe mu maaso ga Katonda.
+Twasabidde olunaku luno. Twalindiridde olunaku luno. Era kaakano, Katonda alufuuse olulungi.
+Mujje mwegatte naffe mu kusinza, mu kusaba, mu kuyimba, ne mu kujaguza.
 Ennyambala: Ennungi era ey'ekitiibwa - Eru ne Zaabu
 Mu kwagala kwa Kristo, Gift & James`,
-rw:`"Ubu rero kwizera, ibyiringiro, n'urukundo birahari, ibi bitatu;
-ariko ikiruta ibindi ni urukundo."
-- 1 Abakorinto 13:13
-
-N'umugisha w'Imana Ishobora Byose,
-n'urukundo rw'imiryango yacu,
-
-Twe, Gift & James,
-turabatumira kureba ishyingirwa ryacu ritagatifu
-mu gihe duhiga imihigo yacu imbere y'Imana.
-
-Twasabiye uyu munsi.
-Twawutegereje uyu munsi.
-Kandi ubu, Imana yawugize mwiza.
-
-Ngwino udusange mu kuramya,
-mu gusenga, mu kuririmba, no kwizihiza.
-
+rw:`"Ubu rero kwizera, ibyiringiro, n'urukundo birahari, ibi bitatu; ariko ikiruta ibindi ni urukundo." - 1 Abakorinto 13:13
+N'umugisha w'Imana Ishobora Byose, n'urukundo rw'imiryango yacu, Twe, Gift & James, turabatumira kureba ishyingirwa ryacu ritagatifu mu gihe duhiga imihigo yacu imbere y'Imana.
+Twasabiye uyu munsi. Twawutegereje uyu munsi. Kandi ubu, Imana yawugize mwiza.
+Ngwino udusange mu kuramya, mu gusenga, mu kuririmba, no kwizihiza.
 Imyambarire: Myiza kandi y'icyubahiro - Umweru na Zahabu
 Mu rukundo rwa Kristo, Gift & James`,
-enlg:`"Love is the greatest." - 1 Corinthians 13:13
-With blessings of God, we, Gift & James, invite you to witness our Holy Matrimony.
-N'omukisa gwa Katonda, ffe Gift & James, tubayita okulaba okufumbirwa kwaffe okutukuvu.
-Come join us in worship, prayer, song and celebration.
-Mujje mwegatte naffe mu kusinza, okusaba, okuyimba n'okujaguza.
-In Christ's love, Gift & James`,
-enrw:`"Love is the greatest." - 1 Corinthians 13:13
-With blessings of God, we, Gift & James, invite you to witness our Holy Matrimony.
-N'umugisha w'Imana, twe Gift & James, turabatumira kureba ishyingirwa ryacu ritagatifu.
-Come join us in worship, prayer, song and celebration.
-Ngwino udusange mu kuramya, gusenga, kuririmba no kwizihiza.
-In Christ's love, Gift & James`
+enlg:`"Love is the greatest." - 1 Corinthians 13:13 With blessings of God, we, Gift & James, invite you to witness our Holy Matrimony. N'omukisa gwa Katonda, ffe Gift & James, tubayita okulaba okufumbirwa kwaffe okutukuvu. Come join us in worship, prayer, song and celebration. Mujje mwegatte naffe mu kusinza, okusaba, okuyimba n'okujaguza. In Christ's love, Gift & James`,
+enrw:`"Love is the greatest." - 1 Corinthians 13:13 With blessings of God, we, Gift & James, invite you to witness our Holy Matrimony. N'umugisha w'Imana, twe Gift & James, turabatumira kureba ishyingirwa ryacu ritagatifu. Come join us in worship, prayer, song and celebration. Ngwino udusange mu kuramya, gusenga, kuririmba no kwizihiza. In Christ's love, Gift & James`
 },
 "birthday":{
 en:`It's my birthday! And you are invited!
@@ -661,28 +475,10 @@ Let's make this birthday unforgettable!
 
 With love and excitement,
 Gift`,
-lg:`Lunaku lw'okuzalibwa kwange! Era oyitiddwa!
-Nnina omwaka omupya, amagezi amapya, n'omukisa omupya!
-Jangu tujaguze wamu! Keke, omuziki, okuzina, emizannyo, emmere!
-Okujja kwo kwe kirabo kyange ekisinga obulungi.
-Ennyambala: Ez'amabala - Jangu nga bw'oli!
-N'okwagala n'essanyu, Gift`,
-rw:`Ni isabukuru yanjye y'amavuko! Kandi uratumiwe!
-Ndi kuzuza umwaka mushya, ubwenge bushya, n'umugisha mushya!
-Ngwino twizihizanye! Keke, umuziki, kubyina, imikino, ibiryo!
-Kuboneka kwawe ni impano yanjye nziza.
-Imyambarire: Y'amabara - Ngwino uko uri!
-N'urukundo n'ibyishimo, Gift`,
-enlg:`It's my birthday! And you are invited!
-Lunaku lw'okuzalibwa kwange! Jangu tujaguze wamu!
-Cake, music, dancing! Keke, omuziki, okuzina!
-Your presence is my best gift. Okujja kwo kwe kirabo kyange.
-With love, Gift`,
-enrw:`It's my birthday! And you are invited!
-Ni isabukuru yanjye! Ngwino twizihizanye!
-Cake, music, dancing! Keke, umuziki, kubyina!
-Your presence is my best gift. Kuboneka kwawe ni impano yanjye.
-With love, Gift`
+lg:`Lunaku lw'okuzalibwa kwange! Era oyitiddwa! Nnina omwaka omupya, amagezi amapya, n'omukisa omupya! Jangu tujaguze wamu! Keke, omuziki, okuzina, emizannyo, emmere! Okujja kwo kwe kirabo kyange ekisinga obulungi. Ennyambala: Ez'amabala - Jangu nga bw'oli! N'okwagala n'essanyu, Gift`,
+rw:`Ni isabukuru yanjye y'amavuko! Kandi uratumiwe! Ndi kuzuza umwaka mushya, ubwenge bushya, n'umugisha mushya! Ngwino twizihizanye! Keke, umuziki, kubyina, imikino, ibiryo! Kuboneka kwawe ni impano yanjye nziza. Imyambarire: Y'amabara - Ngwino uko uri! N'urukundo n'ibyishimo, Gift`,
+enlg:`It's my birthday! And you are invited! Lunaku lw'okuzalibwa kwange! Jangu tujaguze wamu! Cake, music, dancing! Keke, omuziki, okuzina! Your presence is my best gift. Okujja kwo kwe kirabo kyange. With love, Gift`,
+enrw:`It's my birthday! And you are invited! Ni isabukuru yanjye! Ngwino twizihizanye! Cake, music, dancing! Keke, umuziki, kubyina! Your presence is my best gift. Kuboneka kwawe ni impano yanjye. With love, Gift`
 },
 "baby":{
 en:`A little star is coming! And we want to celebrate with you!
@@ -707,28 +503,10 @@ Please come and help us welcome our little star!
 
 With love and excitement,
 Gift & James and Family`,
-lg:`Omwana omuto ajja! Era twagala okujaguza nawe!
-Ekika kyaffe kikula, emitima gyaffe gigya, n'essanyu lyaffe lijjudde!
-Tubayita mu kujaguza okuzaala kwaffe okujaguza omukisa Katonda gw'atutuusa.
-Mujje mugabane essanyu lyaffe! Emizannyo, ebirabo, keke, emmere!
-Leeta omukisa gwo, leeta okusaba kwo.
-N'okwagala n'essanyu, Gift & James`,
-rw:`Umwana muto araje! Kandi turashaka kwizihizanya nawe!
-Umuryango wacu urakura, imitima yacu irakura, n'ibyishimo byacu birasendera!
-Turabatumira mu birori by'umwana kwizihiza umugisha Imana iri kuduha.
-Ngwino usangire ibyishimo byacu! Imikino, impano, keke, ibiryo!
-Zana umugisha wawe, zana amasengesho yawe.
-N'urukundo n'ibyishimo, Gift & James`,
-enlg:`A little star is coming! Come celebrate with us!
-Omwana omuto ajja! Jangu tujaguze!
-Our family is growing! Ekika kyaffe kikula!
-We invite you to our Baby Shower. Tubayita mu kujaguza okuzaala.
-With love, Gift & James`,
-enrw:`A little star is coming! Come celebrate with us!
-Umwana muto araje! Ngwino twizihizanye!
-Our family is growing! Umuryango wacu urakura!
-We invite you to our Baby Shower. Turabatumira mu birori by'umwana.
-With love, Gift & James`
+lg:`Omwana omuto ajja! Era twagala okujaguza nawe! Ekika kyaffe kikula, emitima gyaffe gigya, n'essanyu lyaffe lijjudde! Tubayita mu kujaguza okuzaala kwaffe okujaguza omukisa Katonda gw'atutuusa. Mujje mugabane essanyu lyaffe! Emizannyo, ebirabo, keke, emmere! Leeta omukisa gwo, leeta okusaba kwo. N'okwagala n'essanyu, Gift & James`,
+rw:`Umwana muto araje! Kandi turashaka kwizihizanya nawe! Umuryango wacu urakura, imitima yacu irakura, n'ibyishimo byacu birasendera! Turabatumira mu birori by'umwana kwizihiza umugisha Imana iri kuduha. Ngwino usangire ibyishimo byacu! Imikino, impano, keke, ibiryo! Zana umugisha wawe, zana amasengesho yawe. N'urukundo n'ibyishimo, Gift & James`,
+enlg:`A little star is coming! Come celebrate with us! Omwana omuto ajja! Jangu tujaguze! Our family is growing! Ekika kyaffe kikula! We invite you to our Baby Shower. Tubayita mu kujaguza okuzaala. With love, Gift & James`,
+enrw:`A little star is coming! Come celebrate with us! Umwana muto araje! Ngwino twizihizanye! Our family is growing! Umuryango wacu urakura! We invite you to our Baby Shower. Turabatumira mu birori by'umwana. With love, Gift & James`
 },
 "grad":{
 en:`We did it! Dreams do come true!
@@ -754,28 +532,10 @@ The best is yet to come!
 
 With gratitude and joy,
 Gift - Graduate!`,
-lg:`Nakikola! Ebirooto bituukirira!
-Oluvannyuma lw'emyaka gy'okukola ennyo, nnava mu ssomero!
-Nze, Gift, nnava mu ssomero! Jangu ojaguze obuwanguzi buno nawe!
-Obuwanguzi buno si bwange nzekka. Bw'abazadde, abasomesa, emikwano nawe.
-Jangu ojaguze! Emmere, omuziki, okuzina!
-N'okwebaza n'essanyu, Gift`,
-rw:`Nabikoze! Inzozi zirasohora!
-Nyuma y'imyaka yo gukora cyane, narangije amashuri!
-Njye, Gift, narangije amashuri! Ngwino wizihize intsinzi nawe!
-Iyi ntsinzi si iyanjye jyenyine. Ni iy'ababyeyi, abarimu, inshuti nawe.
-Ngwino wizihize! Ibiryo, umuziki, kubyina!
-N'ishimwe n'ibyishimo, Gift`,
-enlg:`We did it! Dreams do come true!
-Nakikola! Ebirooto bituukirira!
-I graduated! Nnava mu ssomero!
-Come celebrate! Jangu ojaguze!
-With gratitude, Gift`,
-enrw:`We did it! Dreams do come true!
-Nabikoze! Inzozi zirasohora!
-I graduated! Narangije amashuri!
-Come celebrate! Ngwino wizihize!
-With gratitude, Gift`
+lg:`Nakikola! Ebirooto bituukirira! Oluvannyuma lw'emyaka gy'okukola ennyo, nnava mu ssomero! Nze, Gift, nnava mu ssomero! Jangu ojaguze obuwanguzi buno nawe! Obuwanguzi buno si bwange nzekka. Bw'abazadde, abasomesa, emikwano nawe. Jangu ojaguze! Emmere, omuziki, okuzina! N'okwebaza n'essanyu, Gift`,
+rw:`Nabikoze! Inzozi zirasohora! Nyuma y'imyaka yo gukora cyane, narangije amashuri! Njye, Gift, narangije amashuri! Ngwino wizihize intsinzi nawe! Iyi ntsinzi si iyanjye jyenyine. Ni iy'ababyeyi, abarimu, inshuti nawe. Ngwino wizihize! Ibiryo, umuziki, kubyina! N'ishimwe n'ibyishimo, Gift`,
+enlg:`We did it! Dreams do come true! Nakikola! Ebirooto bituukirira! I graduated! Nnava mu ssomero! Come celebrate! Jangu ojaguze! With gratitude, Gift`,
+enrw:`We did it! Dreams do come true! Nabikoze! Inzozi zirasohora! I graduated! Narangije amashuri! Come celebrate! Ngwino wizihize! With gratitude, Gift`
 }
 };
 const LABELS={
@@ -815,23 +575,26 @@ document.getElementById('bottomBar').style.background=color;
 document.getElementById('line1').style.background=color;
 document.getElementById('line2').style.borderTopColor=color;
 document.getElementById('line2').style.borderBottomColor=color;
-document.getElementById('topShape').style.background=color;
+document.getElementById('topDecor').style.background=color;
 }
 function downloadInvitation(){
-  let btn=document.querySelector('.download-btn'); let old=btn.innerText; btn.innerText="⏳ Making Image..."; btn.disabled=true;
-  document.getElementById('previewBox').scrollIntoView({behavior:'smooth',block:'center'});
+  let btn=document.querySelector('.download-btn'); let old=btn.innerText; btn.innerText="⏳ Making FULL Image..."; btn.disabled=true;
+  let el=document.getElementById('previewBox');
+  // FIX: Force full height, no cut
+  let oldHeight=el.style.height; el.style.height='auto';
+  window.scrollTo(0,0);
   setTimeout(()=>{
-    html2canvas(document.getElementById('previewBox'),{scale:2,backgroundColor:"#ffffff",useCORS:true,logging:false}).then(canvas=>{
+    html2canvas(el,{scale:2,backgroundColor:"#fffdf7",useCORS:true,logging:false,windowWidth:document.documentElement.scrollWidth,windowHeight:document.documentElement.scrollHeight,height:el.scrollHeight,width:el.scrollWidth}).then(canvas=>{
       let bride=document.getElementById('bride').value||"Gift"; let groom=document.getElementById('groom').value||"James";
       let dataUrl=canvas.toDataURL("image/png"); lastImageData=dataUrl;
       document.getElementById('savedImage').src=dataUrl; document.getElementById('savedBox').style.display='block'; document.getElementById('savedBox').scrollIntoView({behavior:'smooth'});
-      let link=document.createElement('a'); link.download="Vela-Invitation-"+bride+"-"+groom+".png"; link.href=dataUrl; document.body.appendChild(link); link.click(); document.body.removeChild(link);
-      btn.innerText="✅ Downloaded! Check Gallery!"; setTimeout(()=>{btn.innerText=old; btn.disabled=false;},3000);
-      alert("✅ SUCCESS! Your luxury invitation image is downloaded!");
+      let link=document.createElement('a'); link.download="Vela-Invitation-"+bride+"-"+groom+"-FULL.png"; link.href=dataUrl; document.body.appendChild(link); link.click(); document.body.removeChild(link);
+      btn.innerText="✅ FULL Image Downloaded!"; setTimeout(()=>{btn.innerText=old; btn.disabled=false;},3000);
+      alert("✅ SUCCESS! Now scroll down in your Gallery - you will see the FULL paper from top to bottom, no cut!");
     }).catch(()=>{btn.innerText=old; btn.disabled=false; alert("Try again, make sure you are online.");});
-  },500);
+  },600);
 }
-function downloadAgain(){ if(!lastImageData){downloadInvitation();return;} let b=document.getElementById('bride').value||"Gift"; let g=document.getElementById('groom').value||"James"; let l=document.createElement('a'); l.download="Vela-Invitation-"+b+"-"+g+".png"; l.href=lastImageData; l.click(); }
+function downloadAgain(){ if(!lastImageData){downloadInvitation();return;} let b=document.getElementById('bride').value||"Gift"; let g=document.getElementById('groom').value||"James"; let l=document.createElement('a'); l.download="Vela-Invitation-"+b+"-"+g+"-FULL.png"; l.href=lastImageData; l.click(); }
 function shareWhatsApp(){ let b=document.getElementById('bride').value; let g=document.getElementById('groom').value; let t="I made my FREE luxury invitation on Vela Invites! "+b+" & "+g+" - Try it FREE: "; window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank"); }
 setMessage('baby');
 </script>

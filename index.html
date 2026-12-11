@@ -1,23 +1,25 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Vela Invites - 20 Templates - FREE</title>
+<title>Vela Invites - Download As Image - FREE</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- THIS IS THE MAGIC - It turns HTML into Image -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
 body{font-family:Arial;text-align:center;background:white;margin:0;padding:15px}
 h1{color:#b8860b;margin-bottom:2px;font-size:28px}
 .subtitle{color:#666;font-size:14px}
 .badge{background:#16a34a;color:white;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold;display:inline-block}
-input,textarea,select{width:90%;max-width:400px;padding:12px;margin:6px;border-radius:10px;border:1px solid #ddd;font-size:15px;box-sizing:border-box}
-textarea{height:120px}
+input,textarea,select{width:90%;max-width:420px;padding:12px;margin:6px;border-radius:10px;border:1px solid #ddd;font-size:15px;box-sizing:border-box}
+textarea{height:220px;font-size:14px;line-height:1.5}
 .section-title{margin-top:22px;font-weight:bold;color:#333;font-size:15px}
-.lang-btn,.msg-btn,.design-btn,.tpl-btn{background:white;border:1px solid #ddd;padding:8px 10px;margin:3px;border-radius:20px;cursor:pointer;font-size:12px}
+.lang-btn,.tpl-btn{background:white;border:1px solid #ddd;padding:8px 12px;margin:3px;border-radius:20px;cursor:pointer;font-size:12px}
 .lang-btn.active{background:#b8860b;color:white}
 .tpl-btn.active{background:#fff8e1;border-color:#b8860b;font-weight:bold}
 .color-btn{width:34px;height:34px;border-radius:50%;border:2px solid #eee;margin:3px;cursor:pointer}
-.preview{width:340px;max-width:95%;min-height:560px;margin:20px auto;background:white;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.18);border-radius:8px;border:3px solid gold}
-.preview-inner{padding:35px 22px 55px 22px}
-.free-btn{background:#16a34a;color:white;padding:14px 22px;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;margin:5px}
+.preview{width:360px;max-width:95%;min-height:680px;margin:20px auto;background:white;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.18);border-radius:8px;border:3px solid gold}
+.preview-inner{padding:30px 24px 55px 24px}
+.download-btn{background:#111;color:white;padding:16px 24px;border:none;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;margin:5px;box-shadow:0 5px 15px rgba(0,0,0,0.3)}
 .wa-btn{background:#25D366;color:white;padding:14px 22px;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;margin:5px}
 .small{font-size:12px;color:#888;line-height:1.5}
 #splash{position:fixed;top:0;left:0;width:100%;height:100%;background:white;z-index:9999;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;box-sizing:border-box}
@@ -25,6 +27,9 @@ textarea{height:120px}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 .get-started{background:#b8860b;color:white;padding:16px 40px;border:none;border-radius:30px;font-size:19px;font-weight:bold;cursor:pointer}
 .tpl-grid{display:flex;flex-wrap:wrap;justify-content:center;max-width:450px;margin:0 auto}
+.cat-label{font-size:12px;color:#999;margin-top:10px}
+#savedBox{margin:15px auto;max-width:380px;display:none}
+#savedBox img{width:100%;border-radius:8px;box-shadow:0 5px 20px rgba(0,0,0,0.2)}
 </style>
 </head>
 <body>
@@ -34,15 +39,15 @@ textarea{height:120px}
 <h1 style="font-size:38px">Vela Invites</h1>
 <p style="color:#b8860b;letter-spacing:3px;font-size:12px;margin:0">✨ BY VELA TEAMS ✨</p>
 <p style="font-size:20px;font-weight:bold;margin:10px 0 5px">Welcome to the dream ✨</p>
-<p style="font-size:15px;color:#666;line-height:1.5">Make good invitations in 5 minutes.<br>20 Templates. Your words. Your language.</p>
+<p style="font-size:15px;color:#666;line-height:1.5">Make REAL invitations.<br>Download as Image. Share anywhere.</p>
 <button class="get-started" onclick="startApp()">Get Started →</button>
 <p style="font-size:12px;color:#aaa;margin-top:20px">Made with ❤️ by Vela Teams<br>Uganda • Rwanda • For The World<br>FREE for now</p>
 </div>
 
 <div id="mainApp" style="display:none">
 <h1>🎉 Vela Invites</h1>
-<p class="subtitle">20 Templates. Many words. FREE for now.</p>
-<span class="badge">✨ 100% FREE - 20 TEMPLATES ✨</span>
+<p class="subtitle">Real invitations. Download as Image.</p>
+<span class="badge">✨ 100% FREE - DOWNLOAD AS IMAGE ✨</span>
 
 <p class="section-title">1. Choose Language</p>
 <button class="lang-btn active" id="btn-en" onclick="changeLanguage('en')">🇬🇧 English</button>
@@ -52,25 +57,21 @@ textarea{height:120px}
 <button class="lang-btn" id="btn-enrw" onclick="changeLanguage('enrw')">🇬🇧+🇷🇼 Eng+Kinyar</button>
 
 <p class="section-title">2. Fill Details</p>
-<input id="bride" placeholder="Name 1: e.g. James" oninput="updatePreview()" value="James"><br>
-<input id="groom" placeholder="Name 2: e.g. Gift" oninput="updatePreview()" value="Gift"><br>
+<input id="bride" placeholder="Name 1: e.g. Darlene" oninput="updatePreview()" value="Darlene"><br>
+<input id="groom" placeholder="Name 2: e.g. David" oninput="updatePreview()" value="David"><br>
 <input id="date" placeholder="Date: e.g. 20 Dec 2026" oninput="updatePreview()" value="20 Dec 2026"><br>
 <input id="venue" placeholder="Venue: e.g. Kampala Serena" oninput="updatePreview()" value="Kampala Serena"><br>
+<input id="time" placeholder="Time: e.g. 2:00 PM" oninput="updatePreview()" value="2:00 PM"><br>
 
-<p class="section-title">3. Choose Written Words - 12 Ready Messages!</p>
+<p class="section-title">3. Choose Written Words - LONG Real Invitations!</p>
 <select id="msgSelect" onchange="setMessage(this.value)" style="font-weight:bold">
-<option value="wedding1">💒 Wedding - Formal</option>
-<option value="wedding2">💒 Wedding - Simple & Fun</option>
-<option value="wedding3">💒 Wedding - Romantic</option>
-<option value="kwanjula1">💍 Kwanjula - Traditional</option>
-<option value="kwanjula2">💍 Kwanjula - Simple</option>
-<option value="church1">⛪ Church - Blessed</option>
-<option value="church2">⛪ Church - Bible Verse</option>
-<option value="birthday1">🎂 Birthday - Fun</option>
-<option value="birthday2">🎂 Birthday - Sweet 16</option>
-<option value="baby1">👶 Baby Shower</option>
-<option value="grad1">🎓 Graduation</option>
-<option value="intro1">❤️ Introduction - Family</option>
+<option value="wedding-romantic">💒 Wedding - Romantic (LONG)</option>
+<option value="wedding-formal">💒 Wedding - Formal (LONG)</option>
+<option value="kwanjula">💍 Kwanjula / Introduction (LONG)</option>
+<option value="church">⛪ Church - Blessed (LONG)</option>
+<option value="birthday">🎂 Birthday (LONG)</option>
+<option value="baby">👶 Baby Shower (LONG)</option>
+<option value="grad">🎓 Graduation (LONG)</option>
 </select><br>
 <textarea id="message" oninput="updatePreview()"></textarea><br>
 
@@ -82,7 +83,8 @@ textarea{height:120px}
 <button class="color-btn" style="background:#a855f7" onclick="changeColor('#a855f7')"></button>
 <button class="color-btn" style="background:#111" onclick="changeColor('#111')"></button>
 
-<p class="section-title">5. Choose Template - 20 Templates!</p>
+<p class="section-title">5. Choose Template - Templates For This Message!</p>
+<p id="tplHint" class="cat-label">Showing Wedding - Romantic Templates</p>
 <div class="tpl-grid" id="tplGrid"></div>
 
 <div class="preview" id="previewBox">
@@ -91,93 +93,905 @@ textarea{height:120px}
 <div id="crown" style="font-size:52px">👑</div>
 <p id="topText" style="letter-spacing:2px;font-size:11px;color:#999;margin:8px 0">✨ TOGETHER WITH THEIR FAMILIES ✨</p>
 <div id="line1" style="width:60px;height:2px;background:gold;margin:12px auto"></div>
-<h1 id="previewNames" style="font-family:Georgia;color:#b8860b;font-size:32px;margin:10px 0">James & Gift</h1>
-<p id="previewMessage" style="font-style:italic;font-size:15px;line-height:1.6;color:#333;white-space:pre-line"></p>
-<div id="line2" style="border-top:1px solid gold;border-bottom:1px solid gold;height:4px;width:80%;margin:18px auto"></div>
-<p style="margin:6px"><b id="dateLabel">Date:</b> <span id="previewDate">20 Dec 2026</span></p>
-<p style="margin:6px"><b id="venueLabel">Venue:</b> <span id="previewVenue">Kampala Serena</span></p>
-<p id="bottomText" style="font-family:cursive;margin-top:18px;color:#555">We can't wait to see you!</p>
-<p style="font-size:11px;color:#aaa;margin-top:20px">Made with ❤️ by Vela Invites — FREE</p>
+<h1 id="previewNames" style="font-family:Georgia;color:#b8860b;font-size:30px;margin:10px 0">Darlene & David</h1>
+<p id="previewMessage" style="font-size:14px;line-height:1.7;color:#333;white-space:pre-line;text-align:left"></p>
+<div id="line2" style="border-top:1px solid gold;border-bottom:1px solid gold;height:4px;width:80%;margin:16px auto"></div>
+<p style="margin:5px"><b id="dateLabel">Date:</b> <span id="previewDate">20 Dec 2026</span> | <b>Time:</b> <span id="previewTime">2:00 PM</span></p>
+<p style="margin:5px"><b id="venueLabel">Venue:</b> <span id="previewVenue">Kampala Serena</span></p>
+<p id="bottomText" style="font-family:cursive;margin-top:16px;color:#555">We can't wait to see you!</p>
+<p style="font-size:11px;color:#aaa;margin-top:16px">Made with ❤️ by Vela Invites — FREE</p>
 </div>
 <div id="bottomBar" style="background:gold;height:14px;width:100%;position:absolute;bottom:0;left:0"></div>
 </div>
 
-<button class="free-btn" onclick="orderNow()">📸 Screenshot Your Invitation</button>
+<!-- DOWNLOAD AS IMAGE BUTTONS -->
+<button class="download-btn" onclick="downloadInvitation()">⬇️ Download As Image (PNG)</button><br>
 <button class="wa-btn" onclick="shareWhatsApp()">Share on WhatsApp ↗</button>
-<p class="small">How to save: Scroll so only invitation shows, press Power + Volume Down to screenshot.<br>FREE for now. Later, pay small to remove watermark.</p>
+<p class="small">Click Download → Image saves to your phone gallery → Share it anywhere!<br>No screenshot needed anymore!</p>
+
+<!-- SAVED IMAGE PREVIEW - Shows after download -->
+<div id="savedBox">
+<p style="font-weight:bold;color:#16a34a">✅ Your Invitation Image Is Ready!</p>
+<img id="savedImage" src="" alt="Your Invitation">
+<p class="small">Long press the image above → Save Image → Share on WhatsApp!</p>
+<button class="download-btn" onclick="downloadAgain()">⬇️ Download Again</button>
+</div>
+
+<p class="small" style="margin-top:15px">FREE for now. Later, pay small to remove watermark.</p>
 </div>
 
 <script>
 function startApp(){document.getElementById('splash').style.display='none';document.getElementById('mainApp').style.display='block';window.scrollTo(0,0);}
-
 let currentLang='en';
-let currentMsgType='wedding1';
+let lastImageData = null;
 
-// 20 TEMPLATES - JavaScript changes crown, bars, lines, border, bg
-const TEMPLATES=[
-{n:"1 👑 Royal Gold",crown:"👑",bar:"gold",border:"3px solid gold",bg:"white"},
-{n:"2 👑 Royal Pink",crown:"👑",bar:"pink",border:"3px solid pink",bg:"#fff5f8"},
-{n:"3 👑 Royal Blue",crown:"👑",bar:"#4a90e2",border:"3px solid #4a90e2",bg:"#f0f7ff"},
-{n:"4 ✨ Gold Bars",crown:"",bar:"linear-gradient(to right,#FFD700,#FFF176,#FFD700)",border:"none",bg:"white"},
-{n:"5 💐 Elegant Lines",crown:"💐",bar:"pink",border:"1px solid pink",bg:"white"},
-{n:"6 🤍 Classic White",crown:"🤍",bar:"#ddd",border:"1px solid #ddd",bg:"white"},
-{n:"7 🖤 Black & Gold",crown:"👑",bar:"#111",border:"3px solid #111",bg:"#fffaf0"},
-{n:"8 🌿 Green Nature",crown:"🌿",bar:"#2ecc71",border:"2px solid #2ecc71",bg:"#f0fff4"},
-{n:"9 💍 Kwanjula Trad.",crown:"💍",bar:"#8B4513",border:"3px solid #8B4513",bg:"#fff8f0"},
-{n:"10 🌸 Kwanjula Flowers",crown:"🌸",bar:"#ff69b4",border:"2px solid #ff69b4",bg:"#fff5f8"},
-{n:"11 🤎 Kwanjula Brown",crown:"💐",bar:"#a16207",border:"2px solid #a16207",bg:"#fefce8"},
-{n:"12 ⛪ Church White",crown:"✝️",bar:"#b8860b",border:"2px solid #b8860b",bg:"white"},
-{n:"13 💙 Church Blue",crown:"🕊️",bar:"#3b82f6",border:"2px solid #3b82f6",bg:"#eff6ff"},
-{n:"14 🎂 Birthday Fun",crown:"🎂",bar:"#f97316",border:"3px solid #f97316",bg:"#fff7ed"},
-{n:"15 🎀 Birthday Pink",crown:"🎀",bar:"pink",border:"3px solid pink",bg:"#fdf2f8"},
-{n:"16 💙 Birthday Blue",crown:"🎈",bar:"#38bdf8",border:"3px solid #38bdf8",bg:"#f0f9ff"},
-{n:"17 👶 Baby Pink",crown:"👶",bar:"pink",border:"2px solid pink",bg:"#fff1f2"},
-{n:"18 👶 Baby Blue",crown:"🧸",bar:"#60a5fa",border:"2px solid #60a5fa",bg:"#eff6ff"},
-{n:"19 🎓 Graduation",crown:"🎓",bar:"#111",border:"3px solid gold",bg:"#fefce8"},
-{n:"20 ❤️ Simple Love",crown:"❤️",bar:"#ef4444",border:"2px solid #ef4444",bg:"white"},
-];
-
-function renderTemplates(){
-  let grid=document.getElementById('tplGrid');
-  grid.innerHTML='';
-  TEMPLATES.forEach((t,i)=>{
-    let b=document.createElement('button');
-    b.className='tpl-btn'+(i===0?' active':'');
-    b.innerText=t.n;
-    b.onclick=()=>applyTemplate(i,b);
+const ALL_TEMPLATES={
+"wedding-romantic":[
+{n:"1 👑 Royal Gold - Romantic",crown:"👑",bar:"gold",border:"3px solid gold",bg:"white"},
+{n:"2 💐 Elegant Lines - Romantic",crown:"💐",bar:"pink",border:"1px solid pink",bg:"white"},
+{n:"3 ❤️ Simple Love",crown:"❤️",bar:"#ef4444",border:"2px solid #ef4444",bg:"white"},
+{n:"4 👑 Royal Pink",crown:"👑",bar:"pink",border:"3px solid pink",bg:"#fff5f8"},
+],
+"wedding-formal":[
+{n:"1 👑 Royal Gold - Formal",crown:"👑",bar:"gold",border:"3px solid gold",bg:"white"},
+{n:"2 ✨ Gold Bars - Formal",crown:"",bar:"linear-gradient(to right,#FFD700,#FFF176,#FFD700)",border:"none",bg:"white"},
+{n:"3 🤍 Classic White",crown:"🤍",bar:"#ddd",border:"1px solid #ddd",bg:"white"},
+{n:"4 🖤 Black & Gold",crown:"👑",bar:"#111",border:"3px solid #111",bg:"#fffaf0"},
+],
+"kwanjula":[
+{n:"1 💍 Kwanjula Traditional",crown:"💍",bar:"#8B4513",border:"3px solid #8B4513",bg:"#fff8f0"},
+{n:"2 🌸 Kwanjula Flowers",crown:"🌸",bar:"#ff69b4",border:"2px solid #ff69b4",bg:"#fff5f8"},
+{n:"3 🤎 Kwanjula Brown",crown:"💐",bar:"#a16207",border:"2px solid #a16207",bg:"#fefce8"},
+{n:"4 🌿 Green Nature",crown:"🌿",bar:"#2ecc71",border:"2px solid #2ecc71",bg:"#f0fff4"},
+],
+"church":[
+{n:"1 ⛪ Church White",crown:"✝️",bar:"#b8860b",border:"2px solid #b8860b",bg:"white"},
+{n:"2 🕊️ Church Blue",crown:"🕊️",bar:"#3b82f6",border:"2px solid #3b82f6",bg:"#eff6ff"},
+{n:"3 👑 Royal Gold",crown:"👑",bar:"gold",border:"3px solid gold",bg:"white"},
+],
+"birthday":[
+{n:"1 🎂 Birthday Fun",crown:"🎂",bar:"#f97316",border:"3px solid #f97316",bg:"#fff7ed"},
+{n:"2 🎀 Birthday Pink",crown:"🎀",bar:"pink",border:"3px solid pink",bg:"#fdf2f8"},
+{n:"3 🎈 Birthday Blue",crown:"🎈",bar:"#38bdf8",border:"3px solid #38bdf8",bg:"#f0f9ff"},
+],
+"baby":[
+{n:"1 👶 Baby Pink",crown:"👶",bar:"pink",border:"2px solid pink",bg:"#fff1f2"},
+{n:"2 🧸 Baby Blue",crown:"🧸",bar:"#60a5fa",border:"2px solid #60a5fa",bg:"#eff6ff"},
+{n:"3 💐 Elegant Lines",crown:"💐",bar:"pink",border:"1px solid pink",bg:"white"},
+],
+"grad":[
+{n:"1 🎓 Graduation Gold",crown:"🎓",bar:"#111",border:"3px solid gold",bg:"#fefce8"},
+{n:"2 👑 Royal Gold",crown:"👑",bar:"gold",border:"3px solid gold",bg:"white"},
+{n:"3 💙 Royal Blue",crown:"👑",bar:"#4a90e2",border:"3px solid #4a90e2",bg:"#f0f7ff"},
+]
+};
+function renderTemplatesFor(cat){
+  let grid=document.getElementById('tplGrid'); grid.innerHTML='';
+  let list=ALL_TEMPLATES[cat]||ALL_TEMPLATES["wedding-romantic"];
+  document.getElementById('tplHint').innerText="Showing "+document.getElementById('msgSelect').selectedOptions[0].text+" Templates";
+  list.forEach((t,i)=>{
+    let b=document.createElement('button'); b.className='tpl-btn'+(i===0?' active':''); b.innerText=t.n;
+    b.onclick=()=>{document.querySelectorAll('.tpl-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); applyTemplateObj(t);};
     grid.appendChild(b);
   });
+  applyTemplateObj(list[0]);
 }
-function applyTemplate(i,btn){
-  document.querySelectorAll('.tpl-btn').forEach(x=>x.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-  let t=TEMPLATES[i];
+function applyTemplateObj(t){
   let crown=document.getElementById('crown');
   crown.innerText=t.crown; crown.style.display=t.crown?'block':'none';
   document.getElementById('topBar').style.background=t.bar;
   document.getElementById('bottomBar').style.background=t.bar;
   document.getElementById('previewBox').style.border=t.border;
   document.getElementById('previewBox').style.background=t.bg;
-  document.getElementById('line1').style.background=t.bar.includes('gradient')?'gold':t.bar;
-  document.getElementById('line2').style.borderTopColor=t.bar.includes('gradient')?'gold':t.bar;
-  document.getElementById('line2').style.borderBottomColor=t.bar.includes('gradient')?'gold':t.bar;
-  document.getElementById('previewNames').style.color=t.bar.includes('gradient')?'#b8860b':t.bar;
+  let col=t.bar.includes('gradient')?'gold':t.bar;
+  document.getElementById('line1').style.background=col;
+  document.getElementById('line2').style.borderTopColor=col;
+  document.getElementById('line2').style.borderBottomColor=col;
+  document.getElementById('previewNames').style.color=col==='#ddd'?'#b8860b':col;
 }
 
-// 12 MESSAGES x 5 LANGUAGES = 60 WRITTEN WORDS!
+// LONG MESSAGES
 const WORDS={
-wedding1:{en:"Together with their families, we invite you to celebrate our wedding.\nCome all welcomed! We can't wait to see you!",lg:"Awamu n'ab'ebika byaffe, tubayita okujaguza embaga yaffe.\nTukusaba ojje otubeere naffe! Tulindirira okukulaba!",rw:"Hamwe n'imiryango yacu, turabatumira mu birori by'ubukwe bwacu.\nNgwino ube kumwe natwe! Tubategereje!",enlg:"Together with their families, we invite you to celebrate our wedding.\nAwamu n'ab'ebika byaffe, tubayita okujaguza embaga yaffe.\nCome all welcomed!",enrw:"Together with their families, we invite you to celebrate our wedding.\nHamwe n'imiryango yacu, turabatumira mu birori by'ubukwe bwacu."},
-wedding2:{en:"Love is in the air! We are getting married!\nCome and party with us! Cake, music, dancing!",lg:"Okwagala kuli mu mpewo! Tufumbirwa!\nJangu tujaguze wamu! Keke, muziki, okuzina!",rw:"Urukundo ruri mu kirere! Turashyingirwa!\nNgwino twishimane! Keke, umuziki, kubyina!",enlg:"Love is in the air! We are getting married!\nOkwagala kuli mu mpewo! Tufumbirwa! Come party!",enrw:"Love is in the air! We are getting married!\nUrukundo ruri mu kirere! Turashyingirwa!"},
-wedding3:{en:"Two hearts, one love, one forever.\nWe invite you to witness our love story.\nForever begins with you present.",lg:"Emitima ebiri, okwagala kumu, emirembe gyonna.\nTubayita okulaba olugero lw'okwagala kwaffe.",rw:"Imitima ibiri, urukundo rumwe, iteka ryose.\nTurabatumira kureba inkuru y'urukundo rwacu.",enlg:"Two hearts, one love, one forever.\nEmitima ebiri, okwagala kumu. Come witness our love!",enrw:"Two hearts, one love, one forever.\nImitima ibiri, urukundo rumwe. Come witness!"},
-kwanjula1:{en:"Together with our families, we invite you to our Introduction Ceremony.\nYour presence will make our day complete!",lg:"Awamu n'ab'ebika byaffe, tubayita mu mukolo gw'okwanjula.\nOkujja kwo kujja kufuula olunaku lwaffe okujjuvu!",rw:"Hamwe n'imiryango yacu, turabatumira mu muhango wo gusaba no gukwa.\nKuboneka kwawe kuzatuma umunsi wacu uba mwiza!",enlg:"Together with our families, we invite you to our Introduction.\nAwamu n'ab'ebika byaffe, tubayita mu mukolo gw'okwanjula.",enrw:"Together with our families, we invite you to our Introduction.\nHamwe n'imiryango yacu, turabatumira mu muhango wo gusaba."},
-kwanjula2:{en:"Our families are meeting! Our love is official!\nCome and celebrate our Kwanjula with us!",lg:"Ebika byaffe birikukumba! Okwagala kwaffe kutuuse!\nJangu ojaguze okwanjula kwaffe wamu naffe!",rw:"Imiryango yacu irimo guhura! Urukundo rwacu ni ukuri!\nNgwino wizihize gukwa kwacu!",enlg:"Our families are meeting! Come celebrate Kwanjula!\nEbika byaffe birikukumba! Jangu ojaguze!",enrw:"Our families are meeting! Come celebrate!\nImiryango yacu irimo guhura! Ngwino wizihize!"},
-church1:{en:"With the blessings of God and our families, we invite you to witness our holy matrimony.",lg:"N'omukisa gwa Katonda n'ab'ebika byaffe, tubayita okulaba okufumbirwa kwaffe okutukuvu.",rw:"N'umugisha w'Imana n'imiryango yacu, turabatumira kureba ishyingirwa ryacu ritagatifu.",enlg:"With blessings of God, we invite you to witness our holy matrimony.\nN'omukisa gwa Katonda, tubayita okulaba okufumbirwa.",enrw:"With blessings of God, we invite you to witness our holy matrimony.\nN'umugisha w'Imana, turabatumira kureba ishyingirwa."},
-church2:{en:"'So now faith, hope, and love abide, these three; but the greatest of these is love.'\n1 Corinthians 13:13\nWe invite you to celebrate God's love with us.",lg:"'Kale kaakano okukkiriza, essuubi, n'okwagala bibeerawo, bino bisatu; naye ekisinga obukulu mu bino kwe kwagala.'\n1 Abakkolinso 13:13",rw:"'Ubu rero kwizera, ibyiringiro, n'urukundo birahari, ibi bitatu; ariko ikiruta ibindi ni urukundo.'\n1 Abakorinto 13:13",enlg:"'Love is the greatest.' 1 Corinthians 13:13\nWe invite you to celebrate God's love.\nOkwagala kwe kusinze obukulu.",enrw:"'Love is the greatest.' 1 Corinthians 13:13\nWe invite you to celebrate God's love.\nUrukundo nirwo rukuru."},
-birthday1:{en:"It's my birthday! Come and celebrate with me!\nCake, music and fun! Don't miss!",lg:"Lunaku lw'okuzalibwa kwange! Jangu tujaguze wamu!\nKeke, muziki n'essanyu! Tosubwa!",rw:"Ni isabukuru yanjye y'amavuko! Ngwino twishimane!\nKeke, umuziki n'ibyishimo! Ntukabure!",enlg:"It's my birthday! Come celebrate with me!\nLunaku lw'okuzalibwa kwange! Jangu tujaguze!",enrw:"It's my birthday! Come celebrate!\nNi isabukuru yanjye! Ngwino twishimane!"},
-birthday2:{en:"Sweet 16! I am turning 16!\nCome and make my day sweet with cake and dancing!",lg:"Nnina emyaka 16! Jangu ofuule olunaku lwange oluwooma!",rw:"Ndi imyaka 16! Ngwino utume umunsi wanjye uba mwiza!",enlg:"Sweet 16! I am turning 16!\nNnina emyaka 16! Jangu tujaguze!",enrw:"Sweet 16! I am turning 16!\nNdi imyaka 16! Ngwino twishimane!"},
-baby1:{en:"A little star is coming!\nJoin us to celebrate our Baby Shower!\nLove, gifts and joy!",lg:"Omwana omuto ajja! Jangu tujaguze okuzaala kwange!\nOkwagala, ebirabo n'essanyu!",rw:"Umwana muto araje! Ngwino twizihize ibirori by'umwana!\nUrukundo, impano n'ibyishimo!",enlg:"A little star is coming! Join our Baby Shower!\nOmwana omuto ajja! Jangu tujaguze!",enrw:"A little star is coming! Join our Baby Shower!\nUmwana muto araje! Ngwino twizihize!"},
-grad1:{en:"We did it! I graduated!\nCome and celebrate my success with me!\nDreams do come true!",lg:"Nakikola! Nnava mu ssomero! Jangu tujaguze obuwanguzi bwange!",rw:"Nabikoze! Narangije amashuri! Ngwino twizihize intsinzi yanjye!",enlg:"We did it! I graduated! Come celebrate!\nNakikola! Nnava mu ssomero! Jangu tujaguze!",enrw:"We did it! I graduated! Come celebrate!\nNabikoze! Narangije amashuri!"},
-intro1:{en:"Our families invite you to meet and celebrate love.\nTwo families become one family.\nCome and witness the beginning!",lg:"Ebika byaffe bibayita okukumbana ne okujaguza okwagala.\nEbika bibiri bifuuka ekika kimu!",rw:"Imiryango yacu irabatumira guhura no kwizihiza urukundo.\nImiryango ibiri iba umuryango umwe!",enlg:"Our families invite you to meet and celebrate love.\nEbika byaffe bibayita okukumbana. Two families, one family!",enrw:"Our families invite you to meet and celebrate love.\nImiryango yacu irabatumira guhura. Two families, one!"}
+"wedding-romantic":{
+en:`With hearts full of love and gratitude,
+
+We, the families of Darlene and David,
+joyfully invite you to witness a love story
+written by God and sealed by two hearts.
+
+Two hearts, one love, one forever.
+From the first smile to this beautiful day,
+our love has grown stronger, deeper, and sweeter.
+
+We invite you to celebrate with us,
+to laugh with us, to dance with us,
+and to pray for us as we begin this new journey
+as husband and wife.
+
+Your presence is the greatest gift.
+Without you, our day will not be complete.
+
+Dress Code: Smart & Elegant - Gold and White
+RSVP: Please confirm your presence before the day.
+We can't wait to share this unforgettable moment with you!
+
+With all our love,
+Darlene & David`,
+lg:`N'emitima egijjudde okwagala n'okwebaza,
+
+Ffe, ab'ebika bya Darlene ne David,
+tusayimye okubayita okulaba olugero lw'okwagala
+oluwandiikiddwa Katonda ne lukakasibwa emitima ebiri.
+
+Emitima ebiri, okwagala kumu, emirembe gyonna.
+Okuva ku kumwemwetera okusooka okutuuka ku lunaku luno olulungi,
+okwagala kwaffe kweyongedde okuba okw'amaanyi, okw'ezika n'okuwooma.
+
+Tubayita okujaguza naffe,
+okuseka naffe, okuzina naffe,
+n'okusabira ffe nga tutandika olugendo luno olupya
+nga omwami n'omukyala.
+
+Okujja kwo kwe kirabo ekisinga obukulu.
+Nga tolina, olunaku lwaffe terujja kujjuvu.
+
+Ennyambala: Ennungi era ey'ekitiibwa - Zaabu n'Eru
+RSVP: Tukusaba otutegeeze nga olunaku terunnatuuka.
+Tulindirira okugabana nawe akaseera kano akatalijjulukika!
+
+N'okwagala kwaffe kwonna,
+Darlene & David`,
+rw:`N'imitima yuzuye urukundo n'ishimwe,
+
+Twe, imiryango ya Darlene na David,
+tunezerewe kubatumira kureba inkuru y'urukundo
+yanditswe n'Imana ikemezwa n'imitima ibiri.
+
+Imitima ibiri, urukundo rumwe, iteka ryose.
+Kuva ku kumwenyura kwa mbere kugeza kuri uyu munsi mwiza,
+urukundo rwacu rwakomeje gukura, rukaba rurerure kandi rwiza.
+
+Turabatumira kwizihizanya natwe,
+guseka natwe, kubyina natwe,
+no kudusabira mu gihe dutangira uru rugendo rushya
+nk'umugabo n'umugore.
+
+Kuboneka kwawe ni impano ikomeye kurusha izindi.
+Utari kumwe natwe, umunsi wacu ntuzaba wuzuye.
+
+Imyambarire: Myiza kandi y'icyubahiro - Zahabu n'Umweru
+RSVP: Nyamuneka utumenyeshe mbere y'umunsi.
+Tubategereje gusangira nawe aka kanya katibagirana!
+
+N'urukundo rwacu rwose,
+Darlene & David`,
+enlg:`With hearts full of love and gratitude,
+
+We, the families of Darlene and David,
+joyfully invite you to witness a love story written by God.
+
+N'emitima egijjudde okwagala, ffe ab'ebika bya Darlene ne David,
+tusayimye okubayita okulaba olugero lw'okwagala.
+
+Two hearts, one love, one forever.
+Emitima ebiri, okwagala kumu, emirembe gyonna.
+
+We invite you to celebrate, laugh, dance and pray with us
+as we begin this new journey as husband and wife.
+Tubayita okujaguza, okuseka, okuzina n'okusaba naffe.
+
+Your presence is the greatest gift.
+Okujja kwo kwe kirabo ekisinga obukulu.
+
+Dress Code: Smart & Elegant - Gold and White
+Ennyambala: Ennungi - Zaabu n'Eru
+
+With all our love,
+Darlene & David`,
+enrw:`With hearts full of love and gratitude,
+
+We, the families of Darlene and David,
+joyfully invite you to witness a love story written by God.
+
+N'imitima yuzuye urukundo, twe imiryango ya Darlene na David,
+tunezerewe kubatumira kureba inkuru y'urukundo.
+
+Two hearts, one love, one forever.
+Imitima ibiri, urukundo rumwe, iteka ryose.
+
+We invite you to celebrate, laugh, dance and pray with us
+as we begin this new journey as husband and wife.
+Turabatumira kwizihiza, guseka, kubyina no kudusabira.
+
+Your presence is the greatest gift.
+Kuboneka kwawe ni impano ikomeye.
+
+With all our love,
+Darlene & David`
+},
+"wedding-formal":{
+en:`Together with their families,
+
+Mr. and Mrs. Kato and Mr. and Mrs. Ssemwanga
+request the honour of your presence
+at the wedding celebration of their children
+
+Darlene & David
+
+On Saturday, 20th December 2026
+At Kampala Serena, Kampala
+Time: 2:00 PM
+
+Reception to follow immediately after the ceremony.
+Dinner, music and celebration will follow.
+
+Dress Code: Formal - Suit and Tie / Long Dress
+Please arrive early to find your seat.
+
+Kindly RSVP to confirm your attendance.
+Your presence will make our day truly special.
+
+We look forward to celebrating this blessed day with you.
+
+With love and gratitude,
+The Families of Darlene & David`,
+lg:`Awamu n'ab'ebika byabwe,
+
+Ba Kato n'ab'e Ssemwanga
+basaba ekitiibwa ky'okujja kwo
+mu mbaga y'okufumbirwa kw'abaana baabwe
+
+Darlene & David
+
+Ku Lwomukaaga, 20 Disemba 2026
+E Kampala Serena, Kampala
+Essaawa: 2:00 PM
+
+Okujaguza kujja kuddirawo amangu oluvannyuma lw'omukolo.
+Ekyemisana, omuziki n'okujaguza bijja kuddirawo.
+
+Ennyambala: Ey'ekitiibwa - Suti / Ekanzu Empanvu
+Tukusaba ojje mapema ofune entebe yo.
+
+Tukusaba otutegeeze oba ojja.
+Okujja kwo kujja kufuula olunaku lwaffe olw'enjawulo.
+
+Tulindirira okujaguza olunaku luno olw'omukisa nawe.
+
+N'okwagala n'okwebaza,
+Ebika bya Darlene & David`,
+rw:`Hamwe n'imiryango yabo,
+
+Ba Kato na Ba Ssemwanga
+barabasaba icyubahiro cyo kuboneka
+mu birori by'ubukwe bw'abana babo
+
+Darlene & David
+
+Ku wa Gatandatu, 20 Ukuboza 2026
+I Kampala Serena, Kampala
+Saa: 2:00 PM
+
+Ibirori bizakurikira ako kanya nyuma y'umuhango.
+Ifunguro, umuziki n'ibirori bizakurikira.
+
+Imyambarire: Y'icyubahiro - Kositumu / Ikanzu Ndende
+Nyamuneka hageze kare ubone intebe yawe.
+
+Nyamuneka utumenyeshe niba uzaza.
+Kuboneka kwawe kuzatuma umunsi wacu uba udasanzwe.
+
+Tubategereje kwizihiza uyu munsi w'umugisha nawe.
+
+N'urukundo n'ishimwe,
+Imiryango ya Darlene & David`,
+enlg:`Together with their families,
+
+Mr. and Mrs. Kato and Mr. and Mrs. Ssemwanga
+request the honour of your presence
+at the wedding of their children
+
+Darlene & David
+
+Awamu n'ab'ebika byabwe, Ba Kato n'ab'e Ssemwanga
+basaba okujja kwo mu mbaga y'abaana baabwe.
+
+On Saturday, 20th December 2026
+At Kampala Serena, Kampala - Time: 2:00 PM
+
+Reception to follow. Dinner, music and celebration.
+Okujaguza kujja kuddirawo. Ekyemisana, omuziki.
+
+Dress Code: Formal
+Ennyambala: Ey'ekitiibwa
+
+Kindly RSVP. Your presence will make our day special.
+Tukusaba otutegeeze. Okujja kwo kujja kufuula olunaku lwaffe olw'enjawulo.
+
+With love,
+Darlene & David`,
+enrw:`Together with their families,
+
+Mr. and Mrs. Kato and Mr. and Mrs. Ssemwanga
+request the honour of your presence
+at the wedding of their children
+
+Darlene & David
+
+Hamwe n'imiryango yabo, Ba Kato na Ba Ssemwanga
+barabasaba kuboneka mu bukwe bw'abana babo.
+
+On Saturday, 20th December 2026
+At Kampala Serena, Kampala - Time: 2:00 PM
+
+Reception to follow. Dinner, music and celebration.
+Ibirori bizakurikira. Ifunguro, umuziki.
+
+Kindly RSVP. Your presence will make our day special.
+Nyamuneka utumenyeshe. Kuboneka kwawe kuzatuma umunsi wacu uba udasanzwe.
+
+With love,
+Darlene & David`
+},
+"kwanjula":{
+en:`With great joy and thanksgiving,
+
+The families of Diana and Jonathan
+joyfully invite you to the Introduction Ceremony
+of their beloved children.
+
+This is the day our families meet,
+the day love becomes official,
+the day two families become one family.
+
+Come and witness our culture, our tradition,
+our joy, our dancing, our food, and our love.
+
+There will be traditional dances, gifts,
+speeches from our elders, and a great feast.
+Come hungry, come happy, come ready to dance!
+
+Your presence, your prayers and your blessings
+mean everything to us.
+
+Dress Code: Traditional - Gomesi / Kanzu / Kitenge
+Please come early. The ceremony starts on time.
+
+We cannot wait to welcome you into our family!
+
+With love,
+Diana & Jonathan and Their Families`,
+lg:`N'essanyu ery'amaanyi n'okwebaza,
+
+Ebika bya Diana ne Jonathan
+bisanyuse okubayita mu mukolo gw'okwanjula
+gw'abaana baabwe abaagalwa.
+
+Luno lwe lunaku ebika byaffe lwe birikukumba,
+lunaku okwagala lwe kufuuka olw'olukale,
+lunaku ebika bibiri lwe bifuuka ekika kimu.
+
+Mujje mulabe empisa zaffe, obulombolombo bwaffe,
+essanyu lyaffe, okuzina kwaffe, emmere yaffe n'okwagala kwaffe.
+
+Wajja kubaawo okuzina okw'ekinnansi, ebirabo,
+ebigambo by'abakadde baffe, n'ekijjulo ekinene.
+Mujje mulina enjala, mujje musanyuse, mujje mwetegefu okuzina!
+
+Okujja kwo, okusaba kwo n'omukisa gwo
+bikulu nnyo gye tuli.
+
+Ennyambala: Ey'ekinnansi - Gomesi / Kanzu / Kitenge
+Tukusaba ojje mapema. Omukolo gutandika ku ssaawa.
+
+Tulindirira okubaaniriza mu kika kyaffe!
+
+N'okwagala,
+Diana & Jonathan n'Ebika Byabwe`,
+rw:`N'ibyishimo byinshi no gushimira,
+
+Imiryango ya Diana na Jonathan
+yishimiye kubatumira mu muhango wo gusaba no gukwa
+w'abana babo bakundwa.
+
+Uyu ni umunsi imiryango yacu ihuriraho,
+umunsi urukundo ruba urwemewe,
+umunsi imiryango ibiri iba umuryango umwe.
+
+Ngwino urebe umuco wacu, umuhango wacu,
+ibyishimo byacu, imbyino zacu, ibiryo byacu n'urukundo rwacu.
+
+Hazaba hari imbyino gakondo, impano,
+ijambo ry'abakuru bacu, n'ibirori binini.
+Ngwino ufite inzara, ngwino wishimye, ngwino witeguye kubyina!
+
+Kuboneka kwawe, amasengesho yawe n'umugisha wawe
+birafite akamaro kanini kuri twe.
+
+Imyambarire: Gakondo - Gomesi / Kanzu / Kitenge
+Nyamuneka hageze kare. Umuhango utangira ku gihe.
+
+Tubategereje kubakira mu muryango wacu!
+
+N'urukundo,
+Diana & Jonathan n'Imiryango Yabo`,
+enlg:`With great joy and thanksgiving,
+
+The families of Diana and Jonathan
+joyfully invite you to the Introduction Ceremony.
+
+N'essanyu ery'amaanyi, ebika bya Diana ne Jonathan
+bisanyuse okubayita mu mukolo gw'okwanjula.
+
+This is the day our families meet,
+the day two families become one family.
+Luno lwe lunaku ebika byaffe lwe birikukumba,
+ebika bibiri bifuuka ekika kimu.
+
+Come and witness our culture, our joy, our dancing, our food.
+Mujje mulabe empisa zaffe, essanyu, okuzina n'emmere.
+
+Dress Code: Traditional - Gomesi / Kanzu / Kitenge
+Ennyambala: Ey'ekinnansi
+
+We cannot wait to welcome you!
+Tulindirira okubaaniriza!
+
+With love, Diana & Jonathan`,
+enrw:`With great joy and thanksgiving,
+
+The families of Diana and Jonathan
+joyfully invite you to the Introduction Ceremony.
+
+N'ibyishimo byinshi, imiryango ya Diana na Jonathan
+yishimiye kubatumira mu muhango wo gusaba no gukwa.
+
+This is the day our families meet,
+the day two families become one family.
+Uyu ni umunsi imiryango yacu ihuriraho,
+imiryango ibiri iba umuryango umwe.
+
+Come and witness our culture, our joy, our dancing.
+Ngwino urebe umuco wacu, ibyishimo, imbyino.
+
+Dress Code: Traditional - Gomesi / Kanzu / Kitenge
+Imyambarire: Gakondo
+
+We cannot wait to welcome you!
+Tubategereje kubakira!
+
+With love, Diana & Jonathan`
+},
+"church":{
+en:`"So now faith, hope, and love abide, these three;
+but the greatest of these is love."
+- 1 Corinthians 13:13
+
+With the blessings of God Almighty,
+and with the love of our families,
+
+We, Darlene & David,
+invite you to witness our Holy Matrimony
+as we make our vows before God,
+before our families, and before you, our friends.
+
+We have prayed for this day.
+We have waited for this day.
+And now, God has made it beautiful.
+
+Come and join us in worship,
+in prayer, in song, and in celebration.
+Let us thank God together for His faithfulness.
+
+Holy Mass / Service will be followed by reception,
+dinner, music and joyful celebration.
+
+Dress Code: Decent & Elegant - White and Gold
+Please keep time. The service starts on time.
+
+May God bless you for coming to celebrate with us.
+
+In Christ's love,
+Darlene & David`,
+lg:`"Kale kaakano okukkiriza, essuubi, n'okwagala bibeerawo, bino bisatu;
+naye ekisinga obukulu mu bino kwe kwagala."
+- 1 Abakkolinso 13:13
+
+N'omukisa gwa Katonda Ayinzabyonna,
+n'okwagala kw'ab'ebika byaffe,
+
+Ffe, Darlene & David,
+tubayita okulaba okufumbirwa kwaffe okutukuvu
+nga tukola obulombolombo bwaffe mu maaso ga Katonda,
+mu maaso g'ab'ebika byaffe, ne mu maaso gammwe emikwano gyaffe.
+
+Twasabidde olunaku luno.
+Twalindiridde olunaku luno.
+Era kaakano, Katonda alufuuse olulungi.
+
+Mujje mwegatte naffe mu kusinza,
+mu kusaba, mu kuyimba, ne mu kujaguza.
+Twebaze Katonda wamu olw'obwesigwa bwe.
+
+Okusinza kujja kuddirawo okujaguza,
+ekyemisana, omuziki n'essanyu.
+
+Ennyambala: Ennungi era ey'ekitiibwa - Eru ne Zaabu
+Tukusaba okwata obudde. Okusinza kutandika ku ssaawa.
+
+Katonda akubweere olw'okujja okujaguza naffe.
+
+Mu kwagala kwa Kristo,
+Darlene & David`,
+rw:`"Ubu rero kwizera, ibyiringiro, n'urukundo birahari, ibi bitatu;
+ariko ikiruta ibindi ni urukundo."
+- 1 Abakorinto 13:13
+
+N'umugisha w'Imana Ishobora Byose,
+n'urukundo rw'imiryango yacu,
+
+Twe, Darlene & David,
+turabatumira kureba ishyingirwa ryacu ritagatifu
+mu gihe duhiga imihigo yacu imbere y'Imana,
+imbere y'imiryango yacu, n'imbere yanyu, inshuti zacu.
+
+Twasabiye uyu munsi.
+Twawutegereje uyu munsi.
+Kandi ubu, Imana yawugize mwiza.
+
+Ngwino udusange mu kuramya,
+mu gusenga, mu kuririmba, no kwizihiza.
+Tushimire Imana hamwe ku bwizerwe bwayo.
+
+Misa / Amateraniro azakurikirwa n'ibirori,
+ifunguro, umuziki n'ibyishimo.
+
+Imyambarire: Myiza kandi y'icyubahiro - Umweru na Zahabu
+Nyamuneka fata igihe. Amateraniro atangira ku gihe.
+
+Imana iguhe umugisha ku kuba waje kwizihizanya natwe.
+
+Mu rukundo rwa Kristo,
+Darlene & David`,
+enlg:`"Love is the greatest." - 1 Corinthians 13:13
+
+With the blessings of God Almighty,
+we, Darlene & David,
+invite you to witness our Holy Matrimony.
+
+N'omukisa gwa Katonda Ayinzabyonna,
+ffe Darlene & David, tubayita okulaba okufumbirwa kwaffe okutukuvu.
+
+We have prayed for this day. God has made it beautiful.
+Twasabidde olunaku luno. Katonda alufuuse olulungi.
+
+Come and join us in worship, prayer, song and celebration.
+Mujje mwegatte naffe mu kusinza, okusaba, okuyimba n'okujaguza.
+
+Dress Code: Decent & Elegant - White and Gold
+Ennyambala: Ennungi - Eru ne Zaabu
+
+In Christ's love, Darlene & David`,
+enrw:`"Love is the greatest." - 1 Corinthians 13:13
+
+With the blessings of God Almighty,
+we, Darlene & David,
+invite you to witness our Holy Matrimony.
+
+N'umugisha w'Imana Ishobora Byose,
+twe Darlene & David, turabatumira kureba ishyingirwa ryacu ritagatifu.
+
+We have prayed for this day. God has made it beautiful.
+Twasabiye uyu munsi. Imana yawugize mwiza.
+
+Come and join us in worship, prayer, song and celebration.
+Ngwino udusange mu kuramya, gusenga, kuririmba no kwizihiza.
+
+Dress Code: Decent & Elegant - White and Gold
+Imyambarire: Myiza - Umweru na Zahabu
+
+In Christ's love, Darlene & David`
+},
+"birthday":{
+en:`It's my birthday! And you are invited!
+
+I am turning a year older, a year wiser,
+and a year more blessed!
+
+Come and celebrate with me!
+There will be cake, music, dancing,
+games, food, drinks and lots of laughter!
+
+Bring your happy heart, bring your dancing shoes,
+bring your best smile - because we are going to party
+until we forget all our worries!
+
+I cannot celebrate without you.
+You are my friend, my family, my happiness.
+Your presence is my best birthday gift.
+
+Dress Code: Colourful & Fun - Come as you are, but come shining!
+Please come early, the fun starts on time.
+
+Thank you for being part of my life.
+Let's make this birthday unforgettable!
+
+With love and excitement,
+Darlene`,
+lg:`Lunaku lw'okuzalibwa kwange! Era oyitiddwa!
+
+Nnina omwaka omupya, amagezi amapya,
+n'omukisa omupya!
+
+Jangu tujaguze wamu!
+Wajja kubaawo keke, omuziki, okuzina,
+emizannyo, emmere, ebyokunywa n'okuseka okungi!
+
+Leeta omutima gwo ogusanyuse, leeta engatto zo ez'okuzina,
+leeta okumwemwetera kwo okusinga obulungi - kubanga tujja kujaguza
+okutuusa lwe tulyerabira ebizibu byaffe byonna!
+
+Sisobola kujaguza nga tolina.
+Oli mukwano gwange, kika kyange, essanyu lyange.
+Okujja kwo kwe kirabo kyange ekisinga obulungi.
+
+Ennyambala: Ez'amabala era ez'essanyu - Jangu nga bw'oli, naye ojje ng'omasamasa!
+Tukusaba ojje mapema, essanyu litandika ku ssaawa.
+
+Webale olw'okuba ekitundu ky'obulamu bwange.
+Tukole olunaku luno olw'okuzalibwa olutalijjulukika!
+
+N'okwagala n'essanyu,
+Darlene`,
+rw:`Ni isabukuru yanjye y'amavuko! Kandi uratumiwe!
+
+Ndi kuzuza umwaka mushya, ubwenge bushya,
+n'umugisha mushya!
+
+Ngwino twizihizanye!
+Hazaba hari keke, umuziki, kubyina,
+imikino, ibiryo, ibinyobwa n'uruseko rwinshi!
+
+Zana umutima wawe wishimye, zana inkweto zawe zo kubyina,
+zana kumwenyura kwawe kwiza - kuko tugiye kwizihiza
+kugeza twibagiwe ibibazo byacu byose!
+
+Nshobora kwizihiza utari kumwe nanjye.
+Uri inshuti yanjye, umuryango wanjye, ibyishimo byanjye.
+Kuboneka kwawe ni impano yanjye nziza y'isabukuru.
+
+Imyambarire: Y'amabara kandi y'ibyishimo - Ngwino uko uri, ariko ngwino umyanya!
+Nyamuneka hageze kare, ibyishimo bitangira ku gihe.
+
+Urakoze kuba igice cy'ubuzima bwanjye.
+Dukore iyi sabukuru itazibagirana!
+
+N'urukundo n'ibyishimo,
+Darlene`,
+enlg:`It's my birthday! And you are invited!
+
+I am turning a year older, a year wiser, and a year more blessed!
+Nnina omwaka omupya, amagezi amapya, n'omukisa omupya!
+
+Come and celebrate with me! Cake, music, dancing, games, food!
+Jangu tujaguze wamu! Keke, omuziki, okuzina, emizannyo, emmere!
+
+Your presence is my best birthday gift.
+Okujja kwo kwe kirabo kyange ekisinga obulungi.
+
+Dress Code: Colourful & Fun
+Ennyambala: Ez'amabala
+
+With love, Darlene`,
+enrw:`It's my birthday! And you are invited!
+
+I am turning a year older, a year wiser, and a year more blessed!
+Ndi kuzuza umwaka mushya, ubwenge bushya, n'umugisha mushya!
+
+Come and celebrate with me! Cake, music, dancing, games, food!
+Ngwino twizihizanye! Keke, umuziki, kubyina, imikino, ibiryo!
+
+Your presence is my best birthday gift.
+Kuboneka kwawe ni impano yanjye nziza.
+
+With love, Darlene`
+},
+"baby":{
+en:`A little star is coming! And we want to celebrate with you!
+
+Our family is growing, our hearts are growing,
+and our joy is overflowing!
+
+We invite you to our Baby Shower
+to celebrate the blessing that God is giving us.
+A new life, a new smile, a new reason to love.
+
+Come and share in our happiness!
+There will be games, gifts, cake, food,
+laughter, and lots of love for the baby.
+
+Bring your blessings, bring your prayers,
+bring your best wishes for our little one.
+Your love will be the first gift our baby receives.
+
+Dress Code: Soft & Sweet - Pink and Blue
+Please come and help us welcome our little star!
+
+With love and excitement,
+Darlene & David and Family`,
+lg:`Omwana omuto ajja! Era twagala okujaguza nawe!
+
+Ekika kyaffe kikula, emitima gyaffe gigya,
+n'essanyu lyaffe lijjudde!
+
+Tubayita mu kujaguza okuzaala kwaffe
+okujaguza omukisa Katonda gw'atutuusa.
+Obulamu obupya, okumwemwetera okupya, ensonga empya ey'okwagala.
+
+Mujje mugabane essanyu lyaffe!
+Wajja kubaawo emizannyo, ebirabo, keke, emmere,
+okuseka, n'okwagala okungi kw'omwana.
+
+Leeta omukisa gwo, leeta okusaba kwo,
+leeta okusiima kwo okulungi kw'omwana waffe omuto.
+Okwagala kwo kujja kuba ekirabo ekisooka omwana waffe ky'anaafuna.
+
+Ennyambala: Ennyangu era ewooma - Pink ne Blue
+Tukusaba ojje otuyambe okuwaniriza omwana waffe omuto!
+
+N'okwagala n'essanyu,
+Darlene & David n'Ekika`,
+rw:`Umwana muto araje! Kandi turashaka kwizihizanya nawe!
+
+Umuryango wacu urakura, imitima yacu irakura,
+n'ibyishimo byacu birasendera!
+
+Turabatumira mu birori by'umwana
+kwizihiza umugisha Imana iri kuduha.
+Ubuzima bushya, kumwenyura gushya, impamvu nshya y'urukundo.
+
+Ngwino usangire ibyishimo byacu!
+Hazaba hari imikino, impano, keke, ibiryo,
+uruseko, n'urukundo rwinshi rw'umwana.
+
+Zana umugisha wawe, zana amasengesho yawe,
+zana ibyifuzo byawe byiza by'umwana wacu muto.
+Urukundo rwawe ruzaba impano ya mbere umwana wacu azakira.
+
+Imyambarire: Yoroshye kandi yiza - Pink na Blue
+Nyamuneka ngwino udufashe kwakira umwana wacu muto!
+
+N'urukundo n'ibyishimo,
+Darlene & David n'Umuryango`,
+enlg:`A little star is coming! Come celebrate with us!
+
+Our family is growing, our hearts are growing!
+Ekika kyaffe kikula, emitima gyaffe gigya!
+
+We invite you to our Baby Shower.
+Tubayita mu kujaguza okuzaala kwaffe.
+
+Come and share our happiness! Games, gifts, cake, food!
+Mujje mugabane essanyu lyaffe! Emizannyo, ebirabo, keke!
+
+With love, Darlene & David`,
+enrw:`A little star is coming! Come celebrate with us!
+
+Our family is growing, our hearts are growing!
+Umuryango wacu urakura, imitima yacu irakura!
+
+We invite you to our Baby Shower.
+Turabatumira mu birori by'umwana.
+
+Come and share our happiness! Games, gifts, cake, food!
+Ngwino usangire ibyishimo byacu! Imikino, impano, keke!
+
+With love, Darlene & David`
+},
+"grad":{
+en:`We did it! Dreams do come true!
+
+After years of hard work, late nights,
+early mornings, exams, and prayers,
+we have finally made it!
+
+I, Darlene, have graduated!
+And I want to celebrate this victory with you!
+
+This success is not mine alone.
+It belongs to my parents, my teachers,
+my friends, and to you who prayed for me,
+who encouraged me, who believed in me.
+
+Come and celebrate my graduation!
+There will be food, music, dancing, speeches,
+and lots of joy and thanksgiving.
+
+Dress Code: Smart & Proud - Come shining!
+Please come and help me thank God for this achievement.
+
+Thank you for being part of my journey.
+The best is yet to come!
+
+With gratitude and joy,
+Darlene - Graduate!`,
+lg:`Nakikola! Ebirooto bituukirira!
+
+Oluvannyuma lw'emyaka gy'okukola ennyo, okusula olw'olweggulo,
+okuzuukuka amakya, ebigezo, n'okusaba,
+tukomalirizza okukikola!
+
+Nze, Darlene, nnava mu ssomero!
+Era njagala okujaguza obuwanguzi buno nawe!
+
+Obuwanguzi buno si bwange nzekka.
+Bw'abazadde bange, abasomesa bange,
+emikwano gyange, nawe eyansabidde,
+eyanzibizzaamu amaanyi, eyakkirizza mu nze.
+
+Jangu ojaguze okuva kwange mu ssomero!
+Wajja kubaawo emmere, omuziki, okuzina, ebigambo,
+n'essanyu n'okwebaza okungi.
+
+Ennyambala: Ennungi era ey'ekitiibwa - Jangu ng'omasamasa!
+Tukusaba ojje ontuyambe okwebaza Katonda olw'obuwanguzi buno.
+
+Webale olw'okuba ekitundu ky'olugendo lwange.
+Ekisinga obulungi tekinnajja!
+
+N'okwebaza n'essanyu,
+Darlene - Omuva mu Ssomero!`,
+rw:`Nabikoze! Inzozi zirasohora!
+
+Nyuma y'imyaka yo gukora cyane, amajoro maremare,
+mu gitondo kare, ibizamini, n'amasengesho,
+amafuti twarageze!
+
+Njye, Darlene, narangije amashuri!
+Kandi ndashaka kwizihiza iyi ntsinzi nawe!
+
+Iyi ntsinzi si iyanjye jyenyine.
+Ni iy'ababyeyi banjye, abarimu banjye,
+inshuti zanjye, nawe wansabiye,
+wampaye imbaraga, wizeye muri njye.
+
+Ngwino wizihize kurangiza amashuri kwanjye!
+Hazaba hari ibiryo, umuziki, kubyina, ijambo,
+n'ibyishimo byinshi no gushimira.
+
+Imyambarire: Myiza kandi y'icyubahiro - Ngwino umyanya!
+Nyamuneka ngwino umfashe gushimira Imana kuri iyi ntsinzi.
+
+Urakoze kuba igice cy'urugendo rwanjye.
+Ibyiza biraruta ibi!
+
+N'ishimwe n'ibyishimo,
+Darlene - Warangije Amashuri!`,
+enlg:`We did it! Dreams do come true!
+
+After years of hard work, exams and prayers, I graduated!
+Oluvannyuma lw'emyaka gy'okukola ennyo, nnava mu ssomero!
+
+This success belongs to my parents, teachers, friends and you.
+Obuwanguzi buno bw'abazadde, abasomesa, emikwano nawe.
+
+Come and celebrate my graduation! Food, music, dancing!
+Jangu ojaguze okuva kwange! Emmere, omuziki, okuzina!
+
+With gratitude, Darlene`,
+enrw:`We did it! Dreams do come true!
+
+After years of hard work, exams and prayers, I graduated!
+Nyuma y'imyaka yo gukora cyane, narangije amashuri!
+
+This success belongs to my parents, teachers, friends and you.
+Iyi ntsinzi ni iy'ababyeyi, abarimu, inshuti nawe.
+
+Come and celebrate my graduation! Food, music, dancing!
+Ngwino wizihize kurangiza kwanjye! Ibiryo, umuziki, kubyina!
+
+With gratitude, Darlene`
+}
 };
 
 const LABELS={
@@ -200,14 +1014,16 @@ setMessage(document.getElementById('msgSelect').value);
 }
 function setMessage(type){
 document.getElementById('message').value=WORDS[type][currentLang];
+renderTemplatesFor(type);
 updatePreview();
 }
 function updatePreview(){
-let bride=document.getElementById('bride').value||"James";
-let groom=document.getElementById('groom').value||"Gift";
+let bride=document.getElementById('bride').value||"Darlene";
+let groom=document.getElementById('groom').value||"David";
 document.getElementById('previewNames').innerText=bride+" & "+groom;
 document.getElementById('previewDate').innerText=document.getElementById('date').value||"20 Dec 2026";
 document.getElementById('previewVenue').innerText=document.getElementById('venue').value||"Kampala Serena";
+document.getElementById('previewTime').innerText=document.getElementById('time').value||"2:00 PM";
 document.getElementById('previewMessage').innerText=document.getElementById('message').value;
 }
 function changeColor(color){
@@ -218,15 +1034,68 @@ document.getElementById('line1').style.background=color;
 document.getElementById('line2').style.borderTopColor=color;
 document.getElementById('line2').style.borderBottomColor=color;
 }
-function orderNow(){alert("Screenshot your invitation! Scroll so only invitation shows, then Power + Volume Down. Share on WhatsApp!");}
-function shareWhatsApp(){
-let b=document.getElementById('bride').value; let g=document.getElementById('groom').value;
-let text="I made my FREE invitation on Vela Invites! "+b+" & "+g+" - Try it FREE: ";
-window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+
+// ===== DOWNLOAD AS IMAGE - THE NEW MAGIC =====
+function downloadInvitation(){
+  let btn = document.querySelector('.download-btn');
+  let oldText = btn.innerText;
+  btn.innerText = "⏳ Making Image... Please Wait...";
+  btn.disabled = true;
+
+  // Scroll to invitation so it is visible
+  document.getElementById('previewBox').scrollIntoView({behavior:'smooth', block:'center'});
+
+  setTimeout(()=>{
+    html2canvas(document.getElementById('previewBox'), {
+      scale: 2, // High quality - 2x bigger, clear for printing
+      backgroundColor: "#ffffff",
+      useCORS: true,
+      logging: false
+    }).then(canvas => {
+      // Save as PNG
+      let bride = document.getElementById('bride').value || "Darlene";
+      let groom = document.getElementById('groom').value || "David";
+      let fileName = "Vela-Invitation-" + bride + "-" + groom + ".png";
+
+      // Show image on page so user can long-press to save / share
+      let dataUrl = canvas.toDataURL("image/png");
+      lastImageData = dataUrl;
+      document.getElementById('savedImage').src = dataUrl;
+      document.getElementById('savedBox').style.display = 'block';
+      document.getElementById('savedBox').scrollIntoView({behavior:'smooth'});
+
+      // Auto download
+      let link = document.createElement('a');
+      link.download = fileName;
+      link.href = dataUrl;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      btn.innerText = "✅ Image Downloaded! Check Your Gallery!";
+      setTimeout(()=>{ btn.innerText = oldText; btn.disabled = false; }, 3000);
+      alert("✅ SUCCESS! Your invitation image is downloaded! Check your gallery. Long press the image below to share on WhatsApp!");
+    }).catch(err=>{
+      btn.innerText = oldText; btn.disabled = false;
+      alert("Sorry, please try again. Make sure you are online. If it fails, take screenshot as backup.");
+    });
+  }, 500);
 }
-renderTemplates();
-applyTemplate(0,null);
-setMessage('wedding1');
+function downloadAgain(){
+  if(!lastImageData){ downloadInvitation(); return; }
+  let bride = document.getElementById('bride').value || "Darlene";
+  let groom = document.getElementById('groom').value || "David";
+  let link = document.createElement('a');
+  link.download = "Vela-Invitation-" + bride + "-" + groom + ".png";
+  link.href = lastImageData;
+  link.click();
+}
+function shareWhatsApp(){
+  let b=document.getElementById('bride').value; let g=document.getElementById('groom').value;
+  let text="I made my FREE invitation on Vela Invites! "+b+" & "+g+" - Download it as image! Try it FREE: ";
+  window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+}
+setMessage('wedding-romantic');
 </script>
 </body>
 </html>

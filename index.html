@@ -9,34 +9,19 @@
 *{box-sizing:border-box}
 body{font-family:'Inter',Arial;margin:0;padding:0;background:#2d0a4e;color:#1a1a1a}
 h1,h2,.serif{font-family:'Playfair Display',Georgia,serif}
-.screen{display:none;min-height:100vh}
-.screen.active{display:flex;flex-direction:column}
-.topbar{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.98);position:sticky;top:0;z-index:20}
 .logo{display:flex;align-items:center;gap:9px}
-.logo-mark{width:38px;height:38px;background:linear-gradient(135deg,#2d0a4e,#d94f7a);border-radius:11px;display:flex;align-items:center;justify-content:center;color:white;font-family:'Playfair Display',serif;font-size:22px;font-weight:800}
+.logo-mark{width:38px;height:38px;background:linear-gradient(135deg,#2d0a4e,#d94f7a);border-radius:11px;display:flex;align-items:center;justify-content:center;color:white;font-family:'Playfair Display',serif;font-size:22px;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,0.2)}
 .logo b{font-family:'Playfair Display',serif;font-size:20px}
 .logo span{display:block;font-size:10px;letter-spacing:1.5px;color:#888;font-weight:400}
-.back-btn{background:#eee;border:none;padding:9px 16px;border-radius:20px;font-weight:700;cursor:pointer;font-size:13px}
-.content{flex:1;padding:20px 16px 24px 16px;max-width:520px;margin:0 auto;width:100%}
-.card{background:white;border-radius:18px;padding:20px;box-shadow:0 12px 30px rgba(0,0,0,0.18)}
-label{font-size:13px;font-weight:600;display:block;margin-top:14px;text-align:left}
-input,textarea,select{width:100%;padding:13px;margin:6px 0;border-radius:10px;border:1px solid #ddd;font-size:15px;background:#fcfcfc}
-textarea{height:170px;line-height:1.5}
-.btn{width:100%;padding:15px;border:none;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;margin-top:14px}
-.btn-gold{background:#b8860b;color:white}
-.btn-dark{background:#111;color:white}
-.btn-green{background:#25D366;color:white}
-.btn-light{background:#eee;color:#1a1a1a}
-.tpl-btn{background:white;border:1px solid #ddd;padding:9px 11px;margin:3px;border-radius:20px;cursor:pointer;font-size:12px}
-.tpl-btn.active{background:#fff8e1;border-color:#b8860b;font-weight:700}
-.color-btn{width:32px;height:32px;border-radius:50%;border:2px solid #eee;margin:3px;cursor:pointer}
-.lang-btn{background:white;border:1px solid #ddd;padding:7px 10px;margin:3px;border-radius:20px;cursor:pointer;font-size:12px}
-.lang-btn.active{background:#b8860b;color:white}
 
-/* HERO - Screen 1 */
-#screen1{background:linear-gradient(180deg,#2d0a4e 0%,#7a1e6e 38%,#d94f7a 68%,#f7c948 100%);color:white;position:relative;overflow:hidden}
+/* HERO */
+#hero{min-height:100vh;background:linear-gradient(180deg,#2d0a4e 0%,#7a1e6e 38%,#d94f7a 68%,#f7c948 100%);color:white;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.hero-top{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:10}
+.hero-top .logo b{color:white}.hero-top .logo span{color:rgba(255,255,255,0.8)}
+.hero-top .logo-mark{background:white;color:#7a1e6e}
+.start-btn{background:white;color:#2d0a4e;border:none;padding:9px 18px;border-radius:20px;font-weight:800;font-size:13px;cursor:pointer}
 .hero-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 18px;position:relative;z-index:5}
-.hero-center h1{font-size:42px;line-height:1.05;margin:8px 0 12px 0}
+.hero-center h1{font-size:44px;line-height:1.05;margin:8px 0 12px 0}
 .hero-center h1 em{font-style:italic;color:#ffe9a8}
 .hero-center p{font-size:15px;line-height:1.6;opacity:0.92;max-width:500px;margin:0}
 .cta{margin-top:20px;background:white;color:#2d0a4e;border:none;padding:15px 30px;border-radius:30px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,0.3)}
@@ -46,17 +31,29 @@ textarea{height:170px;line-height:1.5}
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(var(--r,0deg))}}
 .float b{font-family:'Playfair Display',serif;font-size:14px;display:block}
 .float small{color:#888}
-.f1{top:70px;left:10px;--r:-6deg}
-.f2{top:70px;right:10px;--r:6deg}
-.f3{bottom:90px;left:14px;--r:3deg}
-.f4{bottom:90px;right:14px;--r:-5deg}
+.f1{top:70px;left:10px;--r:-6deg}.f2{top:70px;right:10px;--r:6deg}.f3{bottom:100px;left:14px;--r:3deg}.f4{bottom:100px;right:14px;--r:-5deg}
 .float-heart{position:absolute;top:118px;left:50%;transform:translateX(-50%);font-size:48px;z-index:2}
+@media(max-width:600px){.hero-center h1{font-size:38px}.f3,.f4{display:none}}
 
-/* Screen 2,3,4 backgrounds - NOT white */
-#screen2{background:linear-gradient(180deg,#2d0a4e,#5a1a6a)}
-#screen3{background:linear-gradient(180deg,#7a1e6e,#c23a7a)}
-#screen4{background:linear-gradient(180deg,#3a0a5a,#2d0a4e)}
-#screen4 .content{max-width:560px}
+/* EDITOR - Canva style, edit + paper together */
+#editor{display:none;min-height:100vh;background:linear-gradient(180deg,#2d0a4e,#5a1a6a,#7a1e6e);padding-bottom:30px}
+.editor-top{background:white;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
+.editor-top button{background:#eee;border:none;padding:9px 16px;border-radius:20px;font-weight:700;cursor:pointer;font-size:13px}
+.canva-layout{display:flex;gap:16px;max-width:1120px;margin:18px auto;padding:0 14px;align-items:flex-start}
+.edit-panel{flex:1;background:white;border-radius:16px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,0.2)}
+.paper-panel{flex:1.25;position:sticky;top:72px}
+label{font-size:13px;font-weight:700;display:block;margin-top:14px}
+input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ddd;font-size:15px;background:#fcfcfc}
+textarea{height:160px;line-height:1.5}
+.btn{width:100%;padding:14px;border:none;border-radius:10px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px}
+.btn-gold{background:#b8860b;color:white}
+.btn-dark{background:#111;color:white}
+.btn-green{background:#25D366;color:white}
+.tpl-btn{background:white;border:1px solid #ddd;padding:8px 10px;margin:3px;border-radius:20px;cursor:pointer;font-size:12px}
+.tpl-btn.active{background:#fff8e1;border-color:#b8860b;font-weight:700}
+.color-btn{width:32px;height:32px;border-radius:50%;border:2px solid #eee;margin:3px;cursor:pointer}
+.lang-btn{background:white;border:1px solid #ddd;padding:7px 10px;margin:3px;border-radius:20px;cursor:pointer;font-size:12px}
+.lang-btn.active{background:#b8860b;color:white}
 .paper{background:#fffdf7;border-radius:12px;box-shadow:0 14px 36px rgba(0,0,0,0.3);overflow:hidden;position:relative}
 .paper-inner{padding:28px 28px 16px 28px}
 .frame{position:absolute;inset:10px;bottom:12px;border:1px solid gold;pointer-events:none}
@@ -66,15 +63,17 @@ textarea{height:170px;line-height:1.5}
 .top-circle{border-radius:50% !important;height:88px !important;width:88px !important;margin:0 auto 12px auto !important}
 .top-diamond{width:68px !important;height:68px !important;margin:0 auto 12px auto !important;transform:rotate(45deg)}
 .top-diamond span{transform:rotate(-45deg)}
+.hint{font-size:12px;color:#888;text-align:center;margin-top:8px}
 #savedBox{display:none;margin-top:14px;background:white;border-radius:12px;padding:12px}
 #savedBox img{width:100%;border-radius:8px}
+@media(max-width:820px){.canva-layout{flex-direction:column}.paper-panel{position:static;width:100%}}
 </style>
 </head>
 <body>
 
-<!-- SCREEN 1 - OPENING -->
-<div class="screen active" id="screen1">
-<div class="topbar" style="background:transparent"><div class="logo"><div class="logo-mark">V</div><div><b style="color:white">Vela</b><span style="color:rgba(255,255,255,0.8)">INVITES</span></div></div><button class="back-btn" style="background:white" onclick="showScreen(2)">Start →</button></div>
+<!-- HERO -->
+<div id="hero">
+<div class="hero-top"><div class="logo"><div class="logo-mark">V</div><div><b>Vela</b><span>INVITES</span></div></div><button class="start-btn" onclick="openEditor()">Start →</button></div>
 <div class="float f1"><b>💍 Kwanjula</b><small>Diana & Jonathan</small></div>
 <div class="float f2"><b>🎂 Birthday</b><small>Gift Turns 16</small></div>
 <div class="float f3"><b>💒 Wedding</b><small>Gift & James</small></div>
@@ -84,18 +83,21 @@ textarea{height:170px;line-height:1.5}
 <p style="font-size:12px;letter-spacing:2px;opacity:0.8">✦ WEDDING • KWANJULA • BIRTHDAY • CHURCH ✦</p>
 <h1>Who will<br>you invite<br><em>today?</em></h1>
 <p>Make a wedding, Kwanjula, birthday or church invitation in 2 minutes. Fill names, pick words, pick design — then download.</p>
-<button class="cta" onclick="showScreen(2)">Start inviting →</button>
+<button class="cta" onclick="openEditor()">Start inviting →</button>
 <div class="pill-row"><span>English</span><span>Luganda</span><span>Kinyarwanda</span><span>English + Luganda</span></div>
+<p style="font-size:12px;opacity:0.7;margin-top:14px">Click Start — your invitation paper is waiting below.</p>
 </div>
 </div>
 
-<!-- SCREEN 2 - FILL -->
-<div class="screen" id="screen2">
-<div class="topbar"><div class="logo"><div class="logo-mark">V</div><div><b>Vela Invites</b></div></div><button class="back-btn" onclick="showScreen(1)">← Back</button></div>
-<div class="content">
-<div class="card">
-<h2 style="margin:0">Who is it for?</h2>
-<p style="color:#666;font-size:14px;margin:6px 0 0 0">Fill fast, then continue.</p>
+<!-- EDITOR -->
+<div id="editor">
+<div class="editor-top"><div class="logo"><div class="logo-mark">V</div><div><b>Vela Invites</b></div></div><button onclick="backHome()">← Home</button></div>
+
+<div class="canva-layout">
+<!-- LEFT - EDIT -->
+<div class="edit-panel">
+<h2 style="margin:0">Make your invitation</h2>
+<p style="color:#666;font-size:13px;margin:6px 0 0 0">Edit on the left. See it on the right. Click the paper to type directly too.</p>
 <label>Name 1</label>
 <input id="bride" placeholder="e.g. Gift" value="Gift" oninput="updatePreview()">
 <label>Name 2</label>
@@ -117,18 +119,6 @@ textarea{height:170px;line-height:1.5}
 <input id="venue" value="Kampala Serena" oninput="updatePreview()">
 <label>Time</label>
 <input id="time" value="2:00 PM" oninput="updatePreview()">
-<button class="btn btn-gold" onclick="showScreen(3)">Next → Words</button>
-</div>
-</div>
-</div>
-
-<!-- SCREEN 3 - WORDS & DESIGN -->
-<div class="screen" id="screen3">
-<div class="topbar"><div class="logo"><div class="logo-mark">V</div><div><b>Vela Invites</b></div></div><button class="back-btn" onclick="showScreen(2)">← Back</button></div>
-<div class="content">
-<div class="card">
-<h2 style="margin:0">Words</h2>
-<p style="color:#666;font-size:14px;margin:6px 0 0 0">Use our words or write your own.</p>
 <label>Language</label>
 <div>
 <button class="lang-btn active" id="btn-en" onclick="changeLanguage('en')">English</button>
@@ -137,7 +127,7 @@ textarea{height:170px;line-height:1.5}
 <button class="lang-btn" id="btn-enlg" onclick="changeLanguage('enlg')">English + Luganda</button>
 <button class="lang-btn" id="btn-enrw" onclick="changeLanguage('enrw')">English + Kinyarwanda</button>
 </div>
-<label>Message - Edit it if you want</label>
+<label>Message - Edit it, or write your own</label>
 <textarea id="message" oninput="updatePreview()"></textarea>
 <button onclick="resetWords()" style="background:none;border:none;color:#b8860b;cursor:pointer;font-size:13px">↺ Use our words again</button>
 <label>Colour</label>
@@ -151,16 +141,18 @@ textarea{height:170px;line-height:1.5}
 </div>
 <label>Design</label>
 <div id="tplGrid"></div>
-<button class="btn btn-gold" onclick="showScreen(4)">Next → See Paper</button>
-<button class="btn btn-light" onclick="showScreen(2)">← Back to names</button>
-</div>
+<button class="btn btn-dark" onclick="downloadInvitation()">⬇️ Download</button>
+<button class="btn btn-green" onclick="shareWhatsApp()">Share on WhatsApp ↗</button>
+<div id="savedBox">
+<p style="font-weight:bold;color:#16a34a;margin:0 0 8px 0">Your image is ready</p>
+<img id="savedImage" src="">
+<p style="font-size:12px;color:#888">Long press the image → Save / Share</p>
+<button class="btn btn-dark" onclick="downloadAgain()">⬇️ Download</button>
 </div>
 </div>
 
-<!-- SCREEN 4 - PAPER ONLY -->
-<div class="screen" id="screen4">
-<div class="topbar"><div class="logo"><div class="logo-mark">V</div><div><b>Vela Invites</b></div></div><button class="back-btn" onclick="showScreen(3)">← Back</button></div>
-<div class="content">
+<!-- RIGHT - PAPER -->
+<div class="paper-panel">
 <div class="paper" id="previewBox">
 <div class="frame" id="frame"></div>
 <div class="frame2" id="frame2"></div>
@@ -169,43 +161,29 @@ textarea{height:170px;line-height:1.5}
 <div id="crown" style="font-size:44px;text-align:center">👑</div>
 <p id="topText" style="letter-spacing:2px;font-size:11px;color:#999;margin:8px 0;text-align:center">✨ TOGETHER WITH THEIR FAMILIES ✨</p>
 <div id="line1" style="width:60px;height:2px;background:gold;margin:12px auto"></div>
-<h1 id="previewNames" style="font-family:Georgia;color:#b8860b;font-size:32px;margin:10px 0;text-align:center">Gift & James</h1>
-<p id="previewMessage" style="font-size:15px;line-height:1.7;color:#333;white-space:pre-line;text-align:left"></p>
+<h1 id="previewNames" contenteditable="true" style="font-family:Georgia;color:#b8860b;font-size:32px;margin:10px 0;text-align:center;outline:none">Gift & James</h1>
+<p id="previewMessage" contenteditable="true" style="font-size:15px;line-height:1.7;color:#333;white-space:pre-line;text-align:left;outline:none"></p>
 <div id="line2" style="border-top:1px solid gold;border-bottom:1px solid gold;height:4px;width:80%;margin:16px auto"></div>
-<p style="margin:5px;text-align:center"><b id="dateLabel">Date:</b> <span id="previewDate">20 Dec 2026</span> | <b>Time:</b> <span id="previewTime">2:00 PM</span></p>
-<p style="margin:5px;text-align:center"><b id="venueLabel">Venue:</b> <span id="previewVenue">Kampala Serena</span></p>
+<p style="margin:5px;text-align:center"><b id="dateLabel">Date:</b> <span id="previewDate" contenteditable="true" style="outline:none">20 Dec 2026</span> | <b>Time:</b> <span id="previewTime" contenteditable="true" style="outline:none">2:00 PM</span></p>
+<p style="margin:5px;text-align:center"><b id="venueLabel">Venue:</b> <span id="previewVenue" contenteditable="true" style="outline:none">Kampala Serena</span></p>
 <p id="bottomText" style="font-family:cursive;margin:16px 0 8px 0;color:#555;font-size:16px;text-align:center">We can't wait to see you!</p>
 <p style="font-size:11px;color:#aaa;margin:0;text-align:center">Vela Invites</p>
 <div style="background:gold;height:10px;margin:14px -10px -10px -10px;border-radius:0 0 8px 8px" id="bottomBar"></div>
 </div>
 </div>
-<div style="background:white;border-radius:14px;padding:14px;margin-top:14px;box-shadow:0 8px 20px rgba(0,0,0,0.15)">
-<button class="btn btn-dark" style="margin-top:0" onclick="downloadInvitation()">⬇️ Download</button>
-<button class="btn btn-green" onclick="shareWhatsApp()">Share on WhatsApp ↗</button>
-<button class="btn btn-light" onclick="showScreen(3)">← Edit words</button>
-<button class="btn btn-light" onclick="showScreen(2)">← Edit names</button>
-<div id="savedBox">
-<p style="font-weight:bold;color:#16a34a;margin:0 0 8px 0">Your image is ready</p>
-<img id="savedImage" src="">
-<p style="font-size:12px;color:#888">Long press the image → Save / Share</p>
-<button class="btn btn-dark" onclick="downloadAgain()">⬇️ Download</button>
-</div>
+<p class="hint" style="color:white">👆 Click the names or message ON the paper to type directly — like Canva.</p>
 </div>
 </div>
 </div>
 
 <script>
-function showScreen(n){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.getElementById('screen'+n).classList.add('active');
-  window.scrollTo(0,0);
-  if(n===4) setTimeout(()=>document.getElementById('previewBox').scrollIntoView({behavior:'smooth'}),100);
-}
+function openEditor(){document.getElementById('hero').style.display='none';document.getElementById('editor').style.display='block';window.scrollTo(0,0);}
+function backHome(){document.getElementById('editor').style.display='none';document.getElementById('hero').style.display='flex';window.scrollTo(0,0);}
 let currentLang='en'; let lastImageData=null;
 function onTypeChange(){
   let v=document.getElementById('msgSelect').value;
-  if(v==='custom'){ document.getElementById('message').value=''; updatePreview(); showScreen(3); return; }
-  setMessage(v); showScreen(3);
+  if(v==='custom'){ document.getElementById('message').value=''; updatePreview(); return; }
+  setMessage(v);
 }
 const ALL_TEMPLATES={
 "wedding-romantic":[
@@ -604,6 +582,12 @@ function changeColor(color){ document.getElementById('previewNames').style.color
 function downloadInvitation(){ let btn=document.querySelector('.btn-dark'); let old=btn.innerText; btn.innerText="Please wait..."; btn.disabled=true; let el=document.getElementById('previewBox'); setTimeout(()=>{ html2canvas(el,{scale:2,backgroundColor:"#fffdf7",useCORS:true,logging:false,height:el.scrollHeight,width:el.scrollWidth}).then(canvas=>{ let bride=document.getElementById('bride').value||"Gift"; let groom=document.getElementById('groom').value||"James"; let dataUrl=canvas.toDataURL("image/png"); lastImageData=dataUrl; document.getElementById('savedImage').src=dataUrl; document.getElementById('savedBox').style.display='block'; let link=document.createElement('a'); link.download="Vela-"+bride+"-"+groom+".png"; link.href=dataUrl; document.body.appendChild(link); link.click(); document.body.removeChild(link); btn.innerText=old; btn.disabled=false; }).catch(()=>{btn.innerText=old; btn.disabled=false; alert("Try again");}); },400); }
 function downloadAgain(){ if(!lastImageData){downloadInvitation();return;} let b=document.getElementById('bride').value||"Gift"; let g=document.getElementById('groom').value||"James"; let l=document.createElement('a'); l.download="Vela-"+b+"-"+g+".png"; l.href=lastImageData; l.click(); }
 function shareWhatsApp(){ let b=document.getElementById('bride').value; let g=document.getElementById('groom').value; let t="I made my invitation on Vela Invites! "+b+" & "+g+" - Try it: "; window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank"); }
+// Paper -> Form sync (Canva style)
+document.getElementById('previewNames').addEventListener('input',function(){ let p=this.innerText.split('&'); if(p[0]) document.getElementById('bride').value=p[0].trim(); if(p[1]) document.getElementById('groom').value=p[1].trim(); });
+document.getElementById('previewMessage').addEventListener('input',function(){ document.getElementById('message').value=this.innerText; });
+document.getElementById('previewDate').addEventListener('input',function(){ document.getElementById('date').value=this.innerText; });
+document.getElementById('previewVenue').addEventListener('input',function(){ document.getElementById('venue').value=this.innerText; });
+document.getElementById('previewTime').addEventListener('input',function(){ document.getElementById('time').value=this.innerText; });
 setMessage('wedding-romantic');
 </script>
 </body>
